@@ -53,3 +53,13 @@ doi_la_rand, cel mult 5 bilete: 1302 stări accesibile, 2499 tranziții
 $ python explorare.py limita 5
 limita, cel mult 5 bilete: 213 stări accesibile, 410 tranziții
   A3 (așteptare limitată): respectată; depășiri maxime: 2
+$ python explorare.py un_prioritar 2
+un_prioritar, cel mult 2 bilete: 27 stări accesibile, 46 tranziții
+  A3 (așteptare limitată): respectată; depășiri maxime: 1
+$ python explorare.py un_prioritar 3
+un_prioritar, cel mult 3 bilete: 99 stări accesibile, 182 tranziții
+  A3 (așteptare limitată): respectată; depășiri maxime: 2
+$ python explorare.py un_prioritar 4
+un_prioritar, cel mult 4 bilete: 386 stări accesibile, 731 tranziții
+  A3 (așteptare limitată): încălcată, prin sosește(o), sosește(o), sosește(o), sosește(p), cheamă()=p, sosește(p), cheamă()=o, sosește(p), cheamă()=p, cheamă()=o, cheamă()=p
+    rămân: o depășit de 3

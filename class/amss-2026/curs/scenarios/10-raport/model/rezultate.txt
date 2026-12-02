@@ -19,3 +19,11 @@ voluntar: Dan; activitate: atelier "Stejarul"; ore: 2
 voluntar,activitate,ore
 Ana,"sortare, etichetare",3
 Dan,"atelier ""Stejarul""",2
+--- markdown, v = (voluntar, ore; Dan, 2; Ana, 3)
+| voluntar | ore |
+| --- | --- |
+| Ana | 3 |
+| Dan | 2 |
+--- V1, csv, D scurtat
+voluntar,activitate,ore,telefon
+Ana,sortare,3

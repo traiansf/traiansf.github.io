@@ -2,7 +2,7 @@
 
 Specificație pentru atelierul de diagrame din [Laboratorul 5](../05-validare.md), după cursurile 9–10. Diagrama arată cum separăm ce variază de ce rămâne: o **interfață**, **realizările** ei și componenta care o folosește. Pornește de la [diagrama de clase cu operații](clase-operatii.md) (Laboratorul 3) și adaugă numai ce este necesar pentru interfețe.
 
-Puteți desena diagrama de mână, o puteți scrie în Mermaid sau o puteți genera cu un asistent AI și revizui. În toate cazurile, o verificați cu [lista de verificare](#lista-de-verificare), punct cu punct, față de enunț. Nu se predă și nu se notează.
+Puteți desena diagrama de mână, o puteți scrie în Mermaid sau o puteți genera cu un asistent AI și apoi revizui. În toate cazurile, o verificați cu [lista de verificare](#lista-de-verificare), punct cu punct, față de enunț. Nu se predă și nu se notează.
 
 ## La ce întrebări răspunde
 
@@ -22,7 +22,7 @@ Elementele diagramei de clase cu operații (clasă, atribut, operație, relație
 | **Interfață** | dreptunghi cu «interface» deasupra numelui | Ce operații oferă orice realizare a ei, cu intrări, rezultate și sensul lor. Nu are atribute. |
 | **Realizare** | săgeată punctată cu vârf triunghiular gol, de la clasă la interfață | Clasa oferă toate operațiile interfeței și respectă contractul ei. Operațiile interfeței nu se mai repetă în realizare. |
 | **Folosirea interfeței** | săgeată punctată deschisă, cu eticheta „folosește” | Componenta cunoaște numai interfața, nu realizările. |
-| **Fixarea realizării** | săgeată punctată deschisă, cu eticheta „fixează”, spre realizări | Componenta care hotărăște ce realizare se folosește. Cineva trebuie să le cunoască; diagrama arată cine. Componenta comună oferă operația prin care primește realizarea fixată. |
+| **Fixarea realizării** | săgeată punctată deschisă, cu eticheta „fixează”, spre realizări | Componenta care alege ce realizare se folosește (în cursul 10: apelantul care dă formatorul); spunem că o **fixează**. Cineva trebuie să cunoască realizările; diagrama arată cine. Componenta comună oferă operația prin care primește realizarea fixată. |
 | **Contractul interfeței** | notă legată de interfață, cu `pre:` și `post:` | Ce garantează orice realizare, indiferent de algoritm. |
 
 **Nu folosim:** clase abstracte, moștenire între realizări, o interfață pentru fiecare clasă, fabrici și injectare de dependențe, tipuri ale unui limbaj. Dacă enunțul nu dă o variație, nu desenăm o interfață.
@@ -56,20 +56,20 @@ Fiecare punct se verifică față de enunț: pentru un „da”, arătați regul
 5. **Regula stabilă** stă într-un singur loc, în componenta comună; nicio realizare nu o repetă și nicio realizare nu o poate încălca.
 6. **Contractul interfeței** este scris: ce presupune (`pre:`), ce garantează orice realizare (`post:`), inclusiv ce nu modifică.
 7. **Datele** necesare regulii stabile sunt la componenta care o aplică sau la obiectele pe care le ține ea.
-8. **Schimbările** din enunț: pentru fiecare, puteți arăta pe diagramă ce se adaugă și ce se modifică.
+8. **Schimbările** din enunț: pentru fiecare, puteți arăta pe diagramă ce se adaugă și ce se schimbă.
 
 ## Erori frecvente
 
 - **Săgeata realizării inversată** sau desenată ca dependență obișnuită.
 - **Componenta comună depinde și de realizări**, deci le cunoaște pe toate: interfața nu mai ascunde nimic.
-- **Nimeni nu fixează realizarea**, sau alegerea este ascunsă în componenta comună printr-o condiție pe nume.
-- **Regula stabilă copiată în fiecare realizare.** Merge până când apare una care o uită.
+- **Nimeni nu fixează realizarea** sau alegerea este ascunsă în componenta comună printr-o condiție pe nume.
+- **Regula stabilă copiată în fiecare realizare.** Funcționează până când apare o realizare care o uită.
 - **Prin interfață trece tot** (componenta întreagă, „ca să fie flexibil”): orice realizare poate modifica orice.
 - **Interfață fără variație**, cu o singură realizare, pe care enunțul nu o cere.
 - **Interfață cu atribute** sau cu operații de care are nevoie o singură realizare.
 - **Încredere în desen:** o diagramă cu toate acestea se randează la fel de curat.
 
-## Exemplu rezolvat: durata unei livrări pe bicicletă
+## Exemplu rezolvat: durata unei livrări cu bicicleta
 
 Exemplu didactic, din alt domeniu decât problemele laboratoarelor și cursurilor.
 
@@ -121,9 +121,9 @@ classDiagram
 5. Regula stabilă (E4) este la Panou; o metodă care întoarce 3 nu o poate încălca.
 6. Contractul este scris; orice metodă întoarce un număr pozitiv și nu modifică traseul.
 7. Limita de 10 minute este la Panou, care o aplică.
-8. O metodă nouă care folosește lungimea sau semafoarele: o realizare nouă, pe care o fixează dispecerul. O metodă care are nevoie de vreme: se schimbă ce trece prin interfață, deci și contractul ei.
+8. O metodă nouă care folosește lungimea sau semafoarele: o realizare nouă, pe care o fixează dispecerul. O metodă care are nevoie de starea vremii: se schimbă ce trece prin interfață, deci și contractul ei.
 
-**Contraexemplu: o diagramă care se randează fără erori, dar nu respectă enunțul.** Cu limita de 10 minute scrisă în nota fiecărei realizări, regula E4 este copiată: a treia metodă o poate uita. O săgeată „folosește” de la Panou la „După lungime” ar spune că panoul cunoaște metoda.
+**Exemplu greșit: o diagramă care se randează fără erori, dar nu respectă enunțul.** Cu limita de 10 minute scrisă în nota fiecărei realizări, regula E4 este copiată: a treia metodă o poate uita. O săgeată „folosește” de la Panou la „După lungime” ar spune că panoul cunoaște metoda.
 
 ## Un prompt sugerat pentru un asistent AI
 
@@ -147,7 +147,7 @@ Listează separat tot ce ai presupus. Nu scrie cod.
 ## Cum verificăm răspunsul asistentului AI
 
 - **O randare curată nu arată că diagrama este corectă.** Luați lista punct cu punct, față de enunț.
-- Începeți cu punctele 4 și 5: presupuneți că o realizare nouă este scrisă greșit. Ce poate strica, dat fiind ce primește?
+- Începeți cu punctele 4 și 5: presupuneți că o realizare nouă este scrisă greșit. Ce poate strica, având în vedere ceea ce primește?
 - Căutați interfețele în plus. Pentru fiecare, cereți variația din enunț; dacă nu există, ștergeți interfața.
 - Lista de verificare bifată de asistentul AI nu este verificată: pentru fiecare „da”, găsiți elementul în diagramă, nu în explicație, și căutați punctele care se contrazic între ele.
 - „Am verificat că toate proprietățile sunt respectate” este o afirmație, nu un rezultat (cursul 9): cereți scenariul urmărit sau rularea.

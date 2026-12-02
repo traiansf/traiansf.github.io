@@ -1,5 +1,7 @@
 # Rulări AI — diagrama de clase cu interfață (Laboratorul 5), 24 noiembrie 2026
 
+**Notă, 2 decembrie 2026:** enunțul s-a schimbat după aceste rulări: A2 se numește „chemare permisă” (aici, „fără blocaj”), iar `sosește` și `cheamă()` sunt „permise” (aici, „acceptate”). Rulările nu apar pe slide-uri, deci nu au fost reluate.
+
 Rulate la cererea titularului, ca lista erorilor posibile din ghid să se sprijine pe răspunsuri păstrate. Nu apar pe slide-uri și nu li se arată studenților înainte de atelier.
 
 Instrument: Claude Code 2.1.331, `claude -p --model claude-haiku-4-5 --safe-mode`, fără unelte și fără contextul proiectului; `capture.py` este copia neschimbată a celui din Cursul 9. Cinci încercări ale aceluiași prompt (`diagrama-prompt.md`), fiecare într-un context nou, toate încheiate cu succes; cost total raportat 0,37 USD. Temperatura nu este raportată; efortul nu a fost setat explicit. Răspunsurile sunt păstrate octet cu octet.

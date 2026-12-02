@@ -7,11 +7,11 @@ operation-names: [sosește, cheamă, alege, "fixează regula"]
 
 # Ce proiectăm azi
 
-La secretariat, studenții iau un bilet de ordine de la un **automat**; la **ghișeu**, secretara cheamă următorul bilet. **Registrul cozii**, componenta pe care o proiectăm, alege pe cine chemăm. Biletele sunt obișnuite sau prioritare, iar secretariatul schimbă regula de alegere de la o perioadă la alta.
+La secretariat, studenții iau câte un bilet de ordine de la un **automat**; la **ghișeu**, secretara cheamă următorul bilet. **Registrul cozii**, componenta pe care o proiectăm, alege pe cine chemăm. Biletele sunt obișnuite sau prioritare, iar secretariatul schimbă regula de alegere de la o perioadă la alta.
 
-**Niciun bilet nu trebuie depășit la nesfârșit. Cum verificăm asta pentru regula de azi și cum proiectăm registrul ca să rămână adevărat și pentru regula de mâine?**
+**Niciun bilet nu trebuie depășit la nesfârșit. Cum verificăm această proprietate pentru regula de azi și cum proiectăm registrul ca ea să rămână adevărată și pentru regula de mâine?**
 
-Lucrăm individual și discutăm în plen, apoi, în **atelierul de diagrame**, fiecare realizează diagrama de clase cu interfață: o desenează de mână, o scrie în Mermaid sau o generează cu un asistent AI și o revizuiește.
+Lucrăm individual și discutăm în plen, apoi, în **atelierul de diagrame**, fiecare construiește diagrama de clase cu interfață: o desenează de mână, o scrie în Mermaid sau o generează cu un asistent AI și o revizuiește.
 
 Exemplu didactic. Schițele sunt facultative; nu predăm documente. Asistentul AI este opțional; nu sunt necesare conturi AI.
 
@@ -45,16 +45,16 @@ Reluăm citatul din cursul 9. Azi vedem ambele jumătăți: un scenariu care ara
 
 # Ce luăm din cursurile 9–10
 
-**Model și proprietate:** starea modelului cuprinde tot ce contează pentru evenimentele următoare. O proprietate despre toate stările accesibile este infirmată de un **contraexemplu**, o execuție pe care o verificăm pas cu pas.
+**Model și proprietate:** starea modelului cuprinde stările tuturor obiectelor și datele lor. O proprietate despre toate stările accesibile este infirmată de un **contraexemplu**, o execuție pe care o verificăm pas cu pas.
 
-**Explorare:** parcurgerea tuturor stărilor accesibile stabilește proprietatea pentru **acel model finit**, în limitele lui. Pentru un model mai mare este nevoie de altă explorare sau de un argument despre toate cazurile.
+**Explorare:** parcurgerea tuturor stărilor accesibile stabilește proprietatea pentru **acel model finit**. Un model mai mare cere altă explorare sau un argument. Întrebarea dacă modelul și proprietățile sunt cele potrivite este una de **validare**, pentru beneficiar.
 
-**Abstractizare:** o interfață este justificată de o variație **confirmată**. **Regula stabilă** stă într-un singur loc. Ce trece prin interfață hotărăște ce poate încălca o realizare.
+**Abstractizare:** o interfață este justificată de o variație **confirmată**, care se extinde fără schimbarea componentei comune. **Regula stabilă** stă într-un singur loc. Ce trece prin interfață hotărăște ce poate încălca o realizare.
 
-**Cost:** interfața ieftinește variația pentru care a fost făcută și scumpește schimbarea a ceea ce trece prin ea.
+**Cost:** interfața ieftinește variația pentru care a fost făcută; schimbarea a ceea ce trece prin ea ajunge la toate realizările.
 
 ::: notes
-Recapitulăm fără exemplele cursurilor. Întrebările de azi: ce proprietate, pe ce model, cu ce limite; ce variază, ce rămâne, cine răspunde de ce rămâne. Verificarea afirmată nu este o verificare executată.
+Recapitulăm fără exemplele cursurilor. Întrebările de azi: ce proprietate, pe ce model, cu ce limite; ce variază, ce rămâne, cine răspunde de ce rămâne. La cursul 10, apelantul dădea formatorul la fiecare apel; azi realizarea este fixată o dată și păstrată de registru: spunem că ghișeul o **fixează**. Verificarea afirmată nu este o verificare executată.
 
 **Organizare:** 5 min. []{.pace dur=5}
 :::
@@ -65,7 +65,7 @@ Recapitulăm fără exemplele cursurilor. Întrebările de azi: ce proprietate, 
 
 **10–50 min · Individual, apoi explicații în plen**
 
-Regula merge pe scenariile pe care le-am încercat. Merge?
+Regula „merge” pe scenariile încercate. Este de ajuns?
 
 ::: notes
 Predicții pe o regulă simplă, o regulă reparată, rezultatul explorării ei și un contraexemplu într-un model mai mare; apoi unde stă limita, în două proiectări, și ce trece prin interfață. De aici pornește diagrama.
@@ -79,17 +79,17 @@ Predicții pe o regulă simplă, o regulă reparată, rezultatul explorării ei 
 
 **R4 (chemare):** `cheamă()` alege un bilet care așteaptă, îl scoate din coadă și îi întoarce numărul. **R6 (depășire):** un bilet este depășit când este chemat unul sosit după el.
 
-**Prioritarii întâi:** cel mai vechi bilet prioritar; dacă nu așteaptă niciunul, cel mai vechi bilet.
+**Prioritarii întâi:** este ales cel mai vechi bilet prioritar; dacă nu așteaptă niciunul, cel mai vechi bilet.
 
-**A1 (chemat o dată):** un bilet este chemat cel mult o dată. **A2 (fără blocaj):** cât timp așteaptă un bilet, `cheamă()` este acceptat. **A3 (așteptare limitată):** niciun bilet nu este depășit de mai mult de două ori.
+**A1 (chemat o dată):** un bilet este chemat cel mult o dată. **A2 (chemare permisă):** cât timp așteaptă un bilet, `cheamă()` este permis. **A3 (așteptare limitată):** niciun bilet nu este depășit de mai mult de două ori.
 
-1. Individual, S2 (un obișnuit): sosește o1; apoi, de trei ori, sosește un prioritar (p2, p3, p4) și urmează o chemare. Cine este chemat? De câte ori este depășit o1?
+1. Individual, scenariul S2 (un obișnuit): sosește o1; apoi, de trei ori, sosește un prioritar (p2, p3, p4) și urmează o chemare. Cine este chemat? De câte ori este depășit o1?
 2. Care proprietate este infirmată? Ce le-ar stabili pe celelalte două? Ce regulă propuneți?
 
 [Enunțul complet: R1–R6, A1–A3, S1–S3](https://github.com/traiansf/traiansf.github.io/blob/main/class/amss-2026/lab/scenarios/05-validare/scenario.md)
 
 ::: notes
-1: sunt chemați p2, p3, p4; o1 este depășit de trei ori. 2: A3; S2 este un contraexemplu. A1 și A2 privesc toate stările accesibile: A1 decurge din R4 (biletul chemat iese din coadă), A2 din R4 (există un bilet de ales); sunt argumente, nu scenarii. Dacă cineva spune „S2 arată că A1 este respectată”, întrebați ce arată pentru alte execuții. Regula propusă: de obicei apare „după câțiva prioritari, un obișnuit”: este regula de pe slide-ul următor. Alte propuneri bune: limita pe bilet; notați-o, revine la etapa a doua. Prioritarii pot fi și ei depășiți? Sub această regulă, nu.
+1: sunt chemați p2, p3, p4; o1 este depășit de trei ori. 2: A3; S2 este un contraexemplu. A1 și A2 privesc toate stările accesibile: A1 decurge din R4 (biletul chemat iese din coadă), A2 din R4 (există un bilet de ales); sunt argumente, nu scenarii. Dacă cineva spune „S2 arată că A1 este respectată”, întrebați ce arată pentru alte execuții. Regula propusă: de obicei apare „după câțiva prioritari, un obișnuit”: este regula de pe slide-ul următor. Alte propuneri bune: limita pe bilet; notați-o, revine la „Unde stă limita?”. Prioritarii pot fi și ei depășiți? Cu această regulă, nu.
 
 **Organizare:** 9 min: 4 individual, 5 în plen. []{.pace dur=9}
 :::
@@ -114,7 +114,7 @@ doi_la_rand, cel mult 2 bilete: 33 stări accesibile, 56 tranziții
 Scenariul S2 (un obișnuit) se încheie acum bine: p2, p3, o1. **Ce putem afirma despre „Doi la rând”? Dar despre secretariatul cu treizeci de scaune?**
 
 ::: notes
-Putem afirma: în modelul cu cel mult două bilete care așteaptă, în nicio execuție un bilet nu este depășit de mai mult de două ori. Explorarea a acoperit și execuții foarte lungi: stările se repetă, deci 33 de stări ajung. Nu putem afirma nimic despre N = 3 sau N = 30: sunt alte modele. Nu dezvăluiți rezultatul pentru N = 3. Cine vrea poate rula exploratorul pe calculatorul propriu; nu este nevoie.
+Putem afirma: în modelul cu cel mult două bilete care așteaptă, în nicio execuție un bilet nu este depășit de mai mult de două ori. Explorarea a acoperit și execuții foarte lungi: stările se repetă, deci 33 de stări sunt de ajuns. Nu putem afirma nimic despre N = 3 sau N = 30: sunt alte modele. Nu dezvăluiți rezultatul pentru N = 3. Modelul mai are o limită: o singură regulă pe toată execuția. Dacă rămâne timp, întrebați ce eveniment din enunț lipsește din model: `fixează regula(r)` (R5). Dacă secretara fixează din nou regula cât timp așteaptă bilete, iar numărătoarea prioritarilor repornește, A3 este încălcată și cu N = 2: o1, p2, chemare, p3, chemare, p4, regula fixată din nou, chemare; o1 este depășit de trei ori. Este o întrebare de validare: modelul explorat este cel potrivit? Cine vrea poate rula exploratorul pe calculatorul propriu; nu este nevoie.
 
 **Sursă:** `lab/scenarios/05-validare/model/explorare.py`, rulat la 24 noiembrie 2026, Python 3.10.11; ieșirile complete sunt în `model/rezultate.txt`.
 
@@ -125,7 +125,7 @@ Putem afirma: în modelul cu cel mult două bilete care așteaptă, în nicio ex
 
 # Un loc în plus
 
-**Doi la rând:** cel mai vechi prioritar; după doi prioritari la rând, cel mai vechi obișnuit. **R6 (depășire):** este chemat un bilet sosit după el. **R3 (sosire):** când așteaptă N bilete, sosirea este refuzată.
+**Doi la rând:** cel mai vechi prioritar; după doi la rând, cel mai vechi obișnuit. **R6 (depășire):** un bilet este depășit la chemarea unuia mai nou. **R3 (sosire):** când așteaptă N bilete, sosirea este refuzată.
 
 | | **S3 (doi obișnuiți), N = 3** | Biletul chemat | Depășiri o1 | Depășiri o2 |
 |:--|:-------------------------------|:------------------|:-----------|:-----------|
@@ -138,7 +138,7 @@ Putem afirma: în modelul cu cel mult două bilete care așteaptă, în nicio ex
 Individual, apoi în plen: **este un contraexemplu pentru A3 (cel mult două depășiri)? De ce nu a fost găsit cu N = 2? Cum ați repara regula?**
 
 ::: notes
-Un coleg trasează, altul verifică. 2: p3; o1 = 1, o2 = 1. 3: p4; 2, 2. 4: doi prioritari la rând, deci o1; o2 nu este depășit de o1 (o1 a sosit înainte): o2 = 2; p5 așteaptă. 5: p5; o2 = 3. A3 este infirmată. Cu N = 2, cei doi obișnuiți ar umple coada și niciun prioritar nu ar mai putea sosi (R3): contraexemplul are nevoie de trei locuri. Regula numără prioritarii la rând, nu depășirile unui bilet: după o1, numărătoarea repornește și îl ignoră pe o2. Exploratorul găsește același contraexemplu la N = 3, 142 de stări. Reparații propuse: un obișnuit după un singur prioritar (pe S3 merge, iar explorarea o confirmă pentru N = 2 și N = 3; cu trei obișnuiți și N = 4 apare un contraexemplu: aceeași lecție, cu un loc în plus); numărarea depășirilor fiecărui bilet (ajunge). Rețineți a doua: este varianta L de pe slide-ul următor.
+Un coleg trasează, altul verifică. 2: p3; o1 = 1, o2 = 1. 3: p4; 2, 2. 4: doi prioritari la rând, deci o1; o2 nu este depășit de o1 (o1 a sosit înainte): o2 = 2; p5 așteaptă. 5: p5; o2 = 3. A3 este infirmată. Cu N = 2, cei doi obișnuiți ar umple coada și niciun prioritar nu ar mai putea sosi (R3): contraexemplul are nevoie de trei locuri. Regula numără prioritarii la rând, nu depășirile unui bilet: după o1, numărătoarea repornește și îl ignoră pe o2. Exploratorul găsește același contraexemplu la N = 3, 142 de stări. Reparații propuse: un obișnuit după un singur prioritar (pe S3 merge, iar explorarea o confirmă pentru N = 2 și N = 3; cu trei obișnuiți și N = 4 apare un contraexemplu: aceeași lecție, cu un loc în plus); numărarea depășirilor fiecărui bilet (este de ajuns). Rețineți a doua: este varianta L de pe slide-ul următor.
 
 **Organizare:** 10 min: 5 individual, 5 în plen; ajungem la minutul 34. []{.pace dur=10}
 :::
@@ -147,19 +147,19 @@ Un coleg trasează, altul verifică. 2: p3; o1 = 1, o2 = 1. 3: p4; 2, 2. 4: doi 
 
 # Unde stă limita?
 
-**A3 (așteptare limitată):** cel mult două depășiri. **R6 (depășire):** este chemat un bilet sosit după el.
+**A3 (așteptare limitată):** niciun bilet nu este depășit de mai mult de două ori. **R6 (depășire):** un bilet este depășit când este chemat unul sosit după el.
 
-- **Varianta E (fiecare regulă):** regula primește coada, cu depășirile, și are grijă singură de A3.
+- **Varianta E (fiecare regulă):** regula primește coada, cu depășirile, și răspunde singură de A3.
 - **Varianta L (limita în registru):** registrul cheamă cel mai vechi bilet, dacă a fost depășit de două ori; altfel întreabă regula.
 
 Individual, apoi în plen:
 
-1. L, cu „Prioritarii întâi” (cel mai vechi prioritar, altfel cel mai vechi), pe S3 (o1, o2, p3; chemare; p4; chemare; p5; două chemări): respectă A3?
+1. Varianta L, cu „Prioritarii întâi” (cel mai vechi prioritar, altfel cel mai vechi), pe scenariul S3 (doi obișnuiți): o1, o2, p3; chemare; p4; chemare; p5; două chemări. Este respectată A3?
 2. **C1 (programați):** cel mai vechi programat, altfel ca „Prioritarii întâi”. Ce verificați din nou în E și în L?
-3. Explorarea nu infirmă L cu „Prioritarii întâi”, N = 2–5. Ce argument ar acoperi orice N și orice regulă?
+3. Explorarea nu infirmă A3 pentru L, cu N = 2–5. Ce argument ar acoperi orice N și orice regulă?
 
 ::: notes
-1: p3, p4, apoi o1 (depășit de două ori), apoi o2 (depășit de două ori, acum cel mai vechi), apoi rămâne p5; A3 este respectată. 2: în E, A3 trebuie verificată la fiecare regulă nouă; în L, o dată, la registru, iar regula nouă nu o poate încălca. 3: un bilet care îl depășește pe cel mai nou dintre două bilete îl depășește și pe cel mai vechi; deci cel mai vechi are cel puțin atâtea depășiri ca oricare altul. Când el ajunge la două, este chemat, iar chemarea lui nu depășește pe nimeni. Niciun bilet nu trece de două, pentru orice N și orice regulă care întoarce un bilet care așteaptă. Este argumentul de invariant din cursul 6: adevărat la început, păstrat de fiecare eveniment. Explorarea l-a sugerat; argumentul l-a stabilit. Costul lui L: regula „Prioritarii întâi” nu mai este respectată întotdeauna; este o decizie a beneficiarului, de întrebat.
+1: p3, p4, apoi o1 (depășit de două ori), apoi o2 (depășit de două ori, acum cel mai vechi), apoi rămâne p5; A3 este respectată. 2: în E, A3 trebuie verificată la fiecare regulă nouă; în L, o dată, la registru, iar regula nouă nu o poate încălca. 3: un bilet care îl depășește pe cel mai nou dintre două bilete îl depășește și pe cel mai vechi; deci cel mai vechi are cel puțin atâtea depășiri câte are oricare altul. Când el ajunge la două, este chemat, iar chemarea lui nu depășește pe nimeni. Cât timp el are cel mult una, toate au cel mult una, iar o chemare adaugă cel mult una fiecăruia. Niciun bilet nu trece de două, pentru orice N și orice regulă care întoarce un bilet care așteaptă; argumentul acoperă și fixarea altei reguli între două chemări. Este argumentul de invariant din cursul 6: adevărat la început, păstrat de fiecare eveniment. Explorarea l-a sugerat; argumentul l-a stabilit. Costul lui L: regula „Prioritarii întâi” nu mai este respectată întotdeauna; este o întrebare de validare, pentru beneficiar.
 
 **Sursă:** `python explorare.py limita N`: 13, 38, 94, 213 stări pentru N = 2–5; 24 noiembrie 2026.
 
@@ -170,17 +170,17 @@ Individual, apoi în plen:
 
 # Ce trece prin interfață?
 
-**Varianta L (limita în registru):** registrul cheamă cel mai vechi bilet dacă a fost depășit de două ori; altfel întreabă regula de alegere, prin `alege(…)`. **R5 (regula de alegere):** regula se schimbă; azi, „În ordinea sosirii” și „Prioritarii întâi”. **A1 (chemat o dată):** registrul scoate din coadă biletul chemat.
+**Varianta L (limita în registru):** registrul cheamă cel mai vechi bilet dacă a fost depășit de două ori; altfel întreabă regula de alegere, prin `alege(…)`. **R5 (regula de alegere):** regula se schimbă de la o perioadă la alta, fără să se schimbe sosirea și chemarea; azi, „În ordinea sosirii” și „Prioritarii întâi”. **A1 (chemat o dată):** registrul scoate din coadă biletul chemat.
 
 Discutăm în plen, înainte de a desena:
 
+- După cursul 10: de ce o interfață, și nu o condiție în registru? Ce fapt din R5 o justifică?
 - Ce îi trebuie unei reguli ca să aleagă: numerele, felurile, depășirile, registrul întreg?
 - Ce întoarce `alege` și ce verifică registrul înainte de a chema biletul?
 - Secretara fixează regula, de la ghișeu, prin `fixează regula(r)`. Cine cunoaște realizările?
-- **C2 (după oră):** o regulă nouă alege și după ora la care a fost luat biletul. Ce se schimbă?
 
 ::: notes
-Îi trebuie numerele și felurile biletelor care așteaptă, în ordinea sosirii. Nu îi trebuie depășirile: limita este a registrului; dacă le-ar primi odată cu biletele, o realizare greșită le-ar putea și modifica. Registrul întreg ar permite unei reguli să scoată sau să adauge bilete. Întoarce numărul unui bilet dintre cele primite; registrul verifică acest lucru, altfel ar putea chema un bilet care nu așteaptă. Realizările le cunoaște ghișeul, de unde secretara fixează regula (R5); registrul cunoaște numai interfața. C2: prin interfață trebuie să treacă și ora sosirii, deci se schimbă datele biletului și contractul interfeței; realizările existente o ignoră.
+Interfața: R5 confirmă că regulile se tot schimbă, de la o perioadă la alta, iar sosirea și chemarea rămân; dacă regulile noi trebuie adăugate fără să schimbăm registrul (de altcineva sau des), interfața este justificată. Enunțul nu spune cine le scrie: întrebare pentru beneficiar. Cu două reguli fixe, scrise de noi, ar fi fost de ajuns o condiție. Unei reguli îi trebuie numerele și felurile biletelor care așteaptă, în ordinea sosirii. Nu îi trebuie depășirile: limita este a registrului. Registrul întreg ar permite unei reguli să scoată sau să adauge bilete. `alege` întoarce numărul unui bilet dintre cele primite; registrul verifică acest lucru, altfel ar putea chema un bilet care nu așteaptă. Aici A1 (chemat o dată) și A2 (chemare permisă) încetează să fie evidente: depind de ce întoarce o realizare. Realizările le cunoaște ghișeul, de unde secretara fixează regula (R5); registrul cunoaște numai interfața.
 
 **Organizare:** 6 min; ajungem la minutul 50. []{.pace dur=6}
 :::
@@ -203,9 +203,9 @@ Desenăm varianta L. Fiecare student alege cum lucrează; scopul este o diagram�
 
 # Diagrama registrului cozii
 
-**Individual:** realizați diagrama de clase cu interfață a variantei L: o desenați **de mână**, o scrieți **în Mermaid** (`classDiagram`) sau o generați **cu un asistent AI**, din enunț și specificație, și o revizuiți punct cu punct.
+**Individual:** construiți diagrama de clase cu interfață a variantei L: o desenați **de mână**, o scrieți **în Mermaid** (`classDiagram`) sau o generați **cu un asistent AI**, din enunț și specificație, și o revizuiți punct cu punct.
 
-**Reguli:** R2 (bilet): număr, în ordinea sosirii, și fel. R3 (sosire): `sosește(fel)`, de la automat, dă un număr sau `refuz`. R4 (chemare): `cheamă()`, de la ghișeu, dă numărul biletului chemat sau `refuz`. R5 (regula de alegere): azi „În ordinea sosirii” și „Prioritarii întâi”; secretara o fixează de la ghișeu, prin `fixează regula(r)`. R6 (depășire): un bilet este depășit când este chemat unul sosit după el. A3 (așteptare limitată): cel mult două depășiri. **Varianta L:** dacă cel mai vechi bilet a fost depășit de două ori, registrul îl cheamă; altfel întreabă regula.
+**Reguli:** R2 (bilet): un bilet are un număr, în ordinea sosirii, și un fel. R3 (sosire): `sosește(fel)`, de la automat, întoarce un număr sau `refuz`. R4 (chemare): `cheamă()`, de la ghișeu, întoarce numărul biletului chemat sau `refuz`. R5 (regula de alegere): azi „În ordinea sosirii” și „Prioritarii întâi”; secretara o fixează de la ghișeu, prin `fixează regula(r)`. R6 (depășire): un bilet este depășit când este chemat unul sosit după el. A3 (așteptare limitată): un bilet este depășit de cel mult două ori. **Varianta L:** dacă cel mai vechi bilet a fost depășit de două ori, registrul îl cheamă; altfel întreabă regula.
 
 **Notația:** «interface», realizare, „folosește”, „fixează”; contractul ca notă. **Cine termină** urmărește C1 (programați) și C2 (după oră).
 
@@ -224,16 +224,16 @@ Arătați unde sunt, în specificație, tabelul elementelor, notația Mermaid, l
 1. **Variația:** singura interfață corespunde variației din R5 (regula de alegere).
 2. **Realizările** sunt „În ordinea sosirii” și „Prioritarii întâi”, cu săgeți spre interfață.
 3. **Folosirea:** registrul depinde de interfață, nu de realizări; este desenat cine fixează realizarea.
-4. **Ce trece prin interfață:** `alege` primește numai ce îi trebuie deciziei, despre biletele care așteaptă, și întoarce numărul unuia dintre ele.
+4. **Ce trece prin interfață:** `alege` primește, despre biletele care așteaptă, numai ce îi trebuie pentru decizie și întoarce numărul unuia dintre ele.
 5. **Regula stabilă,** A3 (așteptare limitată), este la registru; nicio realizare nu o poate încălca.
 6. **Contractul** lui `alege` este scris: `pre:`, `post:`, inclusiv ce nu modifică.
 7. **Datele:** depășirile sunt ținute acolo unde se aplică limita; numărul și felul sunt ale biletului.
-8. **Schimbările** C1 (programați) și C2 (după oră): se vede ce se adaugă și ce se modifică.
+8. **Schimbările** C1 (programați) și C2 (după oră): se vede ce se adaugă și ce se schimbă.
 
 Individual: verificați-vă diagrama; pentru fiecare punct, găsiți regula care îl susține.
 
 ::: notes
-Este lista generală din specificație, aplicată enunțului. Punctele 4 și 5 sunt cele mai puternice: presupuneți o realizare scrisă prost, care întoarce mereu ultimul bilet sosit; A3 rămâne respectată? Dar una care întoarce un număr inexistent?
+Este lista generală din specificație, aplicată enunțului. Punctele 4 și 5 sunt cele mai puternice: presupuneți o realizare scrisă greșit, care întoarce mereu ultimul bilet sosit; A3 rămâne respectată? Dar una care întoarce un număr inexistent?
 
 **Organizare:** 4 min, autoverificare individuală; ajungem la minutul 70. []{.pace dur=4}
 :::
@@ -244,7 +244,7 @@ Este lista generală din specificație, aplicată enunțului. Punctele 4 și 5 s
 
 Un voluntar își arată diagrama, pe tablă sau ca text Mermaid. Un coleg o verifică după punctele de mai jos; ceilalți urmăresc restul listei. Fiecare observație numește punctul și regula din enunț.
 
-- **Punctul 3:** ce se modifică în registru când apare a treia regulă? R5: regula de alegere se schimbă de la o perioadă la alta.
+- **Punctul 3:** ce se schimbă în registru când apare a treia regulă? R5 (regula de alegere): regula se schimbă de la o perioadă la alta.
 - **Punctul 4:** ce primește `alege`? Ce altceva ar putea face o realizare cu ce primește?
 - **Punctul 5:** A3 (așteptare limitată): niciun bilet nu este depășit de mai mult de două ori. O realizare întoarce mereu **ultimul** bilet sosit: este respectată A3?
 - **Punctul 7:** cine actualizează depășirile la o chemare? R6 (depășire): un bilet este depășit când este chemat unul sosit după el.
@@ -263,9 +263,9 @@ Punctul 3: nimic, dacă registrul depinde numai de interfață. Punctul 4: cu re
 
 **C1 (programați):** apare felul **programat** și regula „Programații întâi”: cel mai vechi programat, altfel ca „Prioritarii întâi”. **C2 (după oră):** o regulă nouă alege și după ora la care a fost luat biletul. **A3 (așteptare limitată):** niciun bilet nu este depășit de mai mult de două ori.
 
-Pe diagrama corectată, marcați pentru fiecare schimbare ce se **adaugă** și ce se **modifică**:
+Pe diagrama corectată, marcați pentru fiecare schimbare ce se **adaugă**, ce se **schimbă** și ce realizări existente trebuie **recitite**:
 
-| | Adăugat | Modificat | A3 se reverifică? |
+| | Adăugat | Schimbat | Realizări de recitit |
 |:---------------------|:------------------|:------------------|:------------------|
 | C1 (programați) | ? | ? | ? |
 | C2 (după oră) | ? | ? | ? |
@@ -273,7 +273,7 @@ Pe diagrama corectată, marcați pentru fiecare schimbare ce se **adaugă** și 
 **Pentru care dintre ele a fost făcută interfața? Ce i-ați răspunde unui coleg care propune să treacă prin interfață tot registrul, „ca să nu se mai schimbe niciodată”?**
 
 ::: notes
-C1: adăugat, realizarea „Programații întâi” și valoarea „programat” a felului; modificat, ghișeul, care fixează regula, și automatul, care dă bilete programate; registrul și interfața, nu. A3 nu se reverifică: argumentul nu depinde de regulă. C2: adăugat, realizarea; modificat, biletul (ora sosirii), contractul interfeței (ce primește `alege`), registrul, care înregistrează ora; A3 nu se reverifică, dar R3 (sosire) da. Coleg: interfața nu s-ar mai schimba, dar orice realizare ar putea încălca A1 și A3; flexibilitatea costă verificarea fiecărei realizări. Cine nu a terminat diagrama o corectează acum.
+C1: adăugat, realizarea „Programații întâi” și valoarea „programat” a felului; schimbat, ghișeul, care fixează regula, și automatul, care dă bilete programate; registrul și semnătura lui `alege`, nu. Dar prin interfață trece o valoare nouă a felului, deci recitim cele două realizări existente: ce face „Prioritarii întâi” cu un fel pe care nu îl cunoaște? C2: adăugat, realizarea; schimbat, biletul (ora sosirii), registrul, care o înregistrează la sosire, și contractul interfeței (ce primește `alege`); realizările existente ignoră ora, dar toate primesc altceva. A3 nu se reverifică la niciuna: argumentul nu depinde de regulă. Interfața a fost făcută pentru C1. Coleg: interfața nu s-ar mai schimba, dar orice realizare ar putea încălca A1 și A3; flexibilitatea costă verificarea fiecărei realizări. Cine nu a terminat diagrama o corectează acum.
 
 **Organizare:** 7 min: 4 individual, 3 în plen; ajungem la minutul 87. []{.pace dur=7}
 :::
@@ -314,10 +314,10 @@ classDiagram
     Regula <|.. Prioritari
 ```
 
-**`alege`:** pre: listă nevidă, în ordinea sosirii; post: un număr din listă. **`cheamă()`:** post: cel mai vechi bilet, dacă a fost depășit de două ori, altfel cel ales; iese din coadă; cele mai vechi: depășiri + 1; refuz: coadă goală, fără modificări. **Inv:** depășiri ≤ 2. Depășirile nu trec prin interfață.
+**`alege`:** pre: listă nevidă, în ordinea sosirii; post: un număr din listă. **`cheamă()`:** post: cel mai vechi bilet, dacă a fost depășit de două ori, altfel cel ales; iese din coadă; biletele mai vechi: depășiri + 1; refuz: coadă goală, fără modificări. **Inv:** depășiri ≤ 2. Depășirile nu trec prin interfață.
 
 ::: notes
-Comparăm diagrama corectată în plen cu referința, punct cu punct. Pe slide, contractele sunt sub diagramă, ca să fie lizibile; în referința laboratorului sunt note legate de clase, cum cere specificația. Variante acceptabile: o componentă separată, „Secretariat”, care fixează regula; depășirile ca atribut al biletului, dacă prin interfață trec numai copii cu număr și fel; relația de folosire desenată ca relație cu cardinalitatea 1. Dacă `alege` întoarce un număr care nu este în listă, contractul ei este încălcat; registrul poate verifica numărul primit, iar ce face atunci enunțul nu spune. Neacceptabile: registrul legat de realizări, limita în realizări, `alege(registru)`, bilete cu depășiri date realizărilor spre modificare, săgeata realizării inversată, interfețe pentru bilet sau pentru ghișeu. Varianta E, cu limita în fiecare regulă, este o proiectare posibilă, dar nu cea cerută; costul ei este reverificarea la fiecare regulă nouă. Justificarea completă este în referința laboratorului.
+Comparăm diagrama corectată în plen cu referința, punct cu punct. Pe slide, contractele sunt sub diagramă, ca să fie lizibile; în referința laboratorului sunt note legate de clase, cum cere specificația. Variante acceptabile: o componentă separată, „Secretariat”, care fixează regula; depășirile ca atribut al biletului, dacă prin interfață trec numai copii cu număr și fel; relația de folosire desenată ca relație cu cardinalitatea 1. Dacă `alege` întoarce un număr care nu este în listă, contractul ei este încălcat; registrul poate verifica numărul primit, dar enunțul nu spune ce face registrul atunci. „Doi la rând” ca a treia realizare este acceptabilă numai dacă autorul arată de unde știe regula câți prioritari au fost chemați la rând: cu `alege(numere și feluri)` nu are de unde. Neacceptabile: registrul legat de realizări, limita în realizări, `alege(registru)`, bilete cu depășiri date realizărilor spre modificare, săgeata realizării inversată, interfețe pentru bilet sau pentru ghișeu. Varianta E, cu limita în fiecare regulă, este o proiectare posibilă, dar nu cea cerută; costul ei este reverificarea la fiecare regulă nouă. Justificarea completă este în referința laboratorului.
 
 **Organizare:** 8 min; ajungem la minutul 95. []{.pace dur=8}
 :::
@@ -331,12 +331,13 @@ Dați câte un exemplu din discuția voastră pentru fiecare întrebare:
 - Ce a arătat scenariul S2 (un obișnuit) și ce a arătat explorarea cu N = 2?
 - De ce a fost nevoie de un argument, deși exploratorul nu mai găsea contraexemple?
 - Ce variație a justificat interfața și ce nu trece prin ea?
-- Ce greșeli a arătat lista de verificare, deși randarea nu le-a semnalat?
+- Ce greșeli a arătat lista de verificare și nu le-a semnalat randarea?
+- Ce întrebări au rămas pentru beneficiar? De ce sunt de validare, nu de verificare?
 
 **Repere:** un contraexemplu se verifică pas cu pas; o explorare stabilește proprietatea pentru modelul explorat; regula stabilă stă unde nicio realizare nu o poate încălca; interfața se plătește, deci cere o variație confirmată.
 
 ::: notes
-Ascultați două sau trei exemple scurte. O explicație bună numește proprietatea, modelul și limita lui. Nu cereți predări, susțineri individuale sau un număr de defecte. Laboratorul 6 este deschis, pentru proiect: cine are în proiect o interfață poate pune aceleași întrebări.
+Ascultați două sau trei exemple scurte. O explicație bună numește proprietatea, modelul și limita lui. Întrebări de validare rămase: este acceptabil ca „Prioritarii întâi” să nu fie respectată întotdeauna în varianta L? Ce face registrul când o realizare întoarce un număr greșit? Cine scrie regulile noi? Nu cereți predări, susțineri individuale sau un număr de defecte. Laboratorul 6 este deschis, pentru proiect: cine are în proiect o interfață poate pune aceleași întrebări.
 
 **Organizare:** 5 min; încheiere la minutul 100. []{.pace dur=5}
 :::

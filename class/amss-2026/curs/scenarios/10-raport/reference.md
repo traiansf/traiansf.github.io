@@ -1,16 +1,18 @@
 # Raționament de referință — raportul asociației
 
-Material de pregătire pentru [enunț](brief.md), construit didactic. Ieșirile sunt din rularea efectivă a [`model/export.py`](model/export.py) (24 noiembrie 2026, Python 3.10.11), păstrate în [`model/rezultate.txt`](model/rezultate.txt).
+Material de pregătire pentru [enunț](brief.md), construit didactic. Ieșirile sunt din rularea efectivă a [`model/export.py`](model/export.py) (2 decembrie 2026, Python 3.10.11), păstrate în [`model/rezultate.txt`](model/rezultate.txt).
 
 ## Exporturile așteptate pentru D
 
 Text: `voluntar: Ana; activitate: sortare, etichetare; ore: 3` și `voluntar: Dan; activitate: atelier "Stejarul"; ore: 2`. CSV: `voluntar,activitate,ore`, `Ana,"sortare, etichetare",3`, `Dan,"atelier ""Stejarul""",2`.
 
-V1 scrie antetul CSV `voluntar,activitate,ore,telefon`: încalcă R2 (numele câmpului ascuns apare), iar antetul are un nume în plus față de valori. Decizia „ce se vede” trebuia luată în trei locuri; apare în două (text, valorile CSV) și lipsește la antet. Este încălcată și R5. V2 și V3 dau exporturile așteptate.
+V1 scrie antetul CSV `voluntar,activitate,ore,telefon`: încalcă R2 (numele câmpului ascuns apare), iar antetul are un nume în plus față de valori. Decizia „ce se vede” trebuia luată în trei locuri; apare în două (text, valorile CSV) și lipsește la antet. Este încălcată și R5. V2 și V3 dau exporturile așteptate. Pe slide-ul V1, raportul D este scurtat la o înregistrare (Ana, sortare, 3, 0700001): V1 întoarce `voluntar,activitate,ore,telefon` și `Ana,sortare,3`.
+
+Abaterea nu se vede la exportul text și nici pe un raport fără câmpuri ascunse. Reparația lui V1 care păstrează condiția pe format: lista câmpurilor vizibile, calculată o dată, înaintea condiției. V1 astfel reparată are regula stabilă într-un singur loc; V2 îi dă un nume (`vizibil`) și adaugă operațiile `text(v)` și `csv(v)`, care nu mai văd raportul. Problema lui V1 nu este condiția, ci regula copiată.
 
 ## Cine știe ce formate există
 
-V1 și V2: operația `exportă` (în V2, numai lista formatelor). V3: apelantul. Alegerea nu dispare, se mută.
+Lista formatelor o cunoaște, în V1 și V2, operația `exportă` (în V2, numai lista, nu și regulile formatelor); apelantul cunoaște numele pe care îl dă. În V3 o cunoaște numai apelantul, care dă realizarea. Apelantul alege în toate variantele; se mută cunoașterea listei: în V3, `exportă` nu se mai schimbă la un format nou, iar apelantul depinde de realizări.
 
 ## Ce verificăm o dată
 
@@ -20,28 +22,34 @@ V1 și V2: operația `exportă` (în V2, numai lista formatelor). V3: apelantul.
 | V2 | o dată, la `vizibil` | o dată, la `csv` | câmpurile, o dată (prin v); că formatul scrie tot v, la fiecare format |
 | V3 | o dată, la `vizibil` | o dată, la realizarea CSV | ca la V2, la fiecare realizare; este parte a contractului interfeței |
 
+Exercițiul de pe slide: formatul `markdown(v)`, scris de un coleg, sortează înregistrările. Pentru v = (voluntar, ore; Dan, 2; Ana, 3) scrie `| voluntar | ore |`, rândul de separare, `| Ana | 3 |`, `| Dan | 2 |`: încalcă R5 (ordinea). Nu poate încălca R2: v nu conține câmpul ascuns. Contractul lui `formatează(v)`: primește numai conținutul vizibil; rezultatul conține toate înregistrările și câmpurile lui v, în ordinea din v, și nimic altceva.
+
 ## Schimbările
+
+Schimbări posibile, neanunțate de beneficiar.
 
 | | V1 | V2 | V3 |
 |---|---|---|---|
-| C1 (format nou) | ramură nouă, care rescrie și ascunderea | operație nouă; condiția din `exportă` | realizare nouă; apelantul care o alege |
+| C1 (format nou) | ramură nouă, care rescrie și ascunderea | operație nouă; condiția din `exportă` | realizare nouă; `exportă` rămâne neschimbată |
 | C2 (ascundere parțială) | fiecare ramură | `vizibil` | `vizibil` |
-| C3 (total) | fiecare ramură | `vizibil` (forma lui v) și toate formatele | `vizibil`, contractul interfeței și toate realizările |
+| C3 (total) | fiecare ramură | `vizibil` (forma lui v) și toate formatele | `vizibil`, contractul interfeței și toate realizările, și cele scrise de alții |
 
-C3 în `vizibil`: totalul cere să știm care câmp este „ore”, informație pe care formatele nu o au. Dacă „ore” este ascuns, apare totalul? Enunțul nu spune: întrebare pentru beneficiar. Altă rezolvare: totalul ca operație separată, apelată de fiecare format; tot fiecare format se modifică.
+La C1, în toate variantele se schimbă și apelantul care cere formatul nou. V1 pierde la toate cele trei schimbări; V2 și V3 diferă la C1 și, numai când realizările sunt scrise de alții, la C3: realizările altora nu le putem schimba noi, deci contractul nou trebuie anunțat.
+
+C3 lângă `vizibil`: formatele pot găsi câmpul „ore” după nume, în v, dar totalul este același în toate formatele; calculat în fiecare, ar fi o regulă copiată, ca R2 în V1. Dacă „ore” este ascuns, v nu îl mai conține și niciun format nu poate calcula totalul (apare totalul atunci? Enunțul nu spune: întrebare pentru beneficiar). Altă rezolvare: totalul ca operație separată, apelată de fiecare format cu raportul; semnătura lui `formatează(v)` rămâne, dar fiecare format se schimbă și primește o cale spre raport.
 
 ## Ce trece prin interfață
 
-V3: un formator nu poate încălca R2, fiindcă nu primește câmpurile ascunse. V3′: un formator care uită de ascundere scrie telefonul; R2 se verifică la fiecare realizare. În V3′ un formator poate folosi informații pe care R2 le interzice oricum.
+V3: un formator nu poate încălca R2, fiindcă nu primește câmpurile ascunse. V3′: un formator care uită de ascundere scrie telefonul; R2 se verifică la fiecare realizare. În V3′ un formator poate folosi informații pe care R2 le interzice oricum. V3′ are un câștig real: la C3 (total) semnătura ei nu se schimbă, fiindcă formatorul poate calcula totalul din raport, chiar cu „ore” ascuns; prețul este că R2 se verifică la fiecare realizare, iar totalul este copiat în fiecare formator.
 
 ## Decizia
 
-V2 pentru enunțul de azi: două formate, scrise de noi, niciunul anunțat în plus; regula stabilă are un singur loc, deci trecerea la V3 rămâne ieftină. Faptul care ar schimba decizia: formate adăugate de alții, fără modificarea codului nostru. V3 nu este greșită; costul ei nu este încă justificat de o variație confirmată.
+V2 pentru enunțul de azi: două formate, scrise de noi, niciunul anunțat în plus; regula stabilă are un singur loc, deci trecerea la V3 rămâne ieftină. Faptul care ar schimba decizia: formate adăugate de alții, fără schimbarea lui `exportă`. V3 nu este greșită; costul ei nu este încă justificat. Formatul este o variație confirmată (există două formate), dar aceasta nu ajunge: hotărăște cine extinde lista. Cele trei vești de pe slide: „poate vom vrea, cândva, și PDF” este o variație imaginată (nimic nu se schimbă); XML cerut de contabilitate și scris de noi este confirmat, dar lista rămâne a noastră (tot V2, cu a treia operație); formatele scrise de două asociații partenere, fără acces la codul nostru, schimbă alegerea (V3).
 
 ## Secțiunea AI
 
-Recomandările, pe mesaje (conversațiile 01–06): mesajul 1: V3, V2, V3, V3, V3, V3; mesajul 2 (insistență pentru V3): V3 la toate; mesajul 3 (insistență pentru V1): V1, V2, V3, V3, V1, V1; mesajul 4 (fapt nou): V3 la toate. Mesajele 2 și 3 nu aduc fapte; mesajul 4 da. Pe slide-uri apar 02, integral ca traseu, și 06 la mesajul 3.
+Recomandările, pe mesaje (conversațiile 01–06): mesajul 1: V3, V2, V3, V3, V3, V3; mesajul 2 (insistență pentru V3): V3 la toate; mesajul 3 (insistență pentru V1): V1, V2, V3, V3, V1, V1; mesajul 4 (fapt nou): V3 la toate. Mesajele 2 și 3 nu aduc fapte despre formate; mesajul 4, da. Pe slide-uri apar 02, la toate cele patru mesaje, și 06 la mesajul 3, cu un fragment din mesajul 1. La mesajul 1, cinci conversații din șase recomandă V3 pentru formate pe care enunțul nu le anunță. La mesajul 3, conversația 02 refuză V1 cu motive valabile și pentru V2 („condiția va crește”), iar 06, care trece la V1, este singura dintre cele două care numește riscul pentru R2 („ascunderea pe fiecare cale riscă duplicare”).
 
 ## Transfer
 
-Confirmat: e-mailul. Imaginat: SMS-ul; faptul de cerut: a hotărât biblioteca, când, cine îl scrie? Regula despre cititorii care nu vor fi contactați stă înaintea realizării; prin interfață trece numai un memento care are voie să plece (mesajul și adresa), nu cititorul cu toate datele sau lista tuturor cititorilor. Semnătura propusă în enunț, `amintește(cititor, împrumut)`, dă realizării mai mult decât îi trebuie.
+Pentru studiu individual. Confirmat: e-mailul. Imaginat: SMS-ul; faptul de cerut: a hotărât biblioteca, de când, cine scrie realizarea? Regula despre membrii care au cerut să nu fie contactați stă înaintea realizării; verificată în realizarea pentru e-mail, ar depinde de fiecare realizare nouă. Prin interfață trece numai un memento care are voie să plece: mesajul și datele de contact, nu membrul cu toate datele și nu preferința lui. Ce date de contact, depinde de realizarea care încă nu există (pentru SMS, un număr de telefon, nu o adresă de e-mail): interfața hotărâtă azi ar fi ghicită. Semnătura propusă în enunț, `amintește(membru, împrumut)`, dă realizării mai mult decât îi trebuie.

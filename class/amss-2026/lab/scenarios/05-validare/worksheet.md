@@ -4,7 +4,7 @@ Folosiți [enunțul](scenario.md) la lucrul individual și la discuția în plen
 
 ## Proprietăți
 
-Pentru A1 (chemat o dată), A2 (fără blocaj) și A3 (așteptare limitată): ce stare sau execuție ar infirma-o? Ce ar stabili-o?
+Pentru A1 (chemat o dată), A2 (chemare permisă) și A3 (așteptare limitată): ce stare sau execuție ar infirma-o? Ce ar stabili-o?
 
 ## Trasări
 
@@ -16,8 +16,8 @@ Scrieți în cuvinte ce am aflat dintr-o explorare fără contraexemplu cu N = 2
 
 ## Atelierul de diagrame
 
-Realizați diagrama de clase cu interfață a variantei L (registrul numără depășirile și cheamă cel mai vechi bilet când a fost depășit de două ori; altfel întreabă regula de alegere) după [specificație](../../diagrame/clase-interfata.md) și verificați-o punct cu punct. Întrebări de verificare: cine ține depășirile? Ce primește `alege`? Poate o realizare să încalce A3 (așteptare limitată)? Cine fixează realizarea folosită?
+Construiți diagrama de clase cu interfață a variantei L (registrul numără depășirile și cheamă cel mai vechi bilet când a fost depășit de două ori; altfel întreabă regula de alegere) după [specificație](../../diagrame/clase-interfata.md) și verificați-o punct cu punct. Întrebări de verificare: cine ține depășirile? Ce primește `alege`? Poate o realizare să încalce A3 (așteptare limitată)? Cine fixează realizarea folosită?
 
 ## Exercițiu suplimentar, pentru studiu individual
 
-Rulați `python explorare.py` din [model](model/explorare.py), apoi `python explorare.py doi_la_rand 2` și `python explorare.py doi_la_rand 3`. Adăugați o regulă a voastră în dicționarul `REGULI` (de exemplu, un singur prioritar, apoi un obișnuit; o regulă care folosește argumentul `serie` se adaugă și în `CU_SERIE`) și explorați-o cu N = 2, 3, 4. Verificați pas cu pas contraexemplul găsit, dacă există. Scrieți apoi argumentul pentru care registrul cu limită respectă A3 pentru orice N.
+Rulați `python explorare.py` din [model](model/explorare.py), apoi `python explorare.py doi_la_rand 2` și `python explorare.py doi_la_rand 3`. Adăugați o regulă a voastră în dicționarul `REGULI` (regula `un_prioritar`, un singur prioritar, apoi un obișnuit, este un exemplu; o regulă care folosește argumentul `serie` se adaugă și în `CU_SERIE`) și explorați-o cu N = 2, 3, 4. Verificați pas cu pas contraexemplul găsit, dacă există. Scrieți apoi argumentul care arată că registrul cu limită respectă A3 pentru orice N. Modelul nu are evenimentul `fixează regula(r)`: ce s-ar schimba pentru „Doi la rând” dacă l-ar avea?

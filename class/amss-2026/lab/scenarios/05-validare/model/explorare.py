@@ -1,7 +1,8 @@
 """Explorarea modelului din Laboratorul 5 (biletele de ordine de la secretariat).
 
 Utilizare: python explorare.py [regula] [capacitate]
-  regula: sosire | prioritari | doi_la_rand | limita   (fără argument: toate)
+  regula: sosire | prioritari | doi_la_rand | limita | un_prioritar
+          (fără argument: primele patru, cele de pe slide-uri)
   capacitate: câte bilete pot aștepta simultan (implicit 3)
 Nu are dependențe; fiecare rulare dă același rezultat.
 
@@ -44,6 +45,15 @@ def doi_la_rand(coada, serie):
     return prioritar_intai(coada)
 
 
+def un_prioritar(coada, serie):
+    """Reparația propusă la „Un loc în plus”: un singur prioritar, apoi un obișnuit."""
+    if serie >= 1:
+        for i, (fel, _) in enumerate(coada):
+            if fel == 'o':
+                return i
+    return prioritar_intai(coada)
+
+
 def limita(coada, serie):
     """Registrul aplică limita: cel mai vechi bilet, depășit de două ori, trece întâi."""
     if coada[0][1] >= LIMITA:
@@ -51,9 +61,10 @@ def limita(coada, serie):
     return prioritar_intai(coada)
 
 
-REGULI = {'sosire': sosire, 'prioritari': prioritari, 'doi_la_rand': doi_la_rand, 'limita': limita}
+REGULI = {'sosire': sosire, 'prioritari': prioritari, 'doi_la_rand': doi_la_rand, 'limita': limita,
+          'un_prioritar': un_prioritar}
 # Regulile care folosesc argumentul serie (câți prioritari au fost chemați la rând).
-CU_SERIE = {'doi_la_rand'}
+CU_SERIE = {'doi_la_rand', 'un_prioritar'}
 
 
 def evenimente(regula, stare, capacitate):
@@ -112,7 +123,7 @@ def raport(regula, capacitate):
 
 
 if __name__ == '__main__':
-    reguli = [sys.argv[1]] if len(sys.argv) > 1 else list(REGULI)
+    reguli = [sys.argv[1]] if len(sys.argv) > 1 else ['sosire', 'prioritari', 'doi_la_rand', 'limita']
     capacitate = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     for r in reguli:
         raport(r, capacitate)

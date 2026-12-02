@@ -57,6 +57,15 @@ def csv(v):
     return '\n'.join(','.join(citat(x) for x in rand) for rand in [campuri] + randuri)
 
 
+# Formatul nou din exercițiul „Ce verificăm o dată și ce verificăm la fiecare format?”:
+# conține intenționat o abatere de la R5 (conținut comun), căutată de studenți pe slide
+def markdown(v):
+    campuri, randuri = v
+    linii = ['| ' + ' | '.join(campuri) + ' |', '|' + ' --- |' * len(campuri)]
+    linii += ['| ' + ' | '.join(rand) + ' |' for rand in sorted(randuri)]
+    return '\n'.join(linii)
+
+
 # V2: operații separate, alese printr-o condiție
 def exporta_v2(r, format):
     v = vizibil(r)
@@ -88,3 +97,11 @@ if __name__ == '__main__':
                     ('V3, csv', lambda: exporta_v3(D, FormatorCSV()))]:
         print('---', nume)
         print(f())
+    # exercițiul cu formatul Markdown: v dat direct, cu Dan înaintea Anei
+    print('--- markdown, v = (voluntar, ore; Dan, 2; Ana, 3)')
+    print(markdown((['voluntar', 'ore'], [['Dan', '2'], ['Ana', '3']])))
+    # D scurtat, de pe slide-ul V1
+    scurt = Raport(D.campuri, D.ascunse,
+                   [{'voluntar': 'Ana', 'activitate': 'sortare', 'ore': '3', 'telefon': '0700001'}])
+    print('--- V1, csv, D scurtat')
+    print(exporta_v1(scurt, 'csv'))
