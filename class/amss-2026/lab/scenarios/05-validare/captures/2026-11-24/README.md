@@ -1,6 +1,6 @@
 # Rulări AI — diagrama de clase cu interfață (Laboratorul 5), 24 noiembrie 2026
 
-**Notă, 2 decembrie 2026:** enunțul s-a schimbat după aceste rulări: A2 se numește „chemare permisă” (aici, „fără blocaj”), iar `sosește` și `cheamă()` sunt „permise” (aici, „acceptate”). Rulările nu apar pe slide-uri, deci nu au fost reluate.
+**Serie înlocuită la 2 decembrie 2026:** exemplul laboratorului s-a schimbat (coada de conectare la serverul unui joc: tichet, `admite()`, server), iar promptul a fost rulat din nou în [seria din 2 decembrie 2026](../2026-12-02/README.md). Seria aceasta folosește exemplul vechi (biletele de ordine de la secretariat) și formulările lui: A2 „fără blocaj”, evenimente „acceptate”.
 
 Rulate la cererea titularului, ca lista erorilor posibile din ghid să se sprijine pe răspunsuri păstrate. Nu apar pe slide-uri și nu li se arată studenților înainte de atelier.
 

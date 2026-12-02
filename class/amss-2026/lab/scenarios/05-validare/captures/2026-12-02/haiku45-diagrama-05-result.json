@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 85040,
+  "stop_reason": "end_turn",
+  "session_id": "c63647ec-6a0a-4bb3-a64d-a7802c02b3f1",
+  "total_cost_usd": 0.065248,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 9027,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 9437,
+    "output_tokens_details": {
+      "thinking_tokens": 8127
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9027,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 9437,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9027,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 9027
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 9437,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 9027,
+      "webSearchRequests": 0,
+      "costUSD": 0.065248,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 8127,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9027,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Diagrama variantei L\n\n```mermaid\nclassDiagram\n    direction LR\n    class Server\n    class Registru[\"Registrul cozii\"] {\n        sosește(fel) număr|refuz\n        admite() număr|refuz\n        fixează regula(r)\n    }\n    class ReglăAlegere[\"Regulă de alegere\"] {\n        <<interface>>\n        alege(tichete) tichet\n    }\n    class Tichet {\n        număr\n        fel\n        depășiri\n    }\n    class Sosire[\"În ordinea sosirii\"]\n    class Prioritari[\"Prioritari întâi\"]\n    class DoiLaRand[\"Doi la rând\"]\n    \n    Server ..> Registru : apelează\n    Server ..> Sosire : fixează\n    Server ..> Prioritari : fixează\n    Server ..> DoiLaRand : fixează\n    Registru ..> ReglăAlegere : folosește\n    ReglăAlegere <|.. Sosire\n    ReglăAlegere <|.. Prioritari\n    ReglăAlegere <|.. DoiLaRand\n    Registru --> Tichet : ține\n    \n    note for ReglăAlegere \"pre: o colecție de tichete care așteaptă<br>post: un tichet din colecție\"\n    note for Registru \"admite · dacă cel mai vechi tichet<br>a fost depășit de 2 ori, se admite,<br>altfel se apelează alege()\"\n```\n\n---\n\n# Verificare pe lista de control\n\n**1. Variația** — R5 și R6: \"regula se schimbă de la o perioadă la alta\" și \"un tichet este depășit când este admis un tichet sosit după el\". Regula de alegere variază: trei realizări sunt desenate. Varianta L schimbă **cum** se aplică regula, nu interfața ei.\n\n**2. Realizările** — Exact cele trei din enunț: „În ordinea sosirii\", „Prioritari întâi\", „Doi la rând\", fiecare cu săgeata de realizare spre interfață.\n\n**3. Folosirea** — Registrul depinde de interfață, nu de realizări (Server cunoaște realizările). Server fixează realizarea prin operația `fixează regula(r)` a Registrului (R5).\n\n**4. Ce trece prin interfață** — `alege()` primește coada de tichete (cu câmpurile lor necesare pentru alegere: `număr`, `fel`) și întoarce un tichet din acea colecție. Registrul poate verifica că alegerea e validă.\n\n**5. Regula stabilă** — Stă la Registru, în notă: „dacă cel mai vechi tichet a fost depășit de 2 ori, se admite, altfel se apelează alege()\". Nicio realizare nu o repetă și nicio realizare nu o poate încălca, pentru că nici nu vede `depășiri`.\n\n**6. Contractul interfeței** — E scris: pre: o colecție de tichete care așteaptă; post: un tichet din colecție. Garantează că alegerea e validă.\n\n**7. Datele regulii stabile** — Fiecare tichet are `depășiri` (Tichet); Registrul le ține și le numără. Realizările regulii de alegere nu au acces la `depășiri` (sunt datele Registrului).\n\n**8. Schimbări**\n- **C1** — Apare fel „rezervat\" și regula „Rezervații întâi\". Diagrama se extinde cu o realizare nouă a ReglăAlegere.\n- **C2** — Regula folosește și ora tichete. Contractul interfeței se schimbă: `alege()` primește și informații temporale. O nouă realizare sau o variantă a unei realizări existente.\n\n---\n\n# Presupuneri\n\n- Fiecare tichet are atribut `depășiri` care numără de câte ori a fost depășit (incrementat când se admite un tichet mai tânăr).\n- Interfața `ReglăAlegere` primește o colecție a tichete care stau în coadă și întoarce un tichet (sau referință la el).\n- Server este componenta apelantă care cunoaște realizările și le transmite Registrului prin `fixează regula(r)`.\n- Registrul implementează logica variantei L: condiția pe `depășiri == 2` e în Registru și nu se delegă regulii de alegere.\n- Realizarea „Doi la rând\" are stare internă (câți prioritari consecutivi au fost admiși) care nu trece prin interfață.\n- Atributele „fel\" și „număr\" ale Tichet sunt suficiente pentru alegere (cu excepția orei în varianta C2).\n- Nicio realizare a regulii de alegere nu poate ignora sau ocoli decizia Registrului din varianta L.",
+  "ttft_ms": 74498,
+  "type": "result",
+  "duration_ms": 85160,
+  "uuid": "ebb1fbb2-acfb-460f-b3e6-aea00f27156b",
+  "ttft_stream_ms": 996,
+  "time_to_request_ms": 142,
+  "first_content_frame_ms": 997,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-31T15:33:13.782Z"
+}

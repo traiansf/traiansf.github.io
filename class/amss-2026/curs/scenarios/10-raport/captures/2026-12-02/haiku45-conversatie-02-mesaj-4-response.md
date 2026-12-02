@@ -1,0 +1,1 @@
+**V3 — interfață.** Acum e clar: alte echipe trebuie să adauge formate fără a modifica codul nostru. V3 e singura opțiune — `exportă` rămâne stable, iar fiecare echipă implementează interfeța Formator. V1 și V2 necesită modificări codul nostru pentru fiecare format nou. V3 e arhitectura plug-in ideală pentru această cerință.

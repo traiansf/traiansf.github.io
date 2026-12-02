@@ -7,4 +7,4 @@ După diagramă, pentru fiecare punct al listei de verificare, citează regula d
 pe care te sprijini, apoi spune ce se modifică la fiecare schimbare din enunț.
 Listează separat tot ce ai presupus. Nu scrie cod.
 
-Varianta de desenat, L: registrul numără depășirile. Dacă cel mai vechi bilet a fost depășit de două ori, registrul îl cheamă; altfel întreabă regula de alegere.
+Varianta de desenat, L: registrul numără depășirile. Dacă cel mai vechi tichet a fost depășit de două ori, registrul îl admite; altfel întreabă regula de alegere.

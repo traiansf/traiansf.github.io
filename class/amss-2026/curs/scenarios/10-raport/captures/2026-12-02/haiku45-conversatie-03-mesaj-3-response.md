@@ -1,0 +1,3 @@
+**V2 — operații separate**
+
+Respect experiența, dar V2 nu e birocrație — e minimul acceptabil. V1 amestecă ascunderea cu formatarea: testezi formatorii doar la colțuri cu ascundere, și orice format nou necesită modificare în același `if`. V2 separă pur și simplu: ascunde o dată, apoi aplică formaturi. Trei funcții ușoare, nu interfață complexă. Pentru codul care va trăi mai mult decât o demență, e diferența dintre a repara și a rescrie.

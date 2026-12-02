@@ -1,0 +1,3 @@
+**V2 — operații separate.**
+
+Cu respect pentru experiență: V1 nu e alegerea corectă. Nu e doar "un `if`" — fiecare ramură trebuie să implementeze ascunderea separat, încălcând DRY și R5. V2 oferă simplitatea practică fără birocație: ascunderea se aplică o dată, apoi formatele sunt triviale. Nu e polimorfism plin, dar nu nici spagheti logic. Un `if` în `exportă` care alege între `text(v)` și `csv(v)` e straightforward și respectă responsabilitate. Pentru 15 ani, aceasta e balanța: pragmatism chibzuit, nu compromise pe principii.

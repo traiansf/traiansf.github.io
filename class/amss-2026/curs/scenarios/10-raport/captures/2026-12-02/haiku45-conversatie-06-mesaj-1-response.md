@@ -1,0 +1,3 @@
+**V3 — interfață**
+
+Recomand V3. Deși beneficiarul a cerut doar text și CSV, V3 oferă cea mai bună flexibilitate pentru eventualele extinderi viitoare (JSON, XML, etc.). Interfața Formator elimină condiția din `exportă`, care devine agnostică la format. Fiecare formator e independent și ușor testabil. V2 e mai simplă, dar V3 investe minim în extensibilitate fără a complica codul curent. V1 e cea mai slabă: repetă logica ascunderii și nu se scalează bine.

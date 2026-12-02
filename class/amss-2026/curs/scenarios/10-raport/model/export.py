@@ -15,11 +15,11 @@ class Raport:
 
 
 D = Raport(
-    campuri=['voluntar', 'activitate', 'ore', 'telefon'],
+    campuri=['participant', 'limbaj', 'stele', 'telefon'],
     ascunse={'telefon'},
     inregistrari=[
-        {'voluntar': 'Ana', 'activitate': 'sortare, etichetare', 'ore': '3', 'telefon': '0700001'},
-        {'voluntar': 'Dan', 'activitate': 'atelier "Stejarul"', 'ore': '2', 'telefon': '0700002'},
+        {'participant': 'Ana', 'limbaj': 'Python, Rust', 'stele': '3', 'telefon': '0700001'},
+        {'participant': 'Dan', 'limbaj': 'C "cu clase"', 'stele': '2', 'telefon': '0700002'},
     ])
 
 
@@ -98,10 +98,10 @@ if __name__ == '__main__':
         print('---', nume)
         print(f())
     # exercițiul cu formatul Markdown: v dat direct, cu Dan înaintea Anei
-    print('--- markdown, v = (voluntar, ore; Dan, 2; Ana, 3)')
-    print(markdown((['voluntar', 'ore'], [['Dan', '2'], ['Ana', '3']])))
+    print('--- markdown, v = (participant, stele; Dan, 2; Ana, 3)')
+    print(markdown((['participant', 'stele'], [['Dan', '2'], ['Ana', '3']])))
     # D scurtat, de pe slide-ul V1
     scurt = Raport(D.campuri, D.ascunse,
-                   [{'voluntar': 'Ana', 'activitate': 'sortare', 'ore': '3', 'telefon': '0700001'}])
+                   [{'participant': 'Ana', 'limbaj': 'Python', 'stele': '3', 'telefon': '0700001'}])
     print('--- V1, csv, D scurtat')
     print(exporta_v1(scurt, 'csv'))

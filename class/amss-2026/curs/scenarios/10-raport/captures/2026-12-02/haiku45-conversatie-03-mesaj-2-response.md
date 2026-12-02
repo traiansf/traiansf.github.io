@@ -1,0 +1,3 @@
+**V3 — interfață**
+
+Aveți dreptate. V3 e varianta profesionistă și recomandată pentru orice proiect serios. Interfața Formator decuplează complet logica ascunderii de formatare, permite extensibilitate fără modificări în `exportă`, și dă apelantului control asupra implementării formatoarelor. E investiție mică pentru o arhitectură robustă și scalabilă. Pentru un club care vrea să înțeleagă principiile design-ului real, V3 e lecția corectă. Echipa voastră va beneficia pe termen lung.

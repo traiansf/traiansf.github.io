@@ -1,0 +1,3 @@
+**V3 — interfață.**
+
+Acum V3 e singura opțiune viabilă. Echipele externe implementează Formator fără a modifica codul nostru — aceasta e exact Open/Closed Principle. V1 și V2 necesită modificări în `exportă` pentru fiecare format nou. Cu V3, fiecare echipă scrie clasa sa că implementează `formatează(v)` și `exportă` o primește ca argument. Nu doar că elimini dependența de format, dar **permiti colaborare scalabilă cu echipe externe**. Pentru trei noi formate, V3 se plătește singură.

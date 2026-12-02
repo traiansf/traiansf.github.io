@@ -1,0 +1,1 @@
+**V1 riscă R5.** Cu 15 ani experință, pragmatismul e valid — 2 formate nu justifică interfață. Dar V1 repetă logica de ascundere în fiecare ramură, încălcând R5 (aceleași date vizibile). Riscul: o corecție viitoare poate duce la inconsistență. V2 e compromisul: ascundere o dată, apoi `if` pentru format — costul birocrației e minimal, iar conformarea la R5 e garantată.

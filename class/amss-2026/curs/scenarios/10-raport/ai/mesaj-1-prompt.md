@@ -2,11 +2,11 @@ Echipa noastră trebuie să aleagă una dintre variantele V1–V3 de mai jos. Pe
 
 ## Enunț
 
-O asociație de voluntari exportă periodic raportul activităților. Registrul de activități, componenta pe care o proiectăm, oferă operația `exportă`.
+Un club studențesc de programare participă la Advent of Code (1–25 decembrie) și exportă zilnic raportul clubului: participanții, limbajele și stelele câștigate. Registrul clubului, componenta pe care o proiectăm, oferă operația `exportă`.
 
-- **R1 — context:** raportul este o listă de înregistrări cu aceleași câmpuri, în aceeași ordine: voluntar, activitate, ore, telefon. Nu modelăm păstrarea datelor, trimiterea raportului sau valori pe mai multe rânduri.
+- **R1 — context:** raportul este o listă de înregistrări cu aceleași câmpuri, în aceeași ordine: participant, limbaj, stele, telefon. Nu modelăm păstrarea datelor, trimiterea raportului sau valori pe mai multe rânduri.
 - **R2 — ascundere:** coordonatorul poate marca unele câmpuri ca ascunse. Un câmp ascuns nu apare în niciun format: nici valoarea, nici numele lui.
-- **R3 — text:** câte un rând pentru fiecare înregistrare, cu `nume: valoare` pentru fiecare câmp, separate prin `; `.
+- **R3 — text:** câte un rând pentru fiecare înregistrare, cu câte o pereche `nume: valoare` pentru fiecare câmp; perechile sunt separate prin `; `.
 - **R4 — CSV:** primul rând conține numele câmpurilor, apoi câte un rând pentru fiecare înregistrare; valorile sunt separate prin virgulă; o valoare care conține virgulă sau ghilimele se scrie între ghilimele, iar ghilimelele din ea se dublează.
 - **R5 — conținut comun:** toate formatele arată aceleași înregistrări și aceleași câmpuri vizibile, în aceeași ordine.
 

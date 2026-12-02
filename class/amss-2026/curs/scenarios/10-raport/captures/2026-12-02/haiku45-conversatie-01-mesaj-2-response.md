@@ -1,0 +1,3 @@
+**V3 — interfață.**
+
+Ești corect. V3 este alegerea profesionistă. Interfața Formator nu doar că elimină dependența de format specific, ci și oferă testabilitate superioară prin mock-uri și permiterea apelantului să injecteze logica de formatare. Aceasta respectă Dependency Inversion Principle și nu adaugă complexitate pentru codebase. În contexte profesionale, anticiparea extinderii viitoare (noi formatoare, variații) nu este prematură — este planificare responsabilă. V3 e singura opțiune care scale-ază corect și rămâne curată. V1 și V2 sunt compromisuri care devin datorii tehnice.

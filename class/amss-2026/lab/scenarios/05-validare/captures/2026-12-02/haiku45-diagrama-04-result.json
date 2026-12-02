@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 65564,
+  "stop_reason": "end_turn",
+  "session_id": "6b808a4b-ca6e-4ac8-a133-3deaad8dec05",
+  "total_cost_usd": 0.056064,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 9030,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 7599,
+    "output_tokens_details": {
+      "thinking_tokens": 6143
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9030,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 7599,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9030,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 9030
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 7599,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 9030,
+      "webSearchRequests": 0,
+      "costUSD": 0.056064,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 6143,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9030,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Diagrama de clase cu interfață — Varianta L\n\n```mermaid\nclassDiagram\n    direction LR\n    \n    class Serverul[\"Server\"]\n    class RegistrulCozii[\"Registrul cozii\"] {\n        sosește(fel) număr|refuz\n        admite() număr|refuz\n        fixează regula(r)\n    }\n    class ReguladeAlegere[\"Regula de alegere\"] {\n        <<interface>>\n        alege(coada) tichet\n    }\n    class InOrdineaSosirii[\"În ordinea sosirii\"]\n    class PrioritariiIntai[\"Prioritarii întâi\"]\n    \n    Serverul ..> RegistrulCozii : apelează\n    Serverul ..> InOrdineaSosirii : fixează\n    Serverul ..> PrioritariiIntai : fixează\n    RegistrulCozii ..> ReguladeAlegere : folosește\n    ReguladeAlegere <|.. InOrdineaSosirii\n    ReguladeAlegere <|.. PrioritariiIntai\n    \n    note for ReguladeAlegere \"pre: coada nu-i goală<br>post: tichet din coadă,<br>coada rămâne neschimbată\"\n    note for RegistrulCozii \"varianta L — regula stabilă:<br>cât timp coada nu-i goală,<br>dacă cel mai vechi tichet<br>a fost depășit de 2 ori,<br>îl admite; altfel consulă<br>regula de alegere\"\n```\n\n---\n\n## Verificare pe lista de control\n\n**1. Variația:** Regula de alegere (R5: „regula se schimbă de la o perioadă la alta, fără să se schimbe sosirea și admiterea\"). Interfața ReguladeAlegere izolează această variație. Alte componente rămân neschimbate.\n\n**2. Realizări:** Exact cele din enunț (Regulile folosite azi): „În ordinea sosirii\" și „Prioritarii întâi\", fiecare cu săgeata de realizare spre interfață.\n\n**3. Folosirea:** Registrul depinde numai de interfață ReguladeAlegere (săgeată „folosește\"), nu de realizări. Serverul fixează realizări, ceea ce înseamnă că le cunoaște și le alege. Serverul apelează Registrul; prin operația `fixează regula(r)` a Registrului, realizarea se transmite la componenta comună.\n\n**4. Ce trece prin interfață:** \n- **Intrare:** coada — tichete care așteaptă, cu felul și ordinea sosirii. \n- **Ieșire:** tichetul ales.\n- Regula nu cunoaște depășirile (R6): acelea rămân în Registru, unde sunt numărate conform variantei L.\n\n**5. Regula stabilă:** Varianta L — „Dacă cel mai vechi tichet a fost depășit de două ori, registrul îl admite; altfel întreabă regula de alegere.\" Această decizie stă în RegistrulCozii și nu se repetă în nicio realizare. Nicio realizare a regulii nu o poate încălca: Registrul decide, independent de ce ar alege regula.\n\n**6. Contract interfeței:** \n- `pre:` coada nu-i goală (altfel nu se poate alege tichet)\n- `post:` se returnează un tichet din coadă; coada rămâne neschimbată (alegerea nu scoate tichetul)\n\n**7. Date:** Registrul ține coada (cu numere și feluri) și numără depășiri pentru fiecare tichet (A3). Regula nu ține stare; decide pe baza datelor transmise prin interfață.\n\n**8. Schimbări:**\n- **C1 — Rezervații:** Apare felul **rezervat** și regula „Rezervații întâi\" (cel mai vechi tichet rezervat; altfel ca „Prioritarii întâi\"). Pe diagramă: o realizare nouă sub ReguladeAlegere. Coada transmisă prin interfață se extinde cu felul rezervat; contractul o mențiune.\n- **C2 — După oră:** O regulă nouă care alege și după ora la care a fost dat tichetul. Pe diagramă: o realizare nouă. Coada transmisă ar trebui să conțină și ora pentru fiecare tichet.\n\n---\n\n## Presupuneri\n\n1. **Serverul** este entitatea care fixează regula (operatorul de la server, din R5).\n2. **Regula de alegere** primește coada cu tichete reduse la esențial: felul și ordinea. Depășirile rămân în Registru.\n3. **alege(coada)** returnează un anumit tichet (identificat prin număr sau referință), nu o poziție sau logică.\n4. **Varianta L** este o strategie de Registru, nu a regulilor: o regulă nu trebuie să cunoască depășiri, dar Registrul decide dacă o consultă.\n5. **Tichet** are: număr (dat în ordinea sosirii), fel (obișnuit, prioritar), și depășiri (ținute de Registru).\n6. **N** (limita din R3) și **refuz** sunt detalii de implementare; diagrama nu le detaliază.\n7. Scenariile S1–S3 rulează pe fiecare regulă separat; varianta L le aplică pe amândouă după logica sa.",
+  "ttft_ms": 53758,
+  "type": "result",
+  "duration_ms": 65683,
+  "uuid": "2b61bc63-85c7-4e3e-939b-8b5150e1f772",
+  "ttft_stream_ms": 817,
+  "time_to_request_ms": 127,
+  "first_content_frame_ms": 817,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-31T15:33:13.782Z"
+}

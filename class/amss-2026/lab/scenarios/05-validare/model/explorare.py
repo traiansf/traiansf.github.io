@@ -1,19 +1,19 @@
-"""Explorarea modelului din Laboratorul 5 (biletele de ordine de la secretariat).
+"""Explorarea modelului din Laboratorul 5 (coada de conectare la serverul unui joc).
 
 Utilizare: python explorare.py [regula] [capacitate]
   regula: sosire | prioritari | doi_la_rand | limita | un_prioritar
           (fără argument: primele patru, cele de pe slide-uri)
-  capacitate: câte bilete pot aștepta simultan (implicit 3)
+  capacitate: câte tichete pot aștepta simultan (implicit 3)
 Nu are dependențe; fiecare rulare dă același rezultat.
 
-O stare a modelului: biletele care așteaptă, în ordinea sosirii, fiecare cu
+O stare a modelului: tichetele care așteaptă, în ordinea sosirii, fiecare cu
 felul lui (o = obișnuit, p = prioritar) și numărul de depășiri, oprit la 3
-(„3 sau mai multe”), plus câți prioritari au fost chemați la rând (numai
+(„3 sau mai multe”), plus câți prioritari au fost admiși la rând (numai
 pentru regulile din CU_SERIE).
-Evenimente: sosește(o), sosește(p) când mai este loc; cheamă() când așteaptă
-cel puțin un bilet. Un bilet este depășit când este chemat un bilet sosit
+Evenimente: sosește(o), sosește(p) când mai este loc; admite() când așteaptă
+cel puțin un tichet. Un tichet este depășit când este admis un tichet sosit
 după el.
-Proprietatea A3: niciun bilet nu este depășit de mai mult de două ori.
+Proprietatea A3: niciun tichet nu este depășit de mai mult de două ori.
 """
 import sys
 from collections import deque
@@ -55,7 +55,7 @@ def un_prioritar(coada, serie):
 
 
 def limita(coada, serie):
-    """Registrul aplică limita: cel mai vechi bilet, depășit de două ori, trece întâi."""
+    """Registrul aplică limita: cel mai vechi tichet, depășit de două ori, trece întâi."""
     if coada[0][1] >= LIMITA:
         return 0
     return prioritar_intai(coada)
@@ -63,7 +63,7 @@ def limita(coada, serie):
 
 REGULI = {'sosire': sosire, 'prioritari': prioritari, 'doi_la_rand': doi_la_rand, 'limita': limita,
           'un_prioritar': un_prioritar}
-# Regulile care folosesc argumentul serie (câți prioritari au fost chemați la rând).
+# Regulile care folosesc argumentul serie (câți prioritari au fost admiși la rând).
 CU_SERIE = {'doi_la_rand', 'un_prioritar'}
 
 
@@ -82,7 +82,7 @@ def evenimente(regula, stare, capacitate):
         serie_noua = 0
         if regula in CU_SERIE:
             serie_noua = min(serie + 1, 2) if fel == 'p' else 0
-        rezultat.append((f'cheamă()={fel}', (noua, serie_noua)))
+        rezultat.append((f'admite()={fel}', (noua, serie_noua)))
     return rezultat
 
 
@@ -112,7 +112,7 @@ def secventa(parinte, s):
 
 def raport(regula, capacitate):
     parinte, tranzitii = exploreaza(regula, capacitate)
-    print(f'{regula}, cel mult {capacitate} bilete: {len(parinte)} stări accesibile, {tranzitii} tranziții')
+    print(f'{regula}, cel mult {capacitate} tichete: {len(parinte)} stări accesibile, {tranzitii} tranziții')
     rele = [s for s in parinte if any(d > LIMITA for _, d in s[0])]
     if rele:
         print('  A3 (așteptare limitată): încălcată, prin', ', '.join(secventa(parinte, rele[0])))

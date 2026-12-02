@@ -1,0 +1,3 @@
+**V3 — interfață.**
+
+V3 oferă cel mai bun echilibru între claritate și flexibilitate. Separarea explicită a ascunderii (prin `vizibil`) de formatare este principial corectă și respectă responsabilitatea unică. Interfața Formator deschide codul la extensii viitoare fără modificări în `exportă`, ceea ce respectă principiul Open/Closed. Chiar dacă momentan avem doar text și CSV, designul nu este fragil la schimbări — adăugarea unui nou format nu implică modificarea codului existent. V1 amestecă responsabilități și devine greu de menținut. V2 este pragmatică, dar V3 nu adaugă complexitate semnificativă și oferă flexibilitate pe termen lung.

@@ -1,14 +1,14 @@
-# Sprijin facultativ pentru discuție — biletele de ordine
+# Sprijin facultativ pentru discuție — coada de conectare
 
 Folosiți [enunțul](scenario.md) la lucrul individual și la discuția în plen. Notițele sunt facultative, rămân la voi și nu se predau.
 
 ## Proprietăți
 
-Pentru A1 (chemat o dată), A2 (chemare permisă) și A3 (așteptare limitată): ce stare sau execuție ar infirma-o? Ce ar stabili-o?
+Pentru A1 (admis o dată), A2 (admitere permisă) și A3 (așteptare limitată): ce stare sau execuție ar infirma-o? Ce ar stabili-o?
 
 ## Trasări
 
-Pentru fiecare scenariu: la fiecare chemare, notați biletul chemat, biletele care rămân și de câte ori a fost depășit fiecare. Întrebări de verificare: pe cine depășește un bilet chemat? Poate fi depășit un bilet prioritar? Ce își amintește regula „Doi la rând” de la o chemare la alta?
+Pentru fiecare scenariu: la fiecare admitere, notați tichetul admis, tichetele care rămân și de câte ori a fost depășit fiecare. Întrebări de verificare: pe cine depășește un tichet admis? Poate fi depășit un tichet prioritar? Ce își amintește regula „Doi la rând” de la o admitere la alta?
 
 ## Ce stabilește o explorare
 
@@ -16,7 +16,7 @@ Scrieți în cuvinte ce am aflat dintr-o explorare fără contraexemplu cu N = 2
 
 ## Atelierul de diagrame
 
-Construiți diagrama de clase cu interfață a variantei L (registrul numără depășirile și cheamă cel mai vechi bilet când a fost depășit de două ori; altfel întreabă regula de alegere) după [specificație](../../diagrame/clase-interfata.md) și verificați-o punct cu punct. Întrebări de verificare: cine ține depășirile? Ce primește `alege`? Poate o realizare să încalce A3 (așteptare limitată)? Cine fixează realizarea folosită?
+Construiți diagrama de clase cu interfață a variantei L (registrul numără depășirile și admite cel mai vechi tichet când a fost depășit de două ori; altfel întreabă regula de alegere) după [specificație](../../diagrame/clase-interfata.md) și verificați-o punct cu punct. Întrebări de verificare: cine ține depășirile? Ce primește `alege`? Poate o realizare să încalce A3 (așteptare limitată)? Cine fixează realizarea folosită?
 
 ## Exercițiu suplimentar, pentru studiu individual
 

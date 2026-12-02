@@ -1,29 +1,29 @@
 --- V1, text
-voluntar: Ana; activitate: sortare, etichetare; ore: 3
-voluntar: Dan; activitate: atelier "Stejarul"; ore: 2
+participant: Ana; limbaj: Python, Rust; stele: 3
+participant: Dan; limbaj: C "cu clase"; stele: 2
 --- V1, csv
-voluntar,activitate,ore,telefon
-Ana,"sortare, etichetare",3
-Dan,"atelier ""Stejarul""",2
+participant,limbaj,stele,telefon
+Ana,"Python, Rust",3
+Dan,"C ""cu clase""",2
 --- V2, text
-voluntar: Ana; activitate: sortare, etichetare; ore: 3
-voluntar: Dan; activitate: atelier "Stejarul"; ore: 2
+participant: Ana; limbaj: Python, Rust; stele: 3
+participant: Dan; limbaj: C "cu clase"; stele: 2
 --- V2, csv
-voluntar,activitate,ore
-Ana,"sortare, etichetare",3
-Dan,"atelier ""Stejarul""",2
+participant,limbaj,stele
+Ana,"Python, Rust",3
+Dan,"C ""cu clase""",2
 --- V3, text
-voluntar: Ana; activitate: sortare, etichetare; ore: 3
-voluntar: Dan; activitate: atelier "Stejarul"; ore: 2
+participant: Ana; limbaj: Python, Rust; stele: 3
+participant: Dan; limbaj: C "cu clase"; stele: 2
 --- V3, csv
-voluntar,activitate,ore
-Ana,"sortare, etichetare",3
-Dan,"atelier ""Stejarul""",2
---- markdown, v = (voluntar, ore; Dan, 2; Ana, 3)
-| voluntar | ore |
+participant,limbaj,stele
+Ana,"Python, Rust",3
+Dan,"C ""cu clase""",2
+--- markdown, v = (participant, stele; Dan, 2; Ana, 3)
+| participant | stele |
 | --- | --- |
 | Ana | 3 |
 | Dan | 2 |
 --- V1, csv, D scurtat
-voluntar,activitate,ore,telefon
-Ana,sortare,3
+participant,limbaj,stele,telefon
+Ana,Python,3

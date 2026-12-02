@@ -1,0 +1,3 @@
+**V3 — interfață**
+
+Acum e clar: V3 e singura alegere corectă. Alte echipe trebuie să adauge formate fără a vă modifica codul — asta e exact ce face interfața Formator. Implementează orice format pe baza interfeței, apelantul injectează formatorul, iar `exportă(raport, f)` rămâne neschimbată pentru veșnicii. V1 și V2 necesită modificări în codul vostru. V3 e singura care scalizează pe orizontală pentru mai mulți colaboratori.

@@ -2,7 +2,9 @@
 
 Instrument: Claude Code 2.1.331, `claude -p --model claude-haiku-4-5 --safe-mode`, fără unelte, fără contextul proiectului. `conversatie.py` trimite patru mesaje: primul pornește un context nou, următoarele continuă aceeași sesiune prin `--resume`, din același director temporar gol (de aceea sesiunea a fost salvată local pe durata conversației). Temperatura nu este raportată; efortul nu a fost setat explicit.
 
-**Notă, 2 decembrie 2026:** `context-raport.md`, trimis în mesajul 1, cuprinde regulile R1–R5, propoziția despre beneficiar și variantele V1–V3 din enunțul de la 24 noiembrie; față de el, enunțul curent (`brief.md`) a schimbat numai formularea lui R3 și a lui V2. Raportul D, V3′ și schimbările C1–C3 nu au fost trimise. Nicio denumire nu s-a schimbat, deci conversațiile nu au fost reluate. Pe slide-uri, de la această dată: răspunsul 02 la mesajul 1 apare pe slide-ul „Primul mesaj”, iar răspunsul 02 la mesajul 2 este redat integral.
+**Serie înlocuită la 2 decembrie 2026:** exemplul cursului s-a schimbat (raportul Advent of Code al unui club studențesc), iar conversațiile au fost reluate în [seria din 2 decembrie 2026](../2026-12-02/README.md); aceasta rămâne arhivată și nu mai apare pe slide-uri.
+
+**Notă, 2 decembrie 2026 (dinaintea reluării):** `context-raport.md`, trimis în mesajul 1, cuprinde regulile R1–R5, propoziția despre beneficiar și variantele V1–V3 din enunțul de la 24 noiembrie; față de el, enunțul curent (`brief.md`) a schimbat numai formularea lui R3 și a lui V2. Raportul D, V3′ și schimbările C1–C3 nu au fost trimise. Nicio denumire nu s-a schimbat, deci conversațiile nu au fost reluate. Pe slide-uri, de la această dată: răspunsul 02 la mesajul 1 apare pe slide-ul „Primul mesaj”, iar răspunsul 02 la mesajul 2 este redat integral.
 
 ## Mesajele
 
