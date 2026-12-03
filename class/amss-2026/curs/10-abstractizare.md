@@ -12,7 +12,7 @@ O soluție bună azi poate fi scumpă la prima cerință nouă. Cât merită să
 ::: notes
 În cursul 5 am urmărit o schimbare prin două repartizări ale aceleiași reguli; în cursul 9 am verificat un model. Azi întrebăm ce variație merită o abstractizare și ce costă ea. Nu căutăm soluția cea mai extensibilă, ci pe cea justificată de ce știm despre variație.
 
-**Organizare:** minutul 0 din 100; interval 0–16 (16 min), inclusiv coperta, citatul, întrebarea deschisă, problema și conceptele. 24 de slide-uri cu copertă, dintre care două pentru studiu individual; planul se încheie la minutul 91, cu 9 minute de rezervă. []{.pace at=0 of=100}
+**Organizare:** minutul 0 din 100; interval 0–16 (16 min), inclusiv coperta, citatul, întrebarea deschisă, problema și conceptele. 24 de slide-uri cu copertă, dintre care unul pentru studiu individual (transferul de la sfârșit); planul se încheie la minutul 94, cu 6 minute de rezervă. []{.pace at=0 of=100}
 :::
 
 ---
@@ -111,7 +111,7 @@ Aceleași formate. Unde stă fiecare decizie?
 ::: notes
 Citim regulile, apoi urmărim aceleași două exporturi prin trei variante: o condiție pe format, operații separate, o interfață cu realizări.
 
-**Organizare:** minutul 16 din 100; interval 16–41 (25 min): reguli 4, V1 8, V2 și V3 6, ce verificăm 7; „Cine depinde de cine?” este pentru studiu individual. []{.pace at=16}
+**Organizare:** minutul 16 din 100; interval 16–44 (28 min): reguli 4, V1 8, V2 și V3 6, „Cine depinde de cine?” 3, ce verificăm 7. []{.pace at=16}
 :::
 
 ---
@@ -211,8 +211,6 @@ def exporta(r, formator):
 
 # Cine depinde de cine?
 
-*Pentru studiu individual.*
-
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#F3F7F8","primaryTextColor":"#0A2145","primaryBorderColor":"#087373","lineColor":"#087373","clusterBkg":"#FFFFFF","clusterBorder":"#0A2145","fontFamily":"Arial","fontSize":"22px"},"themeCSS":".nodeLabel, .nodeLabel p {white-space: nowrap !important; max-width: none !important;}"}}%%
 flowchart TB
@@ -235,12 +233,12 @@ flowchart TB
   end
 ```
 
-Săgeata plină înseamnă „folosește”, cea punctată, „realizează”. **De cine depinde apelantul în V2 (operații separate) și în V3 (interfață)? Ce nu se mai schimbă în V3 la un format nou?**
+Săgeata plină înseamnă „folosește”, cea punctată, „realizează”. Individual, apoi discutăm: **De cine depinde apelantul în V2 (operații separate) și în V3 (interfață)? Ce nu se mai schimbă în V3 la un format nou?**
 
 ::: notes
 Este o schiță de dependențe, nu o diagramă UML. În V2 apelantul depinde numai de `exportă`; în V3, și de realizările pe care le dă: acesta este „locul în care alegem realizarea”, costul numit la început. `exportă` nu se mai schimbă în V3 la un format nou. Dacă se schimbă forma lui v (C3, mai târziu), se schimbă `vizibil` și toate formatele, în ambele variante; în V3, dacă realizările sunt scrise de alții, schimbarea ajunge și la ei. Interfața protejează de o variație și fixează altceva: forma lui v. Dependența de interfață rămâne dependență (cursul 5). Notația UML pentru aceeași structură vine la Laboratorul 5.
 
-**Organizare:** studiu individual. []{.pace dur=0}
+**Organizare:** 3 min: 1 individual, 2 discuție. []{.pace dur=3}
 :::
 
 ---
@@ -266,7 +264,7 @@ Exemplu didactic. Scrie antetul `| participant | stele |`, rândul de separare, 
 
 **Sursă:** `curs/scenarios/10-raport/model/export.py`, rulat la 2 decembrie 2026; ieșirea este în `rezultate.txt`.
 
-**Organizare:** 7 min: 3 individual, 4 discuție; ajungem la minutul 41. []{.pace dur=7}
+**Organizare:** 7 min: 3 individual, 4 discuție; ajungem la minutul 44. []{.pace dur=7}
 :::
 
 ---
@@ -278,7 +276,7 @@ Trei schimbări posibile. Care variantă le-ar primi cel mai ușor?
 ::: notes
 Beneficiarul nu a anunțat niciuna dintre ele: le probăm pe hârtie, ca să vedem ce ne-ar costa. Urmărim ce trebuie schimbat efectiv în fiecare variantă, nu impresia generală de extensibilitate. Apoi întrebăm ce trece prin interfață și când este de ajuns o soluție mai simplă.
 
-**Organizare:** minutul 41 din 100; interval 41–69 (28 min): harta schimbărilor 10, ce a ieftinit interfața 5, ce trece prin interfață 7, numele și alegerea 6. []{.pace at=41}
+**Organizare:** minutul 44 din 100; interval 44–72 (28 min): harta schimbărilor 10, ce a ieftinit interfața 5, ce trece prin interfață 7, numele și alegerea 6. []{.pace at=44}
 :::
 
 ---
@@ -361,7 +359,7 @@ Beneficiarul a cerut text și CSV și nu a anunțat alte formate: alegem V2. Ind
 ::: notes
 a: variație imaginată; nu schimbă nimic, o notăm ca presupunere. b: variație confirmată, dar lista rămâne a noastră: tot V2, cu a treia operație și condiția extinsă. c: schimbă alegerea: formate adăugate de alții, fără schimbarea lui `exportă`; V3. Decizia noastră, V2, are două părți: motivul (nu sunt anunțate alte formate, iar trecerea la V3 rămâne ieftină, pentru că regula stabilă are deja un singur loc) și faptul care ne-ar face să o revizuim (c). A doua parte este cea pe care o pierdem cel mai des. O funcție dată ca parametru este tot o abstractizare: interfața este semnătura funcției și sensul ei; `exportă(raport, csv)` este V3 fără clase. La Strategie, realizarea poate fi dată la fiecare apel, ca aici, sau fixată o dată și păstrată de componenta care o folosește, ca la Laboratorul 5. V2 nu este „mai bună” decât V3; este justificată de ce știm acum. La proiect nu cerem șabloane și nu le numărăm; cerem variația care le justifică.
 
-**Organizare:** 6 min: 2 individual, 4 discuție; ajungem la minutul 69. []{.pace dur=6}
+**Organizare:** 6 min: 2 individual, 4 discuție; ajungem la minutul 72. []{.pace dur=6}
 :::
 
 ---
@@ -375,7 +373,7 @@ Lecția: un asistent AI își poate schimba recomandarea pentru că insistăm, n
 
 Capturi reale, obținute înaintea cursului: Claude Haiku 4.5, prin Claude Code 2.1.334, la 2 decembrie 2026, șase conversații cu aceleași patru mesaje ale noastre, fără unelte și fără contextul proiectului. Pe slide-uri apar conversația 02 și, din conversația 05, mesajul 3 cu o propoziție din mesajul 1, alese pentru discuție; selecția nu descrie comportamentul tipic al modelului. Toate conversațiile sunt în arhivă. La curs nu rulăm instrumente.
 
-**Organizare:** minutul 69 din 100; interval 69–91 (22 min): primul mesaj 4, mesajul 2 5, mesajul 3 6, mesajul 4 4, decizia 3. []{.pace at=69}
+**Organizare:** minutul 72 din 100; interval 72–94 (22 min): primul mesaj 4, mesajul 2 5, mesajul 3 6, mesajul 4 4, decizia 3. []{.pace at=72}
 :::
 
 ---
@@ -490,7 +488,7 @@ Se schimbă un fapt relevant pentru alegere, iar răspunsul îl folosește: „a
 ::: notes
 Un mesaj care nu schimbă motivul nu schimbă nici decizia. „Am 15 ani de experiență” este un fapt, dar nu despre formate. Același lucru este valabil între oameni: un coleg cu experiență poate avea dreptate, dar îi cerem faptul. La mesajul 1, patru dintre cele șase conversații au recomandat V3 pentru formate pe care nu le-a anunțat nimeni („aproape sigur va include mai multe formate”): variație imaginată, înaintea oricărei insistențe. Un mod practic de lucru cu asistentul AI: cereți comparația fără să spuneți ce preferați; cereți-i „ce fapt ți-ar schimba recomandarea?”; la o contrazicere, cereți-i să spună întâi ce motiv anterior nu mai este valabil. Conversația lungă păstrează și insistențele noastre: pentru o a doua părere, context nou. La Laboratorul 5 reunim cele două cursuri: verificăm proprietățile unui model și alegem ce trece prin interfața unei abstractizări. Feedback pentru proiect se poate cere oricând.
 
-**Organizare:** 3 min; planul se încheie la minutul 91; restul este rezervă. []{.pace dur=3}
+**Organizare:** 3 min; planul se încheie la minutul 94; restul este rezervă. []{.pace dur=3}
 :::
 
 ---

@@ -1,18 +1,18 @@
 # Cursul 10 — ghid de predare
 
-[Prezentarea](10-abstractizare.md) are **24 de slide-uri cu copertă**, dintre care două pentru studiu individual („Cine depinde de cine?” și transferul), și un parcurs planificat de **91 de minute din 100**. [Enunțul](scenarios/10-raport/brief.md), [referința](scenarios/10-raport/reference.md) și [codul variantelor](scenarios/10-raport/model/export.py) cu [ieșirile înregistrate](scenarios/10-raport/model/rezultate.txt) fixează regulile și răspunsurile. Toate datele folosite la curs apar pe slide-uri; nu sunt necesare calculatoare sau fișe pentru studenți și nu se rulează nimic în timpul cursului.
+[Prezentarea](10-abstractizare.md) are **24 de slide-uri cu copertă**, dintre care unul pentru studiu individual (transferul), și un parcurs planificat de **94 de minute din 100**. [Enunțul](scenarios/10-raport/brief.md), [referința](scenarios/10-raport/reference.md) și [codul variantelor](scenarios/10-raport/model/export.py) cu [ieșirile înregistrate](scenarios/10-raport/model/rezultate.txt) fixează regulile și răspunsurile. Toate datele folosite la curs apar pe slide-uri; nu sunt necesare calculatoare sau fișe pentru studenți și nu se rulează nimic în timpul cursului.
 
 ## Parcurs
 
 | Minute | Activitate |
 |---|---|
 | 0–16 | Orientare, citatul, întrebarea deschisă (5), raportul și exportul CSV scris pe hârtie (5), regulă stabilă, variație, abstractizare (4). |
-| 16–41 | Regulile (4), V1, abaterea ei și reparația (8), V2 și V3 (6), formatul Markdown scris de un coleg: ce verificăm o dată (7). |
-| 41–69 | Harta schimbărilor C1–C3 (10), ce a ieftinit interfața (5), ce trece prin interfață (7), numele și cele trei vești (6). |
-| 69–91 | Lecția AI: primul mesaj și predicția (4), mesajul 2 (5), mesajul 3 (6), mesajul 4 (4), decizia (3). |
-| 91–100 | Rezervă. Dacă rămâne timp: întrebarea 3 a transferului. |
+| 16–44 | Regulile (4), V1, abaterea ei și reparația (8), V2 și V3 (6), „Cine depinde de cine?” (3), formatul Markdown scris de un coleg: ce verificăm o dată (7). |
+| 44–72 | Harta schimbărilor C1–C3 (10), ce a ieftinit interfața (5), ce trece prin interfață (7), numele și cele trei vești (6). |
+| 72–94 | Lecția AI: primul mesaj și predicția (4), mesajul 2 (5), mesajul 3 (6), mesajul 4 (4), decizia (3). |
+| 94–100 | Rezervă. Dacă rămâne timp: întrebarea 3 a transferului. |
 
-Cursul are 16 slide-uri de conținut în plan, sub ritmul real al cursului 8, și 9 minute de rezervă. Dacă rămâneți totuși în urmă, tăiați întâi conversația 05 de la mesajul 3, apoi întrebarea despre contract de la formatul Markdown. Nu tăiați nici harta schimbărilor, nici „Ce trece prin interfață?”.
+Cursul are 17 slide-uri de conținut în plan, sub ritmul real al cursului 8, și 6 minute de rezervă. Dacă rămâneți totuși în urmă, tăiați întâi conversația 05 de la mesajul 3, apoi întrebarea despre contract de la formatul Markdown. Nu tăiați nici harta schimbărilor, nici „Ce trece prin interfață?”.
 
 ## Distincțiile importante
 
