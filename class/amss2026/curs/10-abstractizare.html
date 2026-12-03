@@ -642,8 +642,9 @@ break-inside: avoid;
 </div>
 <div id="v1-condiție-pe-format" class="slide section level1">
 <h1>V1 (condiție pe format)</h1>
-<p><strong>R2 (ascundere):</strong> un câmp ascuns nu apare, nici măcar numele lui. <strong>D, scurtat:</strong> participant, limbaj, stele, telefon (ascuns); Ana, Python, 3, 0700001.</p>
-<div class="sourceCode" id="cb1" tabindex="0"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="kw">def</span> exporta(r, <span class="bu">format</span>):  <span class="co"># citat aplică R4: ghilimelele</span></span>
+<p><strong>R2 (ascundere):</strong> un câmp ascuns nu apare, nici numele lui.</p>
+<p><strong>Raportul D, scurtat:</strong> participant, limbaj, stele, telefon (ascuns); Ana, Python, 3, 0700001.</p>
+<div class="sourceCode" id="cb1" tabindex="0"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="kw">def</span> exporta(r, <span class="bu">format</span>):  <span class="co"># citat: ghilimele (R4)</span></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">format</span> <span class="op">==</span> <span class="st">&#39;text&#39;</span>:</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>        linii <span class="op">=</span> [<span class="st">&#39;; &#39;</span>.join(<span class="ss">f&#39;</span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>i[c]<span class="sc">}</span><span class="ss">&#39;</span> <span class="cf">for</span> c <span class="kw">in</span> r.campuri <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> r.ascunse)</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>                 <span class="cf">for</span> i <span class="kw">in</span> r.inregistrari]</span>
@@ -652,7 +653,7 @@ break-inside: avoid;
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>        linii <span class="op">+=</span> [<span class="st">&#39;,&#39;</span>.join(citat(i[c]) <span class="cf">for</span> c <span class="kw">in</span> r.campuri <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> r.ascunse)</span>
 <span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>                  <span class="cf">for</span> i <span class="kw">in</span> r.inregistrari]</span>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&#39;</span><span class="ch">\n</span><span class="st">&#39;</span>.join(linii)</span></code></pre></div>
-<p>Individual, apoi discutăm: <strong>ce întoarce <span class="operatie">exportă</span> pentru D scurtat, în CSV? Ce regulă este încălcată? De ce nu se vede la exportul text? Cum ați aplica R2 <span class="nowrap">într-un</span> singur loc, păstrând condiția?</strong></p>
+<p>Individual, apoi discutăm: <strong>ce întoarce <span class="operatie">exportă</span> pentru raportul D scurtat, în CSV? Ce regulă este încălcată? De ce nu se vede la text? Cum ați aplica R2 <span class="nowrap">într-un</span> singur loc, păstrând condiția?</strong></p>
 </div>
 <div id="v2-operații-separate-și-v3-interfață" class="slide section level1">
 <h1>V2 (operații separate) și V3 (interfață)</h1>

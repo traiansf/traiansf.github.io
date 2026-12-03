@@ -138,10 +138,12 @@ R2 și R5 privesc toate formatele: împreună, ele formează regula stabilă. R3
 
 # V1 (condiție pe format)
 
-**R2 (ascundere):** un câmp ascuns nu apare, nici măcar numele lui. **D, scurtat:** participant, limbaj, stele, telefon (ascuns); Ana, Python, 3, 0700001.
+**R2 (ascundere):** un câmp ascuns nu apare, nici numele lui.
+
+**Raportul D, scurtat:** participant, limbaj, stele, telefon (ascuns); Ana, Python, 3, 0700001.
 
 ```python
-def exporta(r, format):  # citat aplică R4: ghilimelele
+def exporta(r, format):  # citat: ghilimele (R4)
     if format == 'text':
         linii = ['; '.join(f'{c}: {i[c]}' for c in r.campuri if c not in r.ascunse)
                  for i in r.inregistrari]
@@ -152,7 +154,7 @@ def exporta(r, format):  # citat aplică R4: ghilimelele
     return '\n'.join(linii)
 ```
 
-Individual, apoi discutăm: **ce întoarce `exportă` pentru D scurtat, în CSV? Ce regulă este încălcată? De ce nu se vede la exportul text? Cum ați aplica R2 într-un singur loc, păstrând condiția?**
+Individual, apoi discutăm: **ce întoarce `exportă` pentru raportul D scurtat, în CSV? Ce regulă este încălcată? De ce nu se vede la text? Cum ați aplica R2 într-un singur loc, păstrând condiția?**
 
 ::: notes
 Exemplu didactic. `exportă` întoarce `participant,limbaj,stele,telefon`, apoi `Ana,Python,3`: numele câmpului ascuns apare, contrar lui R2, iar antetul are patru nume pentru trei valori. Este încălcată și R5 (conținut comun): textul arată trei câmpuri, antetul CSV patru. Decizia trebuia luată în trei locuri; apare în două (la text și la valorile CSV) și lipsește la antet. Întrebați de ce nu se vede abaterea la exportul text. Exportul text și un raport fără câmpuri ascunse nu arată nimic: cine testează numai așa spune „am testat, merge” (cursul 9). Reparația: lista câmpurilor vizibile, calculată o dată, înaintea condiției. V1 astfel reparată are regula stabilă într-un singur loc și tot o condiție pe format: problema lui V1 nu este condiția, ci regula copiată, ca la cursul 5 (varianta cu reguli copiate). În cod, r este raportul, i o înregistrare; `citat` aplică R4.
