@@ -45,7 +45,7 @@ Gândiți-vă la un proiect în care s-a întâmplat unul dintre aceste lucruri:
 **Ce se schimba, de fapt? Ce ar fi trebuit să știe autorul ca să aleagă altfel?**
 
 ::: notes
-Nu căutăm un singur răspuns corect. Primul caz: o regulă copiată (cursul 5). Al doilea: interfețe cu o singură realizare, configurări pe care nu le-a folosit nimeni. Amândouă sunt costuri; diferă cine le plătește și când. Reținem exemplele în care variația chiar a venit și pe cele în care nu a venit niciodată: de ele depinde dacă pregătirea a meritat.
+Nu căutăm un singur răspuns corect. Primul caz: o regulă copiată (cursul 5). Al doilea: interfețe cu o singură variantă de cod, configurări pe care nu le-a folosit nimeni. Amândouă sunt costuri; diferă cine le plătește și când. Reținem exemplele în care variația chiar a venit și pe cele în care nu a venit niciodată: de ele depinde dacă pregătirea a meritat.
 
 **Organizare:** 5 min: întrebare către clasă; notăm câteva exemple. []{.pace dur=5}
 :::
@@ -86,7 +86,7 @@ CSV: `participant,limbaj,stele`, apoi `Ana,"Python, Rust",3` și `Dan,"C ""cu cl
 
 **Variația** este ceea ce se poate schimba independent de rest: aici, formatul. **Regula stabilă** rămâne aceeași oricare ar fi formatul: aici, R2 (ascundere).
 
-O **abstractizare** pune variația în spatele unei **interfețe**: apelantul știe ce primește și ce întoarce operația, nu și cum lucrează fiecare **realizare**.
+O **abstractizare** pune variația în spatele unei **interfețe**: apelantul știe ce primește și ce întoarce operația, nu și cum lucrează fiecare **realizare**: o componentă care oferă operația interfeței (în UML, ea „realizează” interfața; în programare i se mai spune „implementare”).
 
 Orice abstractizare are un **cost**: o interfață de convenit și de păstrat, un salt în plus la citire, un loc în care alegem realizarea.
 
