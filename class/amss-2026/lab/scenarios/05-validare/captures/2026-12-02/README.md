@@ -1,5 +1,7 @@
 # Rulări AI — diagrama de clase cu interfață (Laboratorul 5), 2 decembrie 2026
 
+**Serie arhivată.** La 4 decembrie 2026 enunțul și specificația au fost reformulate, iar promptul a fost rulat din nou: vezi [seria din 4 decembrie 2026](../2026-12-04/README.md). Fișierele de aici rămân neschimbate.
+
 Serie nouă, după schimbarea exemplului laboratorului (coada de conectare la serverul unui joc); [seria din 24 noiembrie 2026](../2026-11-24/README.md), cu exemplul vechi, rămâne arhivată. Rulate ca lista erorilor posibile din ghid să se sprijine pe răspunsuri păstrate. Nu apar pe slide-uri și nu li se arată studenților înainte de atelier.
 
 Instrument: Claude Code 2.1.334, `claude -p --model claude-haiku-4-5 --safe-mode`, fără unelte și fără contextul proiectului; `capture.py` este copia neschimbată a celui din seria din 24 noiembrie. Cinci încercări ale aceluiași prompt (`diagrama-prompt.md`), fiecare într-un context nou, toate încheiate cu succes; cost total raportat 0,30 USD. Temperatura nu este raportată; efortul nu a fost setat explicit. Răspunsurile sunt păstrate octet cu octet.

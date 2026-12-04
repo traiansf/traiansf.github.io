@@ -4,7 +4,7 @@ Folosiți [enunțul](scenario.md) la lucrul individual și la discuția în plen
 
 ## Proprietăți
 
-Pentru A1 (admis o dată), A2 (admitere permisă) și A3 (așteptare limitată): ce stare sau execuție ar infirma-o? Ce ar stabili-o?
+Pentru fiecare dintre proprietățile A1 (admis o dată), A2 (admitere permisă) și A3 (așteptare limitată): ce stare sau execuție ar infirma-o? Ce ar stabili-o?
 
 ## Trasări
 
@@ -12,7 +12,7 @@ Pentru fiecare scenariu: la fiecare admitere, notați tichetul admis, tichetele 
 
 ## Ce stabilește o explorare
 
-Scrieți în cuvinte ce am aflat dintr-o explorare fără contraexemplu cu N = 2. Ce nu am aflat? Ce ar trebui să facem pentru orice N?
+Scrieți în cuvinte ce am aflat dintr-o explorare cu N = 2 care nu a găsit niciun contraexemplu. Ce nu am aflat? Ce ar trebui să facem pentru orice N?
 
 ## Atelierul de diagrame
 

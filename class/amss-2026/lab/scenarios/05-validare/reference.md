@@ -10,7 +10,7 @@ Material de pregătire pentru [enunț](scenario.md), construit didactic; nu este
 | A2 (admitere permisă) | o stare accesibilă cu tichete care așteaptă, în care `admite()` este refuzat | argument: R4 permite admiterea ori de câte ori așteaptă un tichet; regula de alegere întoarce unul |
 | A3 (așteptare limitată) | o execuție în care un tichet este depășit de trei ori | pentru N dat: explorarea; pentru orice N: un argument |
 
-## Scenariile
+## Scenariile (N = 3)
 
 | Scenariu | În ordinea sosirii | Prioritarii întâi | Doi la rând | Varianta L, cu Prioritarii întâi |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ Trasarea lui S3 cu regula „Doi la rând”: după sosirea lui o1, o2, p3, la p
 | Doi la rând | 33, da | 142, **nu** | 479, **nu** | 1302, **nu** |
 | Varianta L | 13, da | 38, da | 94, da | 213, da |
 
-Modelul reține felul și depășirile tichetelor (oprite la trei), nu numerele lor: altfel ar avea o infinitate de stări. Este o presupunere a modelului: numerele nu contează pentru alegere, numai ordinea.
+Modelul reține felul și depășirile tichetelor (oprite la trei), nu numerele lor: altfel ar avea o infinitate de stări (abstractizarea datelor, cursul 9). Și seria prioritarilor admiși la rând este numărată numai până la „doi sau mai mulți”: regula nu distinge seriile mai lungi. Este o presupunere a modelului: numerele nu contează pentru alegere, numai ordinea.
 
 Propunerea „un singur prioritar, apoi un obișnuit” (în program, `un_prioritar`) respectă A3 cu N = 2 (27 de stări) și N = 3 (99) și o încalcă cu N = 4 (386 de stări): este nevoie de trei obișnuiți.
 
@@ -79,23 +79,23 @@ classDiagram
     Server ..> Registru : apelează
     Server ..> Sosire : fixează
     Server ..> Prioritari : fixează
-    Registru "1" -- "0..N" Tichet : așteaptă
+    Registru "1" -- "0..N" Tichet : ține în așteptare
     Registru ..> Regula : folosește
     Regula <|.. Sosire
     Regula <|.. Prioritari
-    note for Regula "pre: listă nevidă, în ordinea sosirii<br>post: un număr din listă"
-    note for Registru "admite · post: cel mai vechi tichet, dacă a fost<br>depășit de 2 ori, altfel cel ales; iese din coadă<br>post: tichetele mai vechi: depășiri + 1<br>refuz: coadă goală, fără modificări<br>inv: depășiri ≤ 2"
+    note for Regula "pre: listă nevidă, în ordinea sosirii<br>post: un număr din listă<br>lista rămâne neschimbată"
+    note for Registru "admite · succes: așteaptă cel puțin un tichet<br>post: cel mai vechi tichet, dacă a fost<br>depășit de 2 ori, altfel cel ales; iese din coadă<br>post: tichetele mai vechi: depășiri + 1<br>refuz: fără modificări<br>inv: depășiri ≤ 2"
 ```
 
 Justificarea, după lista de verificare:
 
-1. **Variația:** regula de alegere (R5): se schimbă de la o perioadă la alta, fără să se schimbe sosirea și admiterea, deci este confirmată și se extinde fără schimbarea registrului. Cu două reguli fixe, scrise de noi, ar fi fost de ajuns o condiție în registru (cursul 10); enunțul nu spune cine scrie regulile noi. Tichetul, serviciul de conectare și serverul nu variază.
+1. **Variația:** regula de alegere (R5): se schimbă de la o perioadă la alta, fără să se schimbe sosirea și admiterea, deci este confirmată, iar lista regulilor se extinde fără schimbarea registrului. Cu două reguli fixe, scrise de noi, ar fi fost de ajuns o condiție în registru (cursul 10); enunțul nu spune cine scrie regulile noi. Tichetul, serviciul de conectare și serverul nu variază.
 2. **Realizările:** cele două reguli folosite azi (R5). „Doi la rând” este o propunere pentru care explorarea a infirmat A3, deci nu apare. Ca a treia realizare ar respecta A3 în varianta L, dar nu se potrivește cu `alege(numere și feluri)`: regula trebuie să știe câți prioritari au fost admiși la rând, iar registrul admite uneori cel mai vechi tichet fără să o întrebe. Este acceptabilă numai dacă autorul arată cum află regula acest număr: ar trebui să treacă și el prin interfață.
 3. **Folosirea:** registrul depinde numai de interfață. Regula este fixată de operator, de la server, prin `fixează regula(r)` (R5); o componentă separată, „Studio”, este acceptabilă.
-4. **Ce trece prin interfață:** numerele și felurile tichetelor care așteaptă, în ordinea sosirii. Nu trec depășirile (nu contează pentru alegere, iar limita este a registrului) și nici registrul. Rezultatul, un număr, poate fi verificat de registru: aparține unui tichet care așteaptă? Dacă nu, `admite()` nu are ce garanta; registrul poate alege cel mai vechi tichet. Enunțul nu spune: decizie de notat. De aici, A1 (admis o dată) și A2 (admitere permisă) depind de ce întoarce o realizare.
+4. **Ce trece prin interfață:** numerele și felurile tichetelor care așteaptă, în ordinea sosirii, ca valori: o realizare nu poate scoate și nu poate schimba tichete. Nu trec depășirile (nu contează pentru alegere, iar limita este a registrului) și nici registrul. Rezultatul, un număr, poate fi verificat de registru: aparține unui tichet care așteaptă? Dacă nu, `admite()` nu are ce garanta; registrul poate alege cel mai vechi tichet. Enunțul nu spune: decizie de notat. De aici, A1 (admis o dată) și A2 (admitere permisă) depind de ce întoarce o realizare.
 5. **Regula stabilă:** A3, la registru; argumentul de mai sus arată că nicio realizare care întoarce un tichet care așteaptă nu o poate încălca.
 6. **Contractul:** `alege` presupune o listă nevidă (registrul o apelează numai când așteaptă un tichet) și întoarce numărul unui tichet din listă, fără să o modifice.
-7. **Datele:** depășirile sunt la registru, pe număr; le actualizează la admitere (R6). Pot fi și atribut al tichetului, dacă prin interfață trec numai copii cu număr și fel.
+7. **Datele:** depășirile sunt la registru, pe număr; le actualizează la admitere (R6). Pot fi și atribut al tichetului, dacă prin interfață trec numai copii cu număr și fel. La fel de acceptabilă este `alege(tichete)`, cu o săgeată „folosește” de la interfață la Tichet (ca în exemplul livrărilor din specificație), dacă Tichet are numai număr și fel.
 8. **Schimbările:** C1 adaugă realizarea „Rezervații întâi” și o valoare a felului; schimbă serverul, de la care operatorul fixează regula, și serviciul de conectare, care dă tichetele rezervate. Semnătura lui `alege` rămâne, dar prin ea trece o valoare nouă a felului: cele două realizări existente se recitesc (ce fac cu un fel pe care nu îl cunosc?). C2 adaugă o realizare și schimbă tichetul (ora sosirii), registrul, care o înregistrează la `sosește`, și contractul interfeței; realizările existente ignoră ora. A3 nu se reverifică la niciuna.
 
-**Neacceptabile:** registrul legat de realizări; limita scrisă în realizări (varianta E) pe diagrama cerută pentru L; `alege(registru)`; săgeata realizării inversată; interfețe fără variație.
+**Neacceptabile:** registrul care depinde de realizări; limita scrisă în realizări (varianta E) pe diagrama cerută pentru L; `alege(registru)`; săgeata realizării inversată sau desenată ca generalizare (`<|--`, cu linie continuă); interfețe fără variație.

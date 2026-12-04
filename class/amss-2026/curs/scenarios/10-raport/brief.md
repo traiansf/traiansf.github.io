@@ -33,5 +33,5 @@ Câmpul telefon este ascuns.
 Schimbări posibile, de probat pe hârtie; beneficiarul nu a anunțat niciuna dintre ele.
 
 - **C1 — format nou:** raportul se exportă și ca tabel Markdown.
-- **C2 — ascundere parțială:** la câmpurile marcate „parțial” apar numai ultimele trei caractere ale valorii; marcajul se păstrează în raport, ca „ascuns”.
+- **C2 — ascundere parțială:** la câmpurile marcate „parțial” apar numai ultimele trei caractere ale valorii; marcajul se păstrează în raport, la fel ca marcajul „ascuns”.
 - **C3 — total:** la sfârșitul fiecărui format apare totalul stelelor.

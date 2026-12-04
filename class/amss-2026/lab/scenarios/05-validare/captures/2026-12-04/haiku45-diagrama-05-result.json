@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 72254,
+  "stop_reason": "end_turn",
+  "session_id": "fe984138-b925-4284-8563-b298ebf289a8",
+  "total_cost_usd": 0.060071,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 9261,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 8308,
+    "output_tokens_details": {
+      "thinking_tokens": 6005
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9261,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 8308,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 9261,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 9261
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 8308,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 9261,
+      "webSearchRequests": 0,
+      "costUSD": 0.060071,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 6005,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 9261,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Diagrama variantei L\n\n```mermaid\nclassDiagram\n    direction LR\n    \n    class ServiciuConectare\n    class ServerulJocului\n    class StudioulJocului\n    \n    class RegistrulCozii {\n        sosește(fel) număr|refuz\n        admite() număr|refuz\n        fixează_regula(r)\n    }\n    \n    class RegulaAlegere[\"Regula de alegere\"] {\n        <<interface>>\n        alege(coadă) tichet\n    }\n    \n    class InordineSosirii[\"În ordinea sosirii\"]\n    class PrioritariiIntai[\"Prioritarii întâi\"]\n    class DoiLaRand[\"Doi la rând\"]\n    \n    ServiciuConectare ..> RegistrulCozii : sosește\n    ServerulJocului ..> RegistrulCozii : admite\n    StudioulJocului ..> RegistrulCozii : fixează\n    \n    RegistrulCozii ..> RegulaAlegere : folosește\n    RegulaAlegere <|.. InordineSosirii\n    RegulaAlegere <|.. PrioritariiIntai\n    RegulaAlegere <|.. DoiLaRand\n    \n    StudioulJocului ..> InordineSosirii : fixează\n    StudioulJocului ..> PrioritariiIntai : fixează\n    StudioulJocului ..> DoiLaRand : fixează\n    \n    note for RegulaAlegere \"pre: coadă cu tichete în așteptare<br>post: tichet din coadă; coada neschimbată\"\n    \n    note for RegistrulCozii \"Varianta L (A3):<br>Dacă cel mai vechi tichet<br>a fost depășit de 2 ori (R6),<br>îl admite direct;<br>altfel apelează regula\"\n```\n\n---\n\n## Verificare pe lista de 8 puncte\n\n**1. Variația** — interfață corespunde unei variații din enunț; nu sunt interfețe pentru lucruri care nu variază.\n\n**Regula:** R5 — \"alegerea urmează regula hotărâtă de studioul jocului; operatorul o fixează de la server, prin `fixează regula(r)`. Regula se schimbă de la o perioadă la alta.\"\n\n**Corect:** RegulaAlegere variază; RegistrulCozii și componentele externe nu.\n\n---\n\n**2. Realizările** — sunt exact cele din enunț, fiecare cu săgeata de realizare spre interfață.\n\n**Regula:** Enunțul dă trei reguli: \"În ordinea sosirii\", \"Prioritarii întâi\", \"Doi la rând\".\n\n**Corect:** Trei realizări, trei săgeți punctate cu vârf gol spreRegulaAlegere.\n\n---\n\n**3. Folosirea** — componenta comună depinde de interfață, nu de realizări; este desenat cine fixează și prin ce operație ajunge realizarea.\n\n**Regula:** R5 — \"operatorul o fixează de la server, prin `fixează regula(r)`\"; R4 — \"registrul alege un tichet\".\n\n**Corect:** RegistrulCozii ..> RegulaAlegere : folosește. StudioulJocului fixează pe fiecare realizare. RegistrulCozii.fixează_regula(r) este operația prin care realizarea ajunge la registru.\n\n---\n\n**4. Ce trece prin interfață** — operațiile primesc numai ce le trebuie pentru decizia lor; rezultatul e verificabil de apelant.\n\n**Regula:** RegistrulCozii.admite() apelează RegulaAlegere.alege(coadă). Regula primește coada (lista tichete cu fel, ordinea sosirii) și întoarce tichetul ales. RegistrulCozii primește înapoi tichetul și admite. Nu trece stare din RegistrulCozii care să fie modificată de regulă.\n\n**Corect:** Interfață minimă; nu trec conturi de depășiri sau alte detalii de implementare.\n\n---\n\n**5. Regula stabilă** — stă într-un singur loc, în componenta comună; nicio realizare nu o repetă și nicio realizare nu o poate încălca.\n\n**Regula:** Varianta L este forma acestei reguli stabile — confirmă proprietatea A3: \"niciun tichet nu este depășit de mai mult de două ori\".  \n*Regula:* R6 — \"un tichet care așteaptă este **depășit** când este admis un tichet sosit după el\"; A3 — \"niciun tichet nu este depășit de mai mult de două ori\".\n\n**Corect:** Logica „dacă cel mai vechi a fost depășit de 2 ori, admite-l direct\" stă în RegistrulCozii.admite(). Nicio realizare a RegulaAlegere nu o poate ignora: fiecare apel la admite() o execută.\n\n---\n\n**6. Contractul interfeței** — ce presupune (pre:), ce garantează (post:), ce nu modifică.\n\n**Regula:** Rezultatul pe care apelantul (RegistrulCozii) îl poate verifica este tichetul din coadă.\n\n**Corect:** Notat pe interfață. pre: coada are tichete; post: tichet din coadă; coada neschimbată de regulă (doar RegistrulCozii o modifică prin extragere).\n\n---\n\n**7. Datele** — necesare regulii stabile sunt la componenta care o aplică.\n\n**Regula:** Varianta L are nevoie de contador al depășirilor per tichet (R6, A3).\n\n**Corect:** Contoarele sunt atribute interne ale RegistrulCozii, nu ai regulii. Regula nu vede contoarele; doar RegistrulCozii le consultă înainte de a apela regula.\n\n---\n\n**8. Schimbările** — pentru fiecare, ce se adaugă și ce se schimbă pe diagramă.\n\n**C1 — Rezervații:**  \n*Regula:* \"apare felul **rezervat**... și regula „Rezervații întâi\": cel mai vechi tichet rezervat; dacă nu așteaptă niciunul, ca „Prioritarii întâi\".\"\n\n*Ce se schimbă:*\n- R2 (tichet) se extinde: fel ∈ {obișnuit, prioritar, **rezervat**}\n- O nouă realizare a RegulaAlegere: `class Rezervatii[\"Rezervații întâi\"]` cu săgeată `RegulaAlegere <|.. Rezervatii`\n- StudioulJocului o fixează: `StudioulJocului ..> Rezervatii : fixează`\n\n**C2 — După oră:**  \n*Regula:* \"o regulă nouă alege și după ora la care a fost dat tichetul.\"\n\n*Ce se schimbă:*\n- R2 (tichet) se extinde: fiecare tichet memorează ora sosirii\n- Ce trece prin interfață se schimbă: alege(coadă) primește acum și ora curentă (implicit din coadă) pentru a putea decide după oră\n- O nouă realizare de RegulaAlegere: `class DupaOra[\"După oră\"]` cu săgeată\n- Contractul pe RegulaAlegere se schimbă: post-condiția garantează că tichetul ales respectă o prioritate dată și ora\n\n---\n\n## Presupuneri\n\n1. Cel mai vechi tichet = primul din coadă (ordinea FIFO de sosire, conform R2).\n2. Depășire = conform R6; contorul de depășiri crește la fiecare admitere de alt tichet în timp ce el așteaptă.\n3. Varianta L garantează A3 prin logica din RegistrulCozii: dacă maxim 2 depășiri, admite direct, fără apel la regulă.\n4. N = 3 tichete în coadă (din scenarii); dacă N crește, se păstrează aceeași logică.\n5. Realizarea (orice regulă) nu are acces la contoarele de depășiri; nu poate decide pe baza lor.\n6. ServiciuConectare și ServerulJocului sunt entități externe care apelează RegistrulCozii; nu variază și nu au internă logica de alegere.\n7. StudioulJocului este singura entitate care cunoaște și fixează realizările RegulaAlegere.\n8. Coada și atributele tichete (număr, fel, depășiri) sunt gestionate exclusiv de RegistrulCozii.",
+  "ttft_ms": 54133,
+  "type": "result",
+  "duration_ms": 72417,
+  "uuid": "5ad93beb-22d8-4412-b531-b0f7bb280165",
+  "ttft_stream_ms": 1009,
+  "time_to_request_ms": 163,
+  "first_content_frame_ms": 1009,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-30T19:54:34.556Z"
+}

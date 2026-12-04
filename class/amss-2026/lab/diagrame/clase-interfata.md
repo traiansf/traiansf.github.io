@@ -1,6 +1,6 @@
 # Diagrama de clase cu interfață
 
-Specificație pentru atelierul de diagrame din [Laboratorul 5](../05-validare.md), după cursurile 9–10. Diagrama arată cum separăm ce variază de ce rămâne: o **interfață**, **realizările** ei și componenta care o folosește. Pornește de la [diagrama de clase cu operații](clase-operatii.md) (Laboratorul 3) și adaugă numai ce este necesar pentru interfețe.
+Specificație pentru atelierul de diagrame din [Laboratorul 5](../05-validare.md), după cursurile 9–10. Diagrama arată cum separăm ce variază de ce rămâne: o **interfață**, **realizările** ei și componenta care o folosește, numită aici **componenta comună**. Pornește de la [diagrama de clase cu operații](clase-operatii.md) (Laboratorul 3) și adaugă numai ce este necesar pentru interfețe.
 
 Puteți desena diagrama de mână, o puteți scrie în Mermaid sau o puteți genera cu un asistent AI și apoi revizui. În toate cazurile, o verificați cu [lista de verificare](#lista-de-verificare), punct cu punct, față de enunț. Nu se predă și nu se notează.
 
@@ -19,20 +19,22 @@ Elementele diagramei de clase cu operații (clasă, atribut, operație, relație
 
 | Element | Desen UML | Ce înseamnă |
 |---|---|---|
-| **Interfață** | dreptunghi cu «interface» deasupra numelui | Ce operații oferă orice realizare a ei, cu intrări, rezultate și sensul lor. Nu are atribute. |
+| **Interfață** | dreptunghi cu «interface» deasupra numelui | Ce operații oferă orice realizare a ei, cu intrări, rezultate și sensul lor. În acest atelier, interfețele arată numai operații; nu le desenăm atribute. |
 | **Realizare** | săgeată punctată cu vârf triunghiular gol, de la clasă la interfață | Clasa oferă toate operațiile interfeței și respectă contractul ei. Operațiile interfeței nu se mai repetă în realizare. |
-| **Folosirea interfeței** | săgeată punctată deschisă, cu eticheta „folosește” | Componenta cunoaște numai interfața, nu realizările. |
+| **Folosirea interfeței** | săgeată punctată deschisă, cu eticheta „folosește” | Componenta cunoaște numai interfața, nu realizările. Aceeași etichetă, pe o săgeată de la interfață la o clasă, arată ce primește operația interfeței (în exemplul de mai jos, Traseu). |
 | **Fixarea realizării** | săgeată punctată deschisă, cu eticheta „fixează”, spre realizări | Componenta care alege ce realizare se folosește (în cursul 10: apelantul care dă formatorul); spunem că o **fixează**. Cineva trebuie să cunoască realizările; diagrama arată cine. Componenta comună oferă operația prin care primește realizarea fixată. |
 | **Contractul interfeței** | notă legată de interfață, cu `pre:` și `post:` | Ce garantează orice realizare, indiferent de algoritm. |
 
-**Nu folosim:** clase abstracte, moștenire între realizări, o interfață pentru fiecare clasă, fabrici și injectare de dependențe, tipuri ale unui limbaj. Dacă enunțul nu dă o variație, nu desenăm o interfață.
+În schița de la cursul 10, săgeata continuă însemna „folosește”, iar cea punctată, „realizează”; în UML amândouă sunt punctate și se deosebesc prin vârf: deschis la folosire, triunghi gol la realizare.
+
+**Nu folosim:** clase abstracte, generalizare între realizări, o interfață pentru fiecare clasă, fabrici și injectare de dependențe, tipuri ale unui limbaj. Dacă enunțul nu dă o variație, nu desenăm o interfață.
 
 ## Notația Mermaid
 
 | Element | Mermaid |
 |---|---|
 | Interfață | în blocul clasei, primul rând: `<<interface>>` |
-| Nume cu spații sau diacritice | `class Sosire["În ordinea sosirii"]` |
+| Nume cu spații sau diacritice | `class Lungime["După lungime"]` |
 | Realizare | `Interfata <\|.. Realizare` |
 | Folosire, fixare | `Componenta ..> Interfata : folosește` |
 | Contract | `note for Interfata "pre: …<br>post: …"` |
@@ -40,8 +42,8 @@ Elementele diagramei de clase cu operații (clasă, atribut, operație, relație
 Limitele Mermaid pe care trebuie să le știți:
 
 - Eticheta `class X["…"]` se scrie o singură dată; în relații se folosește identificatorul X.
-- Mermaid nu verifică dacă o realizare oferă operațiile interfeței și nici dacă săgeata de realizare are sensul corect: `Interfata <|.. Realizare` și `Realizare ..|> Interfata` înseamnă același lucru; `Realizare <|.. Interfata` se randează la fel de curat și înseamnă invers.
-- Rezultatul unei operații se scrie după paranteză, fără spații (`număr|refuz`).
+- Mermaid nu verifică dacă o realizare oferă operațiile interfeței și nici dacă săgeata de realizare are sensul corect: `Interfata <|.. Realizare` și `Realizare ..|> Interfata` înseamnă același lucru; `Realizare <|.. Interfata` se randează la fel de curat și înseamnă contrariul. `Interfata <|-- Realizare`, cu linie continuă, este o generalizare (Laboratorul 2), nu o realizare, și se randează tot fără erori.
+- Rezultatul unei operații se scrie după `)`, despărțit de ea printr-un spațiu; în rezultat nu se pun spații: `înregistrează intrare(cod) acceptat|refuz`, ca la Laboratorul 3.
 - Unde două săgeți se încrucișează, unele versiuni Mermaid desenează continuu o săgeată punctată; sensul este cel din text.
 - **O diagramă randată fără erori arată doar că sintaxa este corectă.**
 
@@ -51,7 +53,7 @@ Fiecare punct se verifică față de enunț: pentru un „da”, arătați regul
 
 1. **Variația:** interfața corespunde unei variații din enunț; nu există interfețe pentru lucruri care nu variază.
 2. **Realizările** sunt exact cele din enunț, fiecare cu săgeata ei de realizare spre interfață.
-3. **Folosirea:** componenta comună depinde de interfață, nu de realizări. Este desenat cine fixează realizarea și prin ce operație ajunge la componenta comună.
+3. **Folosirea:** componenta comună depinde de interfață, nu de realizări. Este desenat cine fixează realizarea și prin ce operație ajunge realizarea la componenta comună.
 4. **Ce trece prin interfață:** operațiile interfeței primesc numai ce le trebuie realizărilor pentru decizia lor și întorc un rezultat pe care apelantul îl poate verifica.
 5. **Regula stabilă** stă într-un singur loc, în componenta comună; nicio realizare nu o repetă și nicio realizare nu o poate încălca.
 6. **Contractul interfeței** este scris: ce presupune (`pre:`), ce garantează orice realizare (`post:`), inclusiv ce nu modifică.
@@ -60,13 +62,13 @@ Fiecare punct se verifică față de enunț: pentru un „da”, arătați regul
 
 ## Erori frecvente
 
-- **Săgeata realizării inversată** sau desenată ca dependență obișnuită.
+- **Săgeata realizării inversată**, desenată ca dependență obișnuită sau ca generalizare (linie continuă).
 - **Componenta comună depinde și de realizări**, deci le cunoaște pe toate: interfața nu mai ascunde nimic.
-- **Nimeni nu fixează realizarea** sau alegerea este ascunsă în componenta comună printr-o condiție pe nume.
+- **Nimeni nu fixează realizarea** sau alegerea este ascunsă în componenta comună printr-o condiție pe numele realizării.
 - **Regula stabilă copiată în fiecare realizare.** Funcționează până când apare o realizare care o uită.
 - **Prin interfață trece tot** (componenta întreagă, „ca să fie flexibil”): orice realizare poate modifica orice.
 - **Interfață fără variație**, cu o singură realizare, pe care enunțul nu o cere.
-- **Interfață cu atribute** sau cu operații de care are nevoie o singură realizare.
+- **Interfață cu atribute** (în atelier, interfețele arată numai operații) sau cu operații de care are nevoie o singură realizare.
 - **Încredere în desen:** o diagramă cu toate acestea se randează la fel de curat.
 
 ## Exemplu rezolvat: durata unei livrări cu bicicleta

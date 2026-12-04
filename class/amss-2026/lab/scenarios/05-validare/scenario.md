@@ -1,8 +1,8 @@
 # Enunț — coada de conectare la serverul unui joc
 
-Exemplu didactic pentru Laboratorul 5, după cursurile 9–10. Versiune: 2 decembrie 2026. Discutăm proprietăți, explorarea unui model finit, limitele ei și o abstractizare. Nu se cere o aplicație, migrarea unui sistem existent sau un instrument de verificare formală.
+Exemplu didactic pentru Laboratorul 5, după cursurile 9–10. Versiune: 4 decembrie 2026. Discutăm proprietăți, explorarea unui model finit, limitele ei și o abstractizare. Nu se cere o aplicație, migrarea unui sistem existent sau un instrument de verificare formală.
 
-În ziua lansării unui joc online, jucătorii care se conectează primesc câte un tichet de coadă de la **serviciul de conectare**. Când se eliberează un loc, **serverul** jocului admite următorul tichet. Un **registru al cozii**, componenta pe care o proiectăm, dă tichetele și alege pe cine admitem.
+În ziua lansării unui joc online, jucătorii care se conectează primesc câte un tichet de coadă de la **serviciul de conectare**. Când se eliberează un loc, **serverul** jocului admite următorul tichet. Un **registru al cozii**, componenta pe care o proiectăm, numerotează tichetele și alege tichetul admis.
 
 ## Reguli convenite
 
@@ -10,7 +10,7 @@ Exemplu didactic pentru Laboratorul 5, după cursurile 9–10. Versiune: 2 decem
 - **R2 — tichet:** un tichet are un număr, dat în ordinea sosirii, și un fel: **obișnuit** sau **prioritar** (de exemplu, pentru jucătorii cu acces anticipat).
 - **R3 — sosire:** `sosește(fel)` este permis numai dacă așteaptă mai puțin de N tichete: tichetul primește numărul următor, intră în coadă, iar numărul este întors. Altfel întoarce `refuz`, fără modificări.
 - **R4 — admitere:** `admite()` este permis numai dacă așteaptă cel puțin un tichet: registrul alege un tichet care așteaptă, îl scoate din coadă și îi întoarce numărul. Altfel întoarce `refuz`, fără modificări.
-- **R5 — regula de alegere:** alegerea urmează regula stabilită de studioul jocului; operatorul o fixează de la server, prin `fixează regula(r)`. Regula se schimbă de la o perioadă la alta, fără să se schimbe sosirea și admiterea. Regulile folosite azi sunt „În ordinea sosirii” și „Prioritarii întâi”.
+- **R5 — regula de alegere:** alegerea urmează regula hotărâtă de studioul jocului; operatorul o fixează de la server, prin `fixează regula(r)`. Regula se schimbă de la o perioadă la alta, fără să se schimbe sosirea și admiterea. Regulile folosite azi sunt „În ordinea sosirii” și „Prioritarii întâi”.
 - **R6 — depășire:** un tichet care așteaptă este **depășit** când este admis un tichet sosit după el.
 
 ## Proprietăți cerute
@@ -27,7 +27,7 @@ Exemplu didactic pentru Laboratorul 5, după cursurile 9–10. Versiune: 2 decem
 
 ## Starea modelului și scenariile
 
-Starea modelului cuprinde tichetele care așteaptă, în ordinea sosirii, fiecare cu felul lui și cu numărul lui de depășiri; la regula „Doi la rând”, și câți prioritari au fost admiși unul după altul. Notăm tichetele prin felul și numărul lor de ordine: o1 este obișnuit, primul sosit; p2 este prioritar, al doilea. La început coada este goală. Scenariile sunt independente și pornesc de acolo.
+Starea modelului cuprinde tichetele care așteaptă, în ordinea sosirii, fiecare cu felul lui și cu numărul lui de depășiri; la regula „Doi la rând”, și câți prioritari au fost admiși unul după altul. Notăm tichetele prin felul și numărul lor de ordine: o1 este obișnuit, primul sosit; p2 este prioritar, al doilea. La început coada este goală. Scenariile sunt independente și pornesc de acolo; în scenarii pot aștepta cel mult trei tichete (N = 3).
 
 | Scenariu | Evenimente |
 |---|---|
