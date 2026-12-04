@@ -52,7 +52,7 @@ Fie două tichete care așteaptă, v (mai vechi) și n (mai nou). Orice tichet a
 
 ## Diagrama de referință
 
-Specificația este [`lab/diagrame/clase-interfata.md`](../../diagrame/clase-interfata.md); aceeași diagramă apare pe slide-ul „Diagrama de referință”.
+Specificația este [`lab/diagrame/clase-interfata.md`](../../diagrame/clase-interfata.md); diagrama nu apare în prezentare (din 4 decembrie 2026), ca studenții să nu aștepte soluția; în atelier, fiecare student își arată diagrama profesorului, iar notele slide-ului „Verificarea: întâi voi, apoi eu” rezumă variantele acceptabile și greșelile.
 
 ```mermaid
 classDiagram

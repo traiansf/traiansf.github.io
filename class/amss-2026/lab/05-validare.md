@@ -11,14 +11,14 @@ operation-names: [sosește, admite, alege, "fixează regula"]
 
 **Niciun tichet nu trebuie depășit de mai mult de două ori. Cum verificăm această proprietate pentru regula de azi și cum proiectăm registrul ca ea să fie respectată și cu regula de mâine?**
 
-Lucrăm individual și discutăm în plen, apoi, în **atelierul de diagrame**, fiecare construiește diagrama de clase cu interfață: o desenează de mână, o scrie în Mermaid sau o generează cu un asistent AI și o revizuiește.
+În prima jumătate lucrăm împreună: individual, apoi în plen. În a doua, la **atelierul de diagrame**, fiecare lucrează singur: construiește diagrama de clase cu interfață, de mână, în Mermaid sau cu un asistent AI, și o verifică; apoi o discutăm împreună.
 
 Exemplu didactic. Schițele sunt facultative; nu predăm documente. Asistentul AI este opțional; nu sunt necesare conturi AI.
 
 ::: notes
 Prima jumătate aplică cursul 9: proprietăți, contraexemple, ce stabilește o explorare și până unde. A doua aplică cursul 10: ce variază, ce trece prin interfață, unde stă regula stabilă. Nu cerem reconstrucția sau migrarea unui sistem existent (cursul 11) și nici un instrument de verificare formală.
 
-**Organizare:** minutul 0 din 100; deschidere 0–10 (10 min): problema 3, citatul 2, recapitularea 5. 17 slide-uri cu copertă. []{.pace at=0 of=100 dur=3}
+**Organizare:** minutul 0 din 100; deschidere 0–10 (10 min): problema 3, citatul 2, recapitularea 5. 13 slide-uri cu copertă. []{.pace at=0 of=100 dur=3}
 :::
 
 ---
@@ -189,155 +189,53 @@ Interfața: R5 confirmă că regulile se tot schimbă, de la o perioadă la alta
 
 # Atelier: diagrama de clase cu interfață {.transition}
 
-**50–95 min · Individual: de mână, în Mermaid sau cu un asistent AI; verificare în plen**
+**50–100 min · Individual: de mână, în Mermaid sau cu un asistent AI; discuție cu profesorul**
 
 Ce poate fi stricat de o realizare scrisă de altcineva?
 
 ::: notes
-Desenăm varianta L. Fiecare student alege cum lucrează; scopul este o diagramă corectă la sfârșitul atelierului, verificată față de enunț. Nu predăm, nu încărcăm și nu notăm diagramele.
+De aici lucrul este individual: fiecare student construiește una sau două diagrame, le verifică singur după listă, apoi vă cheamă și o discutați împreună; după aceea, este liber. Nu predăm, nu încărcăm și nu notăm diagramele.
 
-**Organizare:** minutul 50 din 100; interval 50–95 (45 min): sarcina și lucrul individual 16, autoverificare 4, verificarea în plen 10, schimbările pe diagramă 7, referința 8. []{.pace at=50}
+**Organizare:** minutul 50 din 100; interval 50–100 (50 min): sarcina 5, lucrul individual și verificarea fiecărui student 45. []{.pace at=50}
 :::
 
 ---
 
 # Diagrama registrului cozii
 
-**Individual:** construiți diagrama de clase cu interfață a variantei L: o desenați **de mână**, o scrieți **în Mermaid** (`classDiagram`) sau o generați **cu un asistent AI**, din enunț și specificație, și o revizuiți punct cu punct.
+**Individual:** construiți diagrama de clase cu interfață a **variantei L**: o desenați de mână, o scrieți în Mermaid (`classDiagram`) sau o generați cu un asistent AI, din enunț și specificație. **Facultativ, a doua diagramă:** aceeași, după C1 sau după C2.
 
 **Reguli:** R2 (tichet): un tichet are un număr, în ordinea sosirii, și un fel. R3 (sosire): `sosește(fel)`, de la serviciul de conectare, întoarce un număr sau `refuz`. R4 (admitere): `admite()`, de la server, întoarce numărul tichetului admis sau `refuz`. R5 (regula de alegere): regulile de azi sunt „În ordinea sosirii” și „Prioritarii întâi”; operatorul fixează regula de la server, prin `fixează regula(r)`. R6 (depășire): un tichet este depășit când este admis unul sosit după el. A3 (așteptare limitată): un tichet este depășit de cel mult două ori. **Varianta L:** dacă cel mai vechi tichet a fost depășit de două ori, registrul îl admite; altfel întreabă regula.
 
-**Notația:** «interface», realizare, „folosește”, „fixează”; contractul ca notă. **Cine termină** urmărește C1 (rezervați) și C2 (după oră).
+**C1 (rezervați):** apare felul rezervat și regula „Rezervații întâi”: cel mai vechi tichet rezervat; dacă nu așteaptă niciunul, ca la „Prioritarii întâi”. **C2 (după oră):** o regulă nouă alege și după ora la care a fost dat tichetul.
 
-[Enunțul](https://github.com/traiansf/traiansf.github.io/blob/main/class/amss-2026/lab/scenarios/05-validare/scenario.md) · [Specificația diagramei de clase cu interfață](https://github.com/traiansf/traiansf.github.io/blob/main/class/amss-2026/lab/diagrame/clase-interfata.md)
+[Enunțul](https://github.com/traiansf/traiansf.github.io/blob/main/class/amss-2026/lab/scenarios/05-validare/scenario.md) · [Specificația diagramei de clase cu interfață, cu notația și exemple](https://github.com/traiansf/traiansf.github.io/blob/main/class/amss-2026/lab/diagrame/clase-interfata.md)
 
 ::: notes
-Arătați unde sunt, în specificație, tabelul elementelor, notația Mermaid, lista de verificare, exemplul livrărilor și promptul; nu le parcurgeți. În schița de la cursul 10, săgeata continuă însemna „folosește”, iar cea punctată, „realizează”; în UML amândouă sunt punctate și se deosebesc prin vârf: deschis la folosire, triunghi gol la realizare. Cine folosește un asistent AI îi dă enunțul și specificația, nu discuția noastră; îi dă și varianta L, de pe slide: enunțul nu o conține. Asistentul AI tinde să declare singur fiecare punct al listei îndeplinit (în toate cele cinci rulări păstrate, vezi ghidul): cereți elementul din diagramă, nu declarația. Întrebări la bănci: „cine cunoaște realizările?”, „ce primește `alege`?”, „unde sunt depășirile?”. Notați una-două diagrame cu greșeli instructive: registrul care depinde de realizări, limita scrisă în fiecare realizare, depășirile trecute prin interfață, săgeata realizării inversată sau desenată cu linie continuă (o generalizare, ca la Laboratorul 2).
+Explicați sarcina în două minute, apoi nu mai vorbiți clasei: de aici lucrul este individual. Arătați unde sunt, în specificație, tabelul elementelor, notația Mermaid, lista de verificare, exemplul livrărilor și promptul; nu le parcurgeți. În schița de la cursul 10, săgeata continuă însemna „folosește”, iar cea punctată, „realizează”; în UML amândouă sunt punctate și se deosebesc prin vârf: deschis la folosire, triunghi gol la realizare. Cine folosește un asistent AI îi dă enunțul și specificația, nu discuția noastră; îi dă și varianta L, de pe slide: enunțul nu o conține. A doua diagramă este facultativă; C2 schimbă mai mult decât C1 (tichetul, registrul și contractul interfeței), deci este alegerea mai interesantă.
 
-**Organizare:** 16 min: explicarea sarcinii 2, lucru individual 14. []{.pace dur=16}
+**Organizare:** 5 min: explicarea sarcinii 2; apoi lucru individual. []{.pace dur=5}
 :::
 
 ---
 
-# Lista de verificare
+# Verificarea: întâi voi, apoi eu
 
 1. **Variația:** singura interfață corespunde variației din R5 (regula de alegere).
-2. **Realizările** sunt „În ordinea sosirii” și „Prioritarii întâi”, cu săgeți spre interfață.
+2. **Realizările** sunt regulile de azi, cu săgeți spre interfață.
 3. **Folosirea:** registrul depinde de interfață, nu de realizări; este desenat cine fixează realizarea.
-4. **Ce trece prin interfață:** `alege` primește, despre tichetele care așteaptă, numai ce îi trebuie pentru decizie și întoarce numărul unuia dintre ele.
-5. **Regula stabilă,** aici proprietatea A3 (așteptare limitată), este la registru; nicio realizare nu o poate încălca.
-6. **Contractul** lui `alege` este scris: `pre:`, `post:`, inclusiv ce nu modifică.
-7. **Datele:** depășirile sunt ținute acolo unde se aplică limita; numărul și felul sunt ale tichetului.
-8. **Schimbările** C1 (rezervați) și C2 (după oră): se vede ce se adaugă și ce se schimbă.
+4. **Ce trece prin interfață:** `alege` primește numai ce îi trebuie; întoarce un număr.
+5. **Regula stabilă,** A3 (așteptare limitată), este la registru, nu în realizări.
+6. **Contractul** lui `alege`: `pre:`, `post:`, inclusiv ce nu modifică.
+7. **Datele:** depășirile stau unde se aplică limita; numărul și felul, la tichet.
+8. **Schimbările** (a doua diagramă): ce se adaugă, ce se schimbă, ce realizări se recitesc.
 
-Individual: verificați-vă diagrama; pentru fiecare punct, găsiți în enunț regula, proprietatea sau schimbarea care îl susține.
+Pentru fiecare punct, căutați în enunț regula care îl susține ([lista completă, cu greșelile frecvente](https://github.com/traiansf/traiansf.github.io/blob/main/class/amss-2026/lab/diagrame/clase-interfata.md)).
 
-::: notes
-Este lista generală din specificație, aplicată enunțului. Punctele 4 și 5 sunt cele mai puternice: presupuneți o realizare scrisă greșit, care întoarce mereu ultimul tichet sosit; A3 rămâne respectată? Dar una care întoarce un număr inexistent?
-
-**Organizare:** 4 min, autoverificare individuală; ajungem la minutul 70. []{.pace dur=4}
-:::
-
----
-
-# Verificare în plen: diagrama unui coleg
-
-Un voluntar își arată diagrama, pe tablă sau ca text Mermaid. Un coleg o verifică după punctele de mai jos; ceilalți urmăresc restul listei. Fiecare observație numește punctul și regula din enunț.
-
-- **Punctul 3:** ce se schimbă în registru când apare a treia regulă? R5 (regula de alegere): regula se schimbă de la o perioadă la alta.
-- **Punctul 4:** ce primește `alege`? Ce altceva ar putea face o realizare cu ce primește?
-- **Punctul 5:** A3 (așteptare limitată): niciun tichet nu este depășit de mai mult de două ori. O realizare întoarce mereu **ultimul** tichet sosit: este respectată A3?
-- **Punctul 7:** cine actualizează depășirile la o admitere? R6 (depășire): un tichet este depășit când este admis unul sosit după el.
-
-Decidem în plen ce corectăm; o diagramă corectă este la fel de utilă ca una cu greșeli.
+**Gata?** Chemați-mă și o discutăm împreună. Apoi sunteți liberi.
 
 ::: notes
-Punctul 3: nimic, dacă registrul depinde numai de interfață. Punctul 4: cu registrul întreg, o realizare poate scoate tichete; cu numerele și felurile, primite ca valori, poate numai să aleagă. Punctul 5: cu limita în registru, da: ultimul sosit îi depășește pe toți, dar cel mai vechi este admis când ajunge la două depășiri. Cu limita în fiecare realizare, nu. Punctul 7: registrul, la admitere, pentru tichetele sosite înaintea celui admis. Dacă diagrama este corectă, confirmați-o punct cu punct și luați un al doilea voluntar, cu alt mod de lucru. Cine a folosit un asistent AI spune ce a corectat și ce a fost afirmat fără verificare.
+În discuție, cereți să vedeți pe diagramă ce susține o afirmație, nu declarația studentului sau a asistentului AI. Întrebările care despart repede o diagramă bună de una greșită: „ce se schimbă în registru când apare a treia regulă?” (punctul 3: nimic, dacă registrul depinde numai de interfață); „ce ar putea face o realizare cu ce primește?” (4: cu registrul întreg, poate scoate tichete; cu numerele și felurile, primite ca valori, poate numai să aleagă); „o realizare întoarce mereu ultimul tichet sosit: este respectată A3?” (5: cu limita în registru, da, fiindcă cel mai vechi este admis când ajunge la două depășiri; cu limita în fiecare realizare, nu); „cine actualizează depășirile la o admitere?” (7: registrul, pentru tichetele sosite înaintea celui admis). Variante acceptabile: o componentă separată, „Studio”, care fixează regula; depășirile ca atribut al tichetului, dacă spre regulă trec numai copii cu număr și fel; `alege(tichete)`, cu o săgeată „folosește” de la interfață la Tichet, dacă Tichet are numai număr și fel; un registru care verifică numărul primit (enunțul nu spune ce face cu un număr greșit: întrebare pentru beneficiar). „Doi la rând” ca a treia realizare este acceptabilă numai dacă autorul arată de unde știe regula câți prioritari au fost admiși la rând. Neacceptabile: registrul care depinde de realizări, limita în realizări, `alege(registru)`, depășiri date realizărilor spre modificare, săgeata realizării inversată sau desenată cu linie continuă (o generalizare), interfețe pentru tichet sau pentru server. Contractele de referință: `alege` — pre: listă nevidă, în ordinea sosirii; post: un număr din listă; lista rămâne neschimbată; `admite()` — succes: așteaptă cel puțin un tichet; post: cel mai vechi tichet, dacă a fost depășit de două ori, altfel cel ales; iese din coadă; tichetele mai vechi: depășiri + 1; refuz: fără modificări; inv: depășiri ≤ 2. Structura este șablonul de proiectare Strategie de la cursul 10; numiți-l. A doua diagramă: la C1 se adaugă realizarea și valoarea „rezervat” a felului, se schimbă serverul și serviciul de conectare, iar semnătura lui `alege` rămâne, dar realizările existente se recitesc (ce face „Prioritarii întâi” cu un fel necunoscut?); la C2 se schimbă tichetul (ora), registrul și contractul interfeței; A3 nu se reverifică la niciuna. Asistentul AI tinde să declare singur fiecare punct îndeplinit (în toate cele cinci rulări păstrate, vezi ghidul). Diagrama de referință nu se proiectează; este în referința laboratorului.
 
-**Organizare:** 10 min: unul sau doi voluntari; ajungem la minutul 80. []{.pace dur=10}
-:::
-
----
-
-# Schimbările, pe diagramă
-
-**C1 (rezervați):** apare felul **rezervat** și regula „Rezervații întâi”: este ales cel mai vechi tichet rezervat; dacă nu așteaptă niciunul, se alege ca la „Prioritarii întâi”. **C2 (după oră):** o regulă nouă alege și după ora la care a fost dat tichetul. **A3 (așteptare limitată):** niciun tichet nu este depășit de mai mult de două ori.
-
-Marcați pe diagrama corectată ce se **adaugă**, ce se **schimbă** și ce realizări **recitiți**:
-
-| | Adăugat | Schimbat | Realizări de recitit |
-|:---------------------|:------------------|:------------------|:------------------|
-| C1 (rezervați) | ? | ? | ? |
-| C2 (după oră) | ? | ? | ? |
-
-**Pentru care dintre ele a fost făcută interfața? Ce i-ați răspunde unui coleg care propune să treacă prin interfață tot registrul, „ca interfața să nu se mai schimbe niciodată”?**
-
-::: notes
-C1: adăugat, realizarea „Rezervații întâi” și valoarea „rezervat” a felului; schimbat, serverul, de la care operatorul fixează regula, și serviciul de conectare, care dă tichete rezervate; registrul și semnătura lui `alege`, nu. Dar prin interfață trece o valoare nouă a felului, deci recitim cele două realizări existente: ce face „Prioritarii întâi” cu un fel pe care nu îl cunoaște? C2: adăugat, realizarea; schimbat, tichetul (ora sosirii), registrul, care o înregistrează la sosire, și contractul interfeței (ce primește `alege`); realizările existente ignoră ora, dar toate primesc altceva. A3 nu se reverifică la niciuna: argumentul nu depinde de regulă. Interfața a fost făcută pentru C1. Coleg: interfața nu s-ar mai schimba, dar orice realizare ar putea încălca A1 și A3; flexibilitatea costă verificarea fiecărei realizări. Cine nu a terminat diagrama o corectează acum.
-
-**Organizare:** 7 min: 4 individual, 3 în plen; ajungem la minutul 87. []{.pace dur=7}
-:::
-
----
-
-# Diagrama de referință
-
-```mermaid
-%%{init: {"theme":"base","class":{"hideEmptyMembersBox":true},"themeVariables":{"primaryColor":"#F3F7F8","primaryTextColor":"#0A2145","primaryBorderColor":"#087373","lineColor":"#087373","fontFamily":"Arial","fontSize":"18px"},"themeCSS":"path.dashed-line, path.relation.dashed-line, .edge-pattern-dashed {stroke-dasharray: 3 3 !important;}"}}%%
-classDiagram
-    direction LR
-    class Conectare["Serviciu de conectare"]
-    class Server["Server"]
-    class Registru["Registrul cozii"] {
-        depășiri, pe număr
-        sosește(fel) număr|refuz
-        admite() număr|refuz
-        fixează regula(r)
-    }
-    class Tichet {
-        număr
-        fel
-    }
-    class Regula["Regulă de alegere"] {
-        <<interface>>
-        alege(numere și feluri) număr
-    }
-    class Sosire["În ordinea sosirii"]
-    class Prioritari["Prioritarii întâi"]
-    Conectare ..> Registru : apelează
-    Server ..> Registru : apelează
-    Server ..> Sosire : fixează
-    Server ..> Prioritari : fixează
-    Registru "1" -- "0..N" Tichet : ține în așteptare
-    Registru ..> Regula : folosește
-    Regula <|.. Sosire
-    Regula <|.. Prioritari
-```
-
-**`alege`:** pre: listă nevidă, în ordinea sosirii; post: un număr din listă; lista rămâne neschimbată. **`admite()`:** succes: așteaptă cel puțin un tichet; post: cel mai vechi tichet, dacă a fost depășit de două ori, altfel cel ales; iese din coadă; tichetele mai vechi: depășiri\ +\ 1; refuz: fără modificări. **inv:** depășiri ≤ 2. Depășirile nu trec prin interfață.
-
-::: notes
-Comparăm diagrama corectată în plen cu referința, punct cu punct. Pe slide, contractele sunt sub diagramă, ca să fie lizibile; în referința laboratorului sunt note legate de clase, cum cere specificația. Structura este șablonul de proiectare Strategie de la cursul 10, cu realizarea fixată o dată și păstrată de registru. Variante acceptabile: o componentă separată, „Studio”, care fixează regula; depășirile ca atribut al tichetului, dacă prin interfață trec numai copii cu număr și fel; `alege(tichete)`, cu o săgeată „folosește” de la interfață la Tichet, ca în exemplul livrărilor din specificație, dacă Tichet are numai număr și fel; relația de folosire desenată ca relație cu cardinalitatea 1. Dacă `alege` întoarce un număr care nu este în listă, contractul ei este încălcat; registrul poate verifica numărul primit, dar enunțul nu spune ce face registrul atunci. „Doi la rând” ca a treia realizare este acceptabilă numai dacă autorul arată de unde știe regula câți prioritari au fost admiși la rând: cu `alege(numere și feluri)` nu are de unde. Neacceptabile: registrul care depinde de realizări, limita în realizări, `alege(registru)`, tichete cu depășiri date realizărilor spre modificare, săgeata realizării inversată, interfețe pentru tichet sau pentru server. Varianta E, cu limita în fiecare regulă, este o proiectare posibilă, dar nu cea cerută; costul ei este reverificarea la fiecare regulă nouă. Justificarea completă este în referința laboratorului.
-
-**Organizare:** 8 min; ajungem la minutul 95. []{.pace dur=8}
-:::
-
----
-
-# Ce putem explica acum?
-
-Dați câte un exemplu din discuția voastră pentru fiecare întrebare:
-
-- Ce a arătat scenariul S2 (un obișnuit) și ce a arătat explorarea cu N = 2?
-- De ce a fost nevoie de un argument pentru varianta L (limita în registru), deși explorarea stabilise A3 (așteptare limitată) pentru N = 2–5?
-- Ce variație a justificat interfața și ce nu trece prin ea?
-- Ce greșeli a arătat lista de verificare, deși randarea nu le-a semnalat?
-- Ce întrebări au rămas pentru beneficiar? De ce sunt de validare, nu de verificare?
-
-**Repere:** un contraexemplu se verifică pas cu pas; o explorare stabilește proprietatea pentru modelul explorat; regula stabilă stă unde nicio realizare nu o poate încălca; interfața se plătește, deci cere o variație confirmată.
-
-::: notes
-Ascultați două sau trei exemple scurte. O explicație bună numește proprietatea, modelul și ce rămâne în afara lui. Întrebări de validare rămase: este acceptabil ca „Prioritarii întâi” să nu fie respectată întotdeauna în varianta L? Ce face registrul când o realizare întoarce un număr greșit? Cine scrie regulile noi? Nu cereți predări, susțineri individuale sau un număr de defecte. Laboratorul 6 este deschis, pentru proiect: cine are în proiect o interfață poate pune aceleași întrebări.
-
-**Organizare:** 5 min; încheiere la minutul 100. []{.pace dur=5}
+**Organizare:** 45 min, până la sfârșit: lucru individual; discutați cu fiecare student care vă cheamă. Cine a discutat diagrama poate pleca. []{.pace dur=45}
 :::
