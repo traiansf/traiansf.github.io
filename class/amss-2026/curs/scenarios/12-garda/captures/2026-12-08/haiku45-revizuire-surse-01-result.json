@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 82904,
+  "stop_reason": "end_turn",
+  "session_id": "7c0cf627-8310-467a-b8e4-8e3455ecb4d3",
+  "total_cost_usd": 0.059417,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 5109,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 9838,
+    "output_tokens_details": {
+      "thinking_tokens": 9457
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5109,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 9838,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 5109,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5109
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 9838,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 5109,
+      "webSearchRequests": 0,
+      "costUSD": 0.059417,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 9457,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 5109,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**NU ESTE GATA**\n\n1. **R3 nu e clarificat în contract** (Regula R5) — R5 cere verificarea R2–R4, nu R3. Exemplu: schimbă(Carmen, T1, Bogdan, T2) acceptat, dar T2 rămâne fără persoane cu drepturi de intervenție, ceea ce violează R3 — deși e conform R5, contractul nu clarifică asta.\n\n2. **R2 nu e explicit verificat** (Regula R2) — Pseudocodul nu verific explicit că turele au exact 2 persoane post-schimb; presupune asta implicit prin simetria schimbului (elimină-adaugă).\n\n3. **Postcondție incompletă** (Contract) — Spune „se interschimbă pozițiile\" fără a specifica care reguli se verific (R2–R4) și care se ignora (R3).\n\n4. **Precondițiile redundante** (Liniile 1–2) — Pseudocodul verific a ∈ t și b ∈ u, dar contractul le enumeră ca precondiționi (presupuse adevărate); creează ambiguitate.\n\n5. **Salvare/restabilire ineficientă** (Liniile 3–11) — Modifica starea, apoi o restaurează dacă R4 violeaza; ar putea verifica R4 mai eficient înainte de modificare.",
+  "ttft_ms": 81160,
+  "type": "result",
+  "duration_ms": 83198,
+  "uuid": "e099ff11-9176-40e4-ad78-7dd4fc72de84",
+  "ttft_stream_ms": 785,
+  "time_to_request_ms": 293,
+  "first_content_frame_ms": 785,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-31T15:33:13.116Z"
+}

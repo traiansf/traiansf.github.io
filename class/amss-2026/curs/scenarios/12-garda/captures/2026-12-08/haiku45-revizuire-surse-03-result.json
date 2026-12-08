@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 155320,
+  "stop_reason": "end_turn",
+  "session_id": "821d4f31-4f34-4069-8c33-df3b3e1a1b18",
+  "total_cost_usd": 0.10655200000000001,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 5109,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 19265,
+    "output_tokens_details": {
+      "thinking_tokens": 18860
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5109,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 19265,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 5109,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5109
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 19265,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 5109,
+      "webSearchRequests": 0,
+      "costUSD": 0.10655200000000001,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 18860,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 5109,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "NU ESTE GATA\n\n**Constatări:**\n\n1. **R3 — intervenție: nu se verifica.** Pseudocodul nu asigură că fiecare tură are cel puțin o persoană cu drept după schimb. Exemplul schimbă(Carmen, T1, Bogdan, T2) demonstrează: T2 devine {Carmen, Dan}, niciuna fără drept de intervenție. Ar trebui respins, dar se acceptă.\n\n2. **R5 — schimb: precondițiile ambigue.** Contractul nu clarifică dacă a-ul poate apărea și în u-ul inițial, și b-ul în t-ul inițial. Pseudocodul presupune că nu; altfel, R2 (exact doi oameni/tură) ar fi încălcat.\n\n3. **R4 — odihnă: verificare incompleta.** Pseudocodul verifica R4 doar pentru noul program. Nu menționează cum se determina \"persoane în turi consecutive\" eficient dacă registrul este mare.\n\n4. **Salvare/restabilire: nespecificat.** Liniile 3 și 10 mențiu \"salvează/restabilește starea\", dar pseudocodul nu zice cum. Implementarea trebuie să suporte aceasta corect.\n\n5. **Acurață: linia 1 redundantă.** Precondițiile (a în t, b în u) sunt asumate conform contractului, deci verificarea în linia 1–2 ar trebui remove sau expres acceptată.",
+  "ttft_ms": 152589,
+  "type": "result",
+  "duration_ms": 155352,
+  "uuid": "d1fe64d5-595a-4e2c-8bd0-b646d9f57a17",
+  "ttft_stream_ms": 678,
+  "time_to_request_ms": 37,
+  "first_content_frame_ms": 678,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-31T15:33:13.116Z"
+}

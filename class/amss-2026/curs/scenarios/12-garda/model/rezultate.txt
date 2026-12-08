@@ -1,0 +1,53 @@
+Programul inițial: T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen
+Drept de intervenție: Ana, Bogdan
+Reguli încălcate de programul inițial: niciuna
+
+=== Scenariile enunțului
+--- S1 (schimb acceptat): schimbă(Carmen, T1, Dan, T2)
+după reguli: acceptat; pachetul: acceptat
+programul după pachet: T1: Ana, Dan; T2: Bogdan, Carmen; T3: Ana, Elena; T4: Bogdan, Carmen
+reguli încălcate: niciuna
+--- S2 (ture consecutive): schimbă(Carmen, T1, Elena, T3)
+după reguli: refuz; pachetul: refuz
+--- S3 (fără drept de intervenție): schimbă(Ana, T3, Carmen, T4)
+după reguli: refuz; pachetul: acceptat
+programul după pachet: T1: Ana, Carmen; T2: Bogdan, Dan; T3: Carmen, Elena; T4: Ana, Bogdan
+reguli încălcate: R3 (intervenție): T3
+--- S4 (altă tură): schimbă(Dan, T1, Carmen, T2)
+după reguli: refuz; pachetul: refuz
+--- S5 (o singură persoană): schimbă(Dan, T2, Bogdan, T4)
+după reguli: refuz; pachetul: acceptat
+programul după pachet: T1: Ana, Carmen; T2: Bogdan; T3: Ana, Elena; T4: Carmen, Dan
+reguli încălcate: R2 (efectiv): T2 are 1; R3 (intervenție): T4
+
+=== Exemplele de acceptare ale pachetului (toate „Acceptat” în pachet)
+--- exemplul 1: schimbă(Carmen, T1, Bogdan, T2)
+după reguli: refuz; pachetul: acceptat
+programul după pachet: T1: Ana, Bogdan; T2: Carmen, Dan; T3: Ana, Elena; T4: Bogdan, Carmen
+reguli încălcate: R3 (intervenție): T2
+--- exemplul 2: schimbă(Dan, T2, Elena, T3)
+după reguli: acceptat; pachetul: acceptat
+programul după pachet: T1: Ana, Carmen; T2: Bogdan, Elena; T3: Ana, Dan; T4: Bogdan, Carmen
+reguli încălcate: niciuna
+--- exemplul 3: schimbă(Elena, T3, Dan, T2)
+după reguli: acceptat; pachetul: acceptat
+programul după pachet: T1: Ana, Carmen; T2: Bogdan, Elena; T3: Ana, Dan; T4: Bogdan, Carmen
+reguli încălcate: niciuna
+--- exemplul 4: schimbă(Carmen, T4, Elena, T3)
+după reguli: acceptat; pachetul: acceptat
+programul după pachet: T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Carmen; T4: Bogdan, Elena
+reguli încălcate: niciuna
+
+=== Toate cererile pe programul inițial
+cereri posibile: 400 (5 persoane x 4 ture x 5 x 4)
+cereri acceptate care modifică programul, după reguli: 6
+cereri acceptate care modifică programul, în pachet: 14
+dintre ele, lasă un program care încalcă o regulă: 8
+  schimbă(Ana, T1, Elena, T3): R3 (intervenție): T1; R2 (efectiv): T3 are 1
+  schimbă(Ana, T3, Carmen, T4): R3 (intervenție): T3
+  schimbă(Bogdan, T2, Carmen, T1): R3 (intervenție): T2
+  schimbă(Bogdan, T4, Dan, T2): R2 (efectiv): T2 are 1; R3 (intervenție): T4
+  schimbă(Carmen, T1, Bogdan, T2): R3 (intervenție): T2
+  schimbă(Carmen, T4, Ana, T3): R3 (intervenție): T3
+  schimbă(Dan, T2, Bogdan, T4): R2 (efectiv): T2 are 1; R3 (intervenție): T4
+  schimbă(Elena, T3, Ana, T1): R3 (intervenție): T1; R2 (efectiv): T3 are 1

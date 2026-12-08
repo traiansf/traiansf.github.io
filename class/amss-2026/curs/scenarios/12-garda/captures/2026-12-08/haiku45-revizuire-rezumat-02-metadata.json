@@ -1,0 +1,99 @@
+{
+  "run": "haiku45-revizuire-rezumat-02",
+  "tool": "2.1.339 (Claude Code)",
+  "model_requested": "claude-haiku-4-5",
+  "started_utc": "2026-12-08T06:22:23.807851+00:00",
+  "working_directory": "C:\\Users\\traia\\AppData\\Local\\Temp\\amss-capture-haiku45-revizuire-rezumat-02-u28to5g5",
+  "argv": [
+    "C:\\Users\\traia\\.local\\bin\\claude.EXE",
+    "-p",
+    "--model",
+    "claude-haiku-4-5",
+    "--safe-mode",
+    "--setting-sources",
+    "",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-chrome",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_file": "revizuire-rezumat-prompt.md",
+  "prompt_sha256": "11c22b3f2f9647277c5e75b3bd9c2017a995d559860a1a0ece6e04c415ee611a",
+  "fresh_context": true,
+  "tools": [],
+  "user_project_settings": false,
+  "system_prompt": "Implicit Claude Code; safe-mode, fără unelte sau contextul proiectului.",
+  "temperature": "not reported",
+  "effort": "not explicitly set",
+  "finished_utc": "2026-12-08T06:22:39.955282+00:00",
+  "exit_code": 0,
+  "session_id": "41b562bd-ca95-4a68-8e93-0d90f01f8eec",
+  "is_error": false,
+  "subtype": "success",
+  "duration_ms": 15282,
+  "duration_api_ms": 15190,
+  "num_turns": 1,
+  "total_cost_usd": 0.015941,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 4256,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1484,
+    "output_tokens_details": {
+      "thinking_tokens": 1102
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4256,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 1484,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4256,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4256
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 1484,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 4256,
+      "webSearchRequests": 0,
+      "costUSD": 0.015941,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 1102,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 4256,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "model_reported": [
+    "claude-haiku-4-5"
+  ],
+  "response_sha256": "52fb208e3d3916007261e37b22144fc30b5d863ba545c87f652f278d456012cd",
+  "status": "success"
+}

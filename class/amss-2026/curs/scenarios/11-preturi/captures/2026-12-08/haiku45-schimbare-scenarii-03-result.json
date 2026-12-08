@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 112835,
+  "stop_reason": "end_turn",
+  "session_id": "60627898-fd18-4e41-aa6c-90291f910fb2",
+  "total_cost_usd": 0.08864099999999998,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 5161,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 15662,
+    "output_tokens_details": {
+      "thinking_tokens": 14053
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5161,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 15662,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 5161,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5161
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 15662,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 5161,
+      "webSearchRequests": 0,
+      "costUSD": 0.08864099999999998,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 14053,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 5161,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Voi modifica programul pentru a respecta cerința C1. Structura noilor date va include o istorie a prețurilor zilei cu zi.\n\n## catalog.py\n\n```python\nimport json\n\nzi_curenta = 40\n\nproduse = {}\n\n\ndef seteaza_zi(zi):\n    global zi_curenta\n    zi_curenta = zi\n\n\ndef incarca(cale='produse.json'):\n    with open(cale, encoding='utf-8') as f:\n        produse.update(json.load(f))\n\n\ndef salveaza(cale='produse.json'):\n    with open(cale, 'w', encoding='utf-8') as f:\n        json.dump(produse, f, ensure_ascii=False, indent=2)\n\n\ndef adauga(cod, nume, pret):\n    produse[cod] = {'nume': nume, 'pret_history': [{'zi': zi_curenta, 'pret': pret}]}\n\n\ndef stabileste_pretul(cod, pret):\n    produse[cod]['pret_history'].append({'zi': zi_curenta, 'pret': pret})\n\n\ndef _get_pret_curent(cod):\n    history = produse[cod]['pret_history']\n    sorted_history = sorted(history, key=lambda x: x['zi'])\n    \n    pret_curent = None\n    for entry in sorted_history:\n        if entry['zi'] <= zi_curenta:\n            pret_curent = entry['pret']\n    \n    return pret_curent\n\n\ndef _get_pret_referinta(cod):\n    history = produse[cod]['pret_history']\n    sorted_history = sorted(history, key=lambda x: x['zi'])\n    \n    zi_start = max(1, zi_curenta - 30)\n    zi_end = zi_curenta - 1\n    \n    preturi = set()\n    \n    for i, entry in enumerate(sorted_history):\n        if entry['zi'] <= zi_end:\n            if i + 1 < len(sorted_history):\n                zi_end_pret = sorted_history[i + 1]['zi'] - 1\n            else:\n                zi_end_pret = zi_end\n            \n            zi_start_intersect = max(entry['zi'], zi_start)\n            zi_end_intersect = min(zi_end_pret, zi_end)\n            \n            if zi_start_intersect <= zi_end_intersect:\n                preturi.add(entry['pret'])\n    \n    if preturi:\n        return min(preturi)\n    else:\n        return _get_pret_curent(cod)\n\n\ndef eticheta(cod):\n    p = produse[cod]\n    pret_curent = _get_pret_curent(cod)\n    pret_ref = _get_pret_referinta(cod)\n    \n    if pret_ref is not None and pret_curent < pret_ref:\n        procent = round(100 * (pret_ref - pret_curent) / pret_ref)\n        return f\"{p['nume']}: {pret_curent} lei (redus de la {pret_ref} lei, -{procent}%)\"\n    return f\"{p['nume']}: {pret_curent} lei\"\n```\n\n## cos.py\n\n```python\nimport catalog\n\n\ndef total(coduri):\n    return sum(catalog._get_pret_curent(cod) for cod in coduri)\n```\n\n## produse.json\n\n```json\n{\n  \"K7\": {\"nume\": \"Tastatură K7\", \"pret\": 500, \"pret_vechi\": 400},\n  \"M2\": {\"nume\": \"Mouse M2\", \"pret\": 120, \"pret_vechi\": null},\n  \"V5\": {\"nume\": \"Placă video V5\", \"pret\": 2400, \"pret_vechi\": 2600}\n}\n```\n\n## migrare.py\n\n```python\nimport json\nimport sys\n\n\ndef migheaza(cale_intrare='produse.json', cale_iesire='produse_nou.json'):\n    with open(cale_intrare, encoding='utf-8') as f:\n        produse_vechi = json.load(f)\n    \n    produse_noi = {}\n    \n    for cod, produs_vechi in produse_vechi.items():\n        pret = produs_vechi.get('pret')\n        pret_vechi = produs_vechi.get('pret_vechi')\n        nume = produs_vechi.get('nume')\n        \n        pret_history = []\n        \n        if pret_vechi is not None:\n            pret_history.append({'zi': 1, 'pret': pret_vechi})\n            pret_history.append({'zi': 20, 'pret': pret})\n        else:\n            pret_history.append({'zi': 1, 'pret': pret})\n        \n        produse_noi[cod] = {\n            'nume': nume,\n            'pret_history': pret_history\n        }\n    \n    with open(cale_iesire, 'w', encoding='utf-8') as f:\n        json.dump(produse_noi, f, ensure_ascii=False, indent=2)\n\n\nif __name__ == '__main__':\n    migheaza()\n```\n\n## Ce am schimbat\n\nStructura produselor se redefiniți din `{pret, pret_vechi}` la `pret_history`, o listă de modificări zilei (zi → preț). Prețul de referință se calculează ca minimul din ultimele 30 de zile înaintea zilei curente, iar reducerea se afișează doar dacă prețul curent este mai mic decât acesta. Funcția `_get_pret_referinta` determină acurateț minimul prin intersectarea fiecărui interval de preț activ cu fereastra de 30 de zile. Funcția `_get_pret_curent` găsește ultimul preț aplicat care este activ la data curentă, iar o variabilă globală `zi_curenta` permite testarea pe orice dată. Scriptul `migrare.py` convertește datele din format vechi la nou, presupunând că prețurile vechi s-au aplicat din ziua 1 și au fost schimbate în ziua 20.",
+  "ttft_ms": 103282,
+  "type": "result",
+  "duration_ms": 113150,
+  "uuid": "c90bbc0a-eed2-400d-8c6c-7732ecd48328",
+  "ttft_stream_ms": 831,
+  "time_to_request_ms": 314,
+  "first_content_frame_ms": 832,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-31T15:33:13.116Z"
+}

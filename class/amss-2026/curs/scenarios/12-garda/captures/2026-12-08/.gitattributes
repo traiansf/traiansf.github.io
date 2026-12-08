@@ -1,0 +1,4 @@
+*.md text eol=lf
+*.json text eol=lf
+# Raspunsurile se pastreaza octet cu octet: response_sha256 din metadate este calculat pe ele.
+haiku45-*-response.md -text

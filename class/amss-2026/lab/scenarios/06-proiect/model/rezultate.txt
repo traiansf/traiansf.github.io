@@ -1,0 +1,34 @@
+=== Câte trageri respectă R2 (un cadou), R3 (nu sieși) și R4 (excluderi)
+trei participanți, fără excluderi: 2 din 6 permutări respectă R2–R4
+trei participanți, excluderea (Irina, Oana): 0 din 6 permutări respectă R2–R4
+cinci participanți, fără excluderi: 44 din 120 permutări respectă R2–R4
+cinci participanți, excluderea (Irina, Oana): 24 din 120 permutări respectă R2–R4
+
+=== V2 (o mie de trageri): D1 cu cei cinci și excluderea (Irina, Oana)
+trageri: 1000; încălcări ale lui R3 sau R4: 0
+amestecări pentru o tragere: în medie 4.7, cel mult 35
+
+=== S1 (trei participanți, o excludere): D1 cu Irina, Matei, Oana și excluderea (Irina, Oana)
+Irina poate dărui: Matei
+Matei poate dărui: Irina, Oana
+Oana poate dărui: Matei
+D1: nicio tragere după 100000 de amestecări; modelul se oprește, botul nu
+
+=== S2 (organizatorul): ce conține foaia de calcul după D3
+foaia organizatorului: Irina → Matei, Matei → Sara, Oana → Radu, Radu → Oana, Sara → Irina
+organizatorul poate citi toate cele 5 perechi
+
+=== C1 (anul trecut): nimeni nu are același destinatar ca anul trecut
+anul trecut, din amintirile participanților: Irina → Matei, Matei → Oana, Oana → Radu, Radu → Sara, Sara → Irina
+C1 ca regulă proprie (este interzis numai destinatarul de anul trecut), fără excluderi: 13 din 120 permutări respectă R2, R3 și C1
+C1 ca regulă proprie, cu excluderea (Irina, Oana): 5 din 120 permutări respectă R2–R4 și C1
+   de exemplu: Irina → Radu, Matei → Irina, Oana → Sara, Radu → Matei, Sara → Oana
+petic: perechile de anul trecut ca excluderi R4, fără excluderea (Irina, Oana): 2 din 120 permutări respectă R2–R4
+petic: perechile de anul trecut ca excluderi R4, cu excluderea (Irina, Oana): 0 din 120 permutări respectă R2–R4
+cu peticul, cui mai poate dărui fiecare:
+   Irina: Radu
+   Matei: Radu, Sara
+   Oana: Sara
+   Radu: Irina, Matei
+   Sara: Matei, Oana
+D1 cu peticul: nicio tragere după 100000 de amestecări; modelul se oprește, botul nu

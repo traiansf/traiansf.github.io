@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 39740,
+  "stop_reason": "end_turn",
+  "session_id": "6b6aaa5a-2dbf-41c3-a2f1-e4fd9c540ab8",
+  "total_cost_usd": 0.030615999999999997,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 4256,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4419,
+    "output_tokens_details": {
+      "thinking_tokens": 4131
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4256,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 4419,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4256,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4256
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 4419,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 4256,
+      "webSearchRequests": 0,
+      "costUSD": 0.030615999999999997,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 4131,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 4256,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "NU ESTE GATA\n\n1. **Validare incompletă** – Regula: intrări valide. Exemplu: persoanele a, b trebuie distincte și să existe; turele t, u trebuie să existe în program.\n\n2. **Cazuri degenerate nespecificate** – Regula: cazuri marginale explicitate. Exemplu: dacă a == b sau t == u, operația ar trebui permisă/interzisă clar.\n\n3. **Regula turilor consecutive ambigă** – Regula: constrângeri precise. Exemplu: se verifică doar dacă t și u sunt consecutive (indici ± 1), sau se revalidează intreg programul?\n\n4. **Atomicitate nedefinită** – Regula: operații complexe atomice. Exemplu: dacă mutarea lui b esuează după mutarea lui a, cum se revert schimbul parțial?\n\n5. **Coerență post-operație** – Regula: program valid după modificare. Exemplu: se verifică că nu lipsesc turi, că alte constrângeri nu sunt încalcate indirect?",
+  "ttft_ms": 38824,
+  "type": "result",
+  "duration_ms": 39907,
+  "uuid": "83322bf8-d702-4e44-a85f-6feae83d3706",
+  "ttft_stream_ms": 729,
+  "time_to_request_ms": 167,
+  "first_content_frame_ms": 729,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-31T15:33:13.116Z"
+}

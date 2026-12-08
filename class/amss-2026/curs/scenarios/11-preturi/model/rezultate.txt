@@ -1,0 +1,57 @@
+=== Etichetele de azi (produse.json, sistemul existent)
+K7: Tastatură K7: 500 lei
+M2: Mouse M2: 120 lei
+V5: Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+
+=== Scenariile S1-S5 (eticheta din ziua 42) și S7 (eticheta din ziua 43)
+--- S1 (un singur preț): 120 lei
+existent: Mouse M2: 120 lei
+V1:       Mouse M2: 120 lei
+V2:       Mouse M2: 120 lei
+--- S2 (scumpire): 300 lei; ziua 20: 320 lei
+existent: Mouse M2: 320 lei
+V1:       Mouse M2: 320 lei
+V2:       Mouse M2: 320 lei
+--- S3 (reducere): 500 lei; ziua 42: 400 lei
+existent: Tastatură K7: 400 lei (redus de la 500 lei, -20%)
+V1:       Tastatură K7: 400 lei (redus de la 500 lei, -20%)
+V2:       Tastatură K7: 400 lei (redus de la 500 lei, -20%)
+--- S4 (scumpire, apoi reducere): 400 lei; ziua 31: 500 lei; ziua 42: 360 lei
+existent: Tastatură K7: 360 lei (redus de la 500 lei, -28%)
+V1:       Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+V2:       Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+--- S5 (trei prețuri): 300 lei; ziua 10: 400 lei; ziua 20: 450 lei; ziua 42: 360 lei
+existent: Tastatură K7: 360 lei (redus de la 450 lei, -20%)
+V1:       Tastatură K7: 360 lei (redus de la 450 lei, -20%)
+V2:       Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+--- S7 (a doua zi): S3, citit în ziua 43: 500 lei; ziua 42: 400 lei
+existent: Tastatură K7: 400 lei (redus de la 500 lei, -20%)
+V1:       Tastatură K7: 400 lei (redus de la 500 lei, -20%)
+V2:       Tastatură K7: 400 lei (redus de la 500 lei, -20%)
+
+=== V1 pe S5, câmpurile după fiecare preț nou
+ziua adăugat: pret=300, pret_vechi=None, pret_minim=None, ziua_minim=None
+ziua 10: pret=400, pret_vechi=300, pret_minim=300, ziua_minim=10
+ziua 20: pret=450, pret_vechi=400, pret_minim=300, ziua_minim=10
+ziua 42: pret=360, pret_vechi=450, pret_minim=450, ziua_minim=42
+V2 pe S5: prețurile aplicate în zilele 12-41: [400, 450] ; preț de referință: 400
+
+=== S6 (preț programat, C2): 500 lei; în ziua 40 se stabilește 400 lei din ziua 56
+existent, ziua 42: Tastatură K7: 400 lei (redus de la 500 lei, -20%)
+V2, ziua 42: Tastatură K7: 500 lei
+V2, ziua 55: Tastatură K7: 500 lei
+V2, ziua 56: Tastatură K7: 400 lei (redus de la 500 lei, -20%)
+
+=== Coșul: K7 și M2 din produse.json
+existent: total = 620 lei
+
+=== Migrarea lui K7 (pret 500, pret_vechi 400, fără zile), apoi 360 lei din ziua 42
+--- M1: numai prețul curent, din ziua migrării (40)
+referință necunoscută dacă fereastra nu este acoperită: Tastatură K7: 360 lei
+minimul din ce avem:                                  Tastatură K7: 360 lei (redus de la 500 lei, -28%)
+--- M2: și prețul vechi, cu ziua 10 aleasă de noi
+referință necunoscută dacă fereastra nu este acoperită: Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+minimul din ce avem:                                  Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+--- Ce nu poate ști nicio migrare: dacă, de fapt, prețurile au fost
+    380 lei până în ziua 24, 400 lei din ziua 25, 500 lei din ziua 31
+istoricul adevărat ar da: Tastatură K7: 360 lei (redus de la 380 lei, -5%)

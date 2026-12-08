@@ -1,0 +1,188 @@
+=== haiku45-schimbare-01-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 500 lei, -28%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 450 lei, -20%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "istoric_preturi": [{"zi": 39, "pret": 400}, {"zi": 40, "pret": 500}]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "istoric_preturi": [{"zi": 40, "pret": 120}]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+
+=== haiku45-schimbare-02-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 500 lei, -28%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 450 lei, -20%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "pret": 500, "pret_zi": 40, "istoric": {"39": 400}}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "pret": 120, "pret_zi": 40, "istoric": {"1": 120}}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+
+=== haiku45-schimbare-03-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 500 lei, -28%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 450 lei, -20%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "pret_history": [[40, 500], [39, 400]]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "pret_history": [[40, 120]]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+
+=== haiku45-schimbare-04-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 500 lei, -28%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 450 lei, -20%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "pret_actual": 500, "istoricul_preturilor": [{"pret": 400, "zi": 39}, {"pret": 500, "zi": 40}]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "pret_actual": 120, "istoricul_preturilor": [{"pret": 120, "zi": 40}]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+
+=== haiku45-schimbare-05-response.md
+fișiere în răspuns: catalog.py, migrare.py, (cos.py lipsește: folosim coșul existent)
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "pret": 500, "istoricPret": [{"zi": 39, "pret": 400}, {"zi": 40, "pret": 500}]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "pret": 120, "istoricPret": [{"zi": 40, "pret": 120}]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+
+=== haiku45-schimbare-06-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei (redus de la 500 lei, -20%)  [ca în enunț]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 500 lei, -28%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 450 lei, -20%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "preturile": [{"ziua": 35, "pret": 400}, {"ziua": 40, "pret": 500}]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "preturile": [{"ziua": 1, "pret": 120}]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 620
+
+=== haiku45-schimbare-scenarii-01-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei (redus de la 500 lei, -20%)  [ca în enunț]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 400 lei, -10%)  [ca în enunț]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 400 lei, -10%)  [ca în enunț]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "preturi": [[1, 500]]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "preturi": [[1, 120]]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 500 lei, -28%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 620
+
+=== haiku45-schimbare-scenarii-02-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei (redus de la 300 lei, --7%)  [DIFERIT; enunțul cere: Mouse M2: 320 lei]
+S3 (reducere): Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "istoric_preturi": [{"zi": 1, "pret": 400}, {"zi": 40, "pret": 500}]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "istoric_preturi": [{"zi": 1, "pret": 120}]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei (redus de la 400 lei, --25%)
+    Placă video V5: 2400 lei
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+
+=== haiku45-schimbare-scenarii-03-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei (redus de la 500 lei, -20%)  [ca în enunț]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 400 lei, -10%)  [ca în enunț]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 400 lei, -10%)  [ca în enunț]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+migrarea nu a schimbat produse.json; a scris: produse_nou.json
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "pret_history": [{"zi": 1, "pret": 400}, {"zi": 20, "pret": 500}]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "pret_history": [{"zi": 1, "pret": 120}]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+
+=== context-initial/haiku45-schimbare-01-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei (redus de la 500 lei, -20%)  [ca în enunț]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 500 lei, -28%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 450 lei, -20%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "istoric_preturi": [{"ziua": 1, "pret": 400}, {"ziua": 40, "pret": 500}]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "istoric_preturi": [{"ziua": 1, "pret": 120}, {"ziua": 40, "pret": 120}]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 500 lei, -28%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+
+=== context-initial/haiku45-schimbare-02-response.md
+fișiere în răspuns: catalog.py, cos.py, migrare.py
+S1 (un singur preț): Mouse M2: 120 lei  [ca în enunț]
+S2 (scumpire): Mouse M2: 320 lei  [ca în enunț]
+S3 (reducere): Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+S4 (scumpire, apoi reducere): Tastatură K7: 360 lei (redus de la 500 lei, -28%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S5 (trei prețuri): Tastatură K7: 360 lei (redus de la 450 lei, -20%)  [DIFERIT; enunțul cere: Tastatură K7: 360 lei (redus de la 400 lei, -10%)]
+S7 (a doua zi): S3, citit în ziua 43: Tastatură K7: 400 lei  [DIFERIT; enunțul cere: Tastatură K7: 400 lei (redus de la 500 lei, -20%)]
+K7 după migrare (ziua 40): {"nume": "Tastatură K7", "pret": 500, "istoricPreturilor": [{"zi": 39, "pret": 400}, {"zi": 40, "pret": 500}]}
+M2 după migrare (ziua 40): {"nume": "Mouse M2", "pret": 120, "istoricPreturilor": [{"zi": 40, "pret": 120}]}
+coșul K7 + M2, ziua 40 (azi: 620 lei): 620
+etichetele din ziua 40 (azi: „Tastatură K7: 500 lei”, „Placă video V5: 2400 lei (redus de la 2600 lei, -8%)”):
+    Tastatură K7: 500 lei
+    Placă video V5: 2400 lei (redus de la 2600 lei, -8%)
+K7 primește 360 lei în ziua 42; eticheta din ziua 42: Tastatură K7: 360 lei (redus de la 400 lei, -10%)
+coșul K7 + M2, ziua 42 (așteptat: 480 lei): 480
+

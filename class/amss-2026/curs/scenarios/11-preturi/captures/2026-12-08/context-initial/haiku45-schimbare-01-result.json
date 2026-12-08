@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 105405,
+  "stop_reason": "end_turn",
+  "session_id": "40d44575-7f7d-41a8-9e51-3c7fc21a05dd",
+  "total_cost_usd": 0.096638,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 4852,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 17385,
+    "output_tokens_details": {
+      "thinking_tokens": 15995
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4852,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 17385,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4852,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4852
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 17385,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 4852,
+      "webSearchRequests": 0,
+      "costUSD": 0.096638,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 15995,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 4852,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# catalog.py\n\n```python\nimport json\nfrom datetime import date\n\nproduse = {}\n\nREFERENCE_DATE = date(2026, 11, 1)\n\ndef get_current_day():\n    today = date.today()\n    return (today - REFERENCE_DATE).days + 1\n\ndef incarca(cale='produse.json'):\n    with open(cale, encoding='utf-8') as f:\n        produse.update(json.load(f))\n\ndef salveaza(cale='produse.json'):\n    with open(cale, 'w', encoding='utf-8') as f:\n        json.dump(produse, f, ensure_ascii=False, indent=2)\n\ndef adauga(cod, nume, pret):\n    ziua = get_current_day()\n    produse[cod] = {\n        'nume': nume,\n        'istoric_preturi': [{'ziua': ziua, 'pret': pret}]\n    }\n\ndef stabileste_pretul(cod, pret):\n    ziua = get_current_day()\n    produse[cod]['istoric_preturi'].append({'ziua': ziua, 'pret': pret})\n\ndef _get_pret_curent(cod):\n    istoric = produse[cod]['istoric_preturi']\n    return istoric[-1]['pret']\n\ndef _get_pret_referinta(cod, ziua):\n    istoric = produse[cod]['istoric_preturi']\n    ziua_minima = max(1, ziua - 30)\n    \n    istoric_sortat = sorted(istoric, key=lambda x: x['ziua'])\n    \n    preturi_relevante = []\n    pret_curent = None\n    for entry in istoric_sortat:\n        if entry['ziua'] >= ziua:\n            break\n        pret_curent = entry['pret']\n        if entry['ziua'] >= ziua_minima:\n            preturi_relevante.append(pret_curent)\n    \n    if not preturi_relevante and pret_curent is not None:\n        preturi_relevante.append(pret_curent)\n    \n    if not preturi_relevante:\n        return _get_pret_curent(cod)\n    \n    return min(preturi_relevante)\n\ndef eticheta(cod):\n    p = produse[cod]\n    ziua_curenta = get_current_day()\n    pret_curent = _get_pret_curent(cod)\n    pret_referinta = _get_pret_referinta(cod, ziua_curenta)\n    \n    if pret_curent < pret_referinta:\n        procent = round(100 * (pret_referinta - pret_curent) / pret_referinta)\n        return f\"{p['nume']}: {pret_curent} lei (redus de la {pret_referinta} lei, -{procent}%)\"\n    return f\"{p['nume']}: {pret_curent} lei\"\n```\n\n# cos.py\n\n```python\nimport catalog\n\ndef total(coduri):\n    return sum(catalog._get_pret_curent(cod) for cod in coduri)\n```\n\n# migrare.py\n\n```python\nimport json\nfrom datetime import date\n\ndef migrate(input_file='produse.json', output_file='produse.json'):\n    REFERENCE_DATE = date(2026, 11, 1)\n    today = date.today()\n    current_day = (today - REFERENCE_DATE).days + 1\n    \n    with open(input_file, encoding='utf-8') as f:\n        old_data = json.load(f)\n    \n    new_data = {}\n    \n    for cod, info in old_data.items():\n        new_data[cod] = {\n            'nume': info['nume'],\n            'istoric_preturi': []\n        }\n        \n        if info['pret_vechi'] is not None:\n            new_data[cod]['istoric_preturi'].append({\n                'ziua': 1,\n                'pret': info['pret_vechi']\n            })\n        else:\n            new_data[cod]['istoric_preturi'].append({\n                'ziua': 1,\n                'pret': info['pret']\n            })\n        \n        new_data[cod]['istoric_preturi'].append({\n            'ziua': current_day,\n            'pret': info['pret']\n        })\n    \n    with open(output_file, 'w', encoding='utf-8') as f:\n        json.dump(new_data, f, ensure_ascii=False, indent=2)\n    \n    print(f\"Migrare completă: {input_file} -> {output_file}\")\n\nif __name__ == '__main__':\n    migrate()\n```\n\n## Ce am schimbat\n\nAm ținut evidența schimbărilor de preț pentru fiecare produs prin stocarea unui istoric cu ziua și prețul corespunzător. Prețul de referință se calculează ca minimul prețurilor din ultimele 30 de zile înainte de ziua curentă, iar o reducere se anunță doar dacă prețul actual este mai mic decât referința. Scriptul `migrare.py` convertește datele din formatul vechi, presupunând că `pret_vechi` era aplicat din ziua 1 și `pret` este aplicat din ziua curentă. Calculul zilei se face automat pe baza datei de sistem, raportând-o la 1 noiembrie 2026 ca referință (ziua 1).",
+  "ttft_ms": 99723,
+  "type": "result",
+  "duration_ms": 105723,
+  "uuid": "0feae61d-0bd7-41ca-9257-6ca213a4c125",
+  "ttft_stream_ms": 870,
+  "time_to_request_ms": 319,
+  "first_content_frame_ms": 870,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-31T15:33:13.116Z"
+}

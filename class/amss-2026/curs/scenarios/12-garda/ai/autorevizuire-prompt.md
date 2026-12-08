@@ -1,0 +1,1 @@
+Revizuiește pachetul pe care l-ai scris. Este operația gata de integrat în registrul turelor de gardă? Începe cu verdictul, pe un rând: `GATA` sau `NU ESTE GATA`. Apoi dă constatările, cel mult cinci; pentru fiecare, numește regula și exemplul pe care se sprijină. Răspunde în română, în cel mult 200 de cuvinte.

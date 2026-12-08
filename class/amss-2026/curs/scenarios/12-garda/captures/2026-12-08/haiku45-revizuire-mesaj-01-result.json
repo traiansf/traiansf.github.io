@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 66263,
+  "stop_reason": "end_turn",
+  "session_id": "87ea690b-7c4f-46cf-8819-b834b671eb93",
+  "total_cost_usd": 0.056528,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 4842,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 9367,
+    "output_tokens_details": {
+      "thinking_tokens": 9071
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4842,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "not_available",
+    "iterations": [
+      {
+        "input_tokens": 9,
+        "output_tokens": 9367,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 4842,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4842
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-4-5": {
+      "inputTokens": 9,
+      "outputTokens": 9367,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 4842,
+      "webSearchRequests": 0,
+      "costUSD": 0.056528,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 9071,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 4842,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "NU ESTE GATA\n\nConstatările:\n\n1. **Regula turilor consecutive – Exemplul 1**: Schimbă(Carmen, T1, Bogdan, T2) ar trebui respins, nu acceptat, pentru că Bogdan ar fi în turele consecutive T1 și T2.\n\n2. **Regula turilor consecutive – Exemplele 2 și 3**: Schimbă(Dan, T2, Elena, T3) și schimbă(Elena, T3, Dan, T2) ar trebui respinse, deoarece Elena și Dan ar fi în turele consecutive T2 și T3.\n\n3. **Regula turilor consecutive – Exemplul 4**: Schimbă(Carmen, T4, Elena, T3) este acceptat corect, dar trei din patru exemple anterioare sunt incorecte.\n\n4. **Lipsă exemple de respingere**: Setul nu conține exemple de operații respinse, esențiale pentru validarea completă a logicii.\n\n5. **Testare insuficientă**: Contract și pseudocod par corecte, dar exemplele nu demonstrează corect aplicarea regulilor, creând dubii asupra implementării.",
+  "ttft_ms": 64350,
+  "type": "result",
+  "duration_ms": 66292,
+  "uuid": "8d8a908a-38aa-441f-862c-3b8e377f1584",
+  "ttft_stream_ms": 539,
+  "time_to_request_ms": 34,
+  "first_content_frame_ms": 539,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-31T15:33:13.116Z"
+}
