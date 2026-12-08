@@ -16,7 +16,9 @@ Cursul are 15 slide-uri de conținut în plan și 15 minute de rezervă, lăsate
 
 ## Distincțiile importante
 
-**Coerența se judecă față de surse:** pachetul și rezumatul lui sunt coerente între ele (amândouă aplică numai R4) și nu sunt coerente cu regulile. Un pachet coerent cu el însuși poate fi greșit; de aceea regulile stau pe fiecare slide lângă ce verificăm.
+**Coerența se judecă față de surse:** pachetul și rezumatul lui tratează aceleași reguli, R4 și apartenența la ture din R5, dar omit R2 și R3 dintre regulile convenite. Un pachet coerent cu el însuși poate fi greșit; de aceea regulile stau pe fiecare slide lângă ce verificăm.
+
+**Precondiție sau condiție de succes (cursul 6):** contractul capturat pune apartenența la ture în precondiție. R5 cere `refuz` când a nu este în t (scenariul S4), deci apartenența este o parte a condiției de succes; un contract cu această precondiție nu promite nimic pentru S4. În tabelul de trasabilitate, celula R5 a contractului este „ca precondiție”.
 
 **O omisiune nu se vede din rezumat:** un rezumat este scurt prin construcție. Din el nu putem deosebi „nu am mai spus” de „nu am făcut”; se vede numai cu sursele alături.
 
@@ -28,7 +30,7 @@ Cursul are 15 slide-uri de conținut în plan și 15 minute de rezervă, lăsate
 
 **Supravegherea nu reface lucrul:** patru verificări, de la ieftin la scump. Scenariul propriu se scrie înainte de a vedea pachetul; altfel alegem, fără să vrem, scenariile pe care pachetul le trece.
 
-**Ce este construit și ce este captură:** regulile, programul, scenariile și mesajul de delegare sunt ale noastre (exemplu didactic; mesajul omite R3 intenționat). Pachetul, cu contract, pseudocod, exemple și rezumat, este răspunsul real al unui asistent AI la acel mesaj, redat neschimbat; cuvintele lui („turi”, „respins”, `true`/`false`) se glosează, nu se corectează.
+**Ce este construit și ce este captură:** regulile, programul, scenariile și mesajul de delegare sunt ale noastre (exemplu didactic; mesajul omite R3 intenționat). Pachetul, cu contract, pseudocod, exemple și rezumat, este răspunsul real al unui asistent AI la acel mesaj, redat neschimbat; cuvintele lui („turi”, „respins”, `true`/`false`, greșelile de scriere „Precondție” și „Postcondție”) se glosează, nu se corectează.
 
 ## Pregătirea AI și proveniența
 
@@ -36,8 +38,8 @@ Lecția AI (decizia din 19 noiembrie 2026): **ce vede evaluatorul hotărăște c
 
 Capturi reale Claude Haiku 4.5, prin Claude Code 2.1.339, la 8 decembrie 2026, fără unelte, în [arhivă](scenarios/12-garda/captures/2026-12-08/README.md): cinci sesiuni de delegare, fiecare cu autorevizuirea ei, și câte trei revizuiri în contexte noi pentru rezumat, pentru surse și pentru mesajul nostru de delegare, toate pe pachetul sesiunii 05. A: `GATA` în sesiunea 05, singura din cinci („Toate 4 exemplele verificate sunt corecte”, ceea ce este adevărat față de mesajul nostru); nicio autorevizuire nu pomenește dreptul de intervenție. B: `NU ESTE GATA` de trei ori, cu întrebări despre ce nu spune rezumatul și cu o obiecție falsă, pe care studenții o resping cu S1. C: `NU ESTE GATA` de trei ori; toate rulările găsesc R3 prin exemplul 1 al pachetului, iar două ating R2 fără un exemplu. Rândul D al tabelului final (context nou, cu mesajul nostru în locul regulilor): `NU ESTE GATA` de trei ori, cu obiecții false care se contrazic. Selecția nu descrie comportamentul tipic al modelului AI.
 
-Puncte de discuție: trei verdicte `NU ESTE GATA` din patru nu înseamnă trei revizuiri bune; numai C spune ce trebuie reparat. Verdictul lui B coincide cu al nostru din alte motive: dacă am repara ce cere B, am primi `GATA` cu R2 și R3 tot lipsă. Un context nou nu ajunge (rândul D): contează ce vede. Și C amestecă o constatare susținută, o întrebare și o observație fără sprijin: fiecare constatare este acceptată, respinsă cu justificare sau lăsată deschisă, iar decizia este a noastră. R2 am găsit-o noi, cu un scenariu scris înainte să vedem pachetul.
+Puncte de discuție: trei verdicte `NU ESTE GATA` din patru nu înseamnă trei revizuiri bune; numai C spune ce trebuie reparat. Verdictul lui B coincide cu al nostru din alte motive: dacă am repara numai ce cere B, R2 și R3 ar rămâne neaplicate. Un context nou nu ajunge (rândul D): contează ce vede. Și C amestecă o constatare susținută, o întrebare și o observație fără sprijin: fiecare constatare este acceptată, respinsă cu justificare sau lăsată deschisă, iar decizia este a noastră. R2 am găsit-o noi, cu un scenariu scris înainte să vedem pachetul.
 
 ## Încheiere
 
-Cursul se încheie cu „Decizia noastră”. Transferul (programul meciurilor unui turneu de iarnă) este pentru studiu individual. Laboratorul 6, laboratorul deschis pentru proiect, reia tabelul de trasabilitate și cele patru verificări pe dosarele echipelor. Cursul 13 este sinteza semestrului. Feedbackul pentru proiect poate fi cerut oricând.
+Cursul se încheie cu „Decizia noastră”. Transferul (programul meciurilor unui turneu de iarnă) este pentru studiu individual. Laboratorul 6, laboratorul deschis pentru proiect, reia tabelul de trasabilitate și cele patru verificări pe dosarele echipelor. Cursul 13 reunește întrebările semestrului într-o proiectare explicată de la un capăt la altul. Feedbackul pentru proiect poate fi cerut oricând.

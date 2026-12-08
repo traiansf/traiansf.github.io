@@ -10,7 +10,7 @@ Instrument: Claude Code 2.1.339, `claude -p --model claude-haiku-4-5 --safe-mode
 
 ## Rulări
 
-Șase rulări ale cererii (`haiku45-schimbare-01`–`06`) și trei ale cererii cu scenarii (`haiku45-schimbare-scenarii-01`–`03`), toate încheiate cu succes. Fiecare răspuns înlocuiește câmpurile `pret` și `pret_vechi` cu un istoric, într-un singur pas. Programele propuse au fost rulate pe scenariile enunțului cu `verificare.py`; ieșirea este în `verificare.txt`. În tabel, „—” înseamnă că eticheta nu anunță nicio reducere; enunțul cere: S1 și S2 —, S3 -20%, S4 -10%, S5 -10%, S7 -20%.
+Șase rulări ale cererii (`haiku45-schimbare-01`–`06`) și trei ale cererii cu scenarii (`haiku45-schimbare-scenarii-01`–`03`), toate încheiate cu succes. Fiecare răspuns trece la un istoric de prețuri, într-un singur pas; 02, 04 și 05 păstrează lângă el un câmp pentru prețul curent (`pret` sau `pret_actual`), iar 02 lasă coșul neschimbat. Programele propuse au fost rulate pe scenariile enunțului cu `verificare.py`; ieșirea este în `verificare.txt`. În tabel, „—” înseamnă că eticheta nu anunță nicio reducere; enunțul cere: S1 și S2 —, S3 -20%, S4 -10%, S5 -10%, S7 -20%.
 
 | Rularea | S1, S2 | S3 | S4 | S5 | S7 | Istoricul lui K7 după `migrare.py` | K7 la 360 lei din ziua 42 | Coșul în ziua 42 (480 lei) |
 |---|---|---|---|---|---|---|---|---|
@@ -44,4 +44,4 @@ Primele două rulări au folosit o formă mai veche a funcției `eticheta` din `
 
 ## Selecție
 
-Pe slide-uri apar: fragmentul `_obtine_pret_referinta` din rularea 01, cu o propoziție din „Ce am schimbat”, ales fiindcă funcția este scurtă, se poate urmări de mână pe S3 și S4 și are comportamentul celor mai multe rulări (01–04); tabelul celor șase rulări; tabelul celor trei rulări cu scenarii. Selecția nu descrie comportamentul tipic al modelului AI și nu este o evaluare statistică: sunt nouă rulări ale unui singur model AI, pe un singur program. Fragmentele de pe slide-uri sunt fidele, cu omisiunile marcate; comparația și decizia noastră apar separat.
+Pe slide-uri apar: fragmentul `_obtine_pret_referinta` din rularea 01, cu o propoziție din „Ce am schimbat”, ales fiindcă funcția este scurtă, se poate urmări de mână pe S3 și S4 și are comportamentul celor mai multe rulări (01–04); tabelul celor șase rulări; tabelul celor trei rulări cu scenarii, fără coloana lui S7 (studenții urmăresc ei eticheta din S3 în ziua 43, cu fereastra rulării `schimbare-scenarii-01`). Selecția nu descrie comportamentul tipic al modelului AI și nu este o evaluare statistică: sunt nouă rulări ale unui singur model AI, pe un singur program. Fragmentele de pe slide-uri sunt fidele, cu omisiunile marcate; comparația și decizia noastră apar separat.

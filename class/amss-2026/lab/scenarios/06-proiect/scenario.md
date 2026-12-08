@@ -10,7 +10,7 @@ O echipă de studenți și-a ales ca proiect **„Moș Secret”**, botul care o
 - **R2 — un cadou:** fiecare participant dăruiește exact unei persoane, **destinatarul** lui, și primește de la exact o persoană.
 - **R3 — nu sieși:** nimeni nu își este propriul destinatar.
 - **R4 — excluderi:** o **excludere** este o pereche de participanți declarată organizatorului înainte de tragere (de exemplu, doi colegi de cameră); cei doi nu își dăruiesc unul altuia.
-- **R5 — secret:** fiecare participant își află numai propriul destinatar. Nimeni altcineva, nici organizatorul, nu poate afla cine cui dăruiește.
+- **R5 — secret:** botul îi comunică fiecărui participant numai numele propriului destinatar și nu arată nimănui, nici organizatorului, perechile celorlalți.
 
 ## Dosarul echipei
 
@@ -23,7 +23,7 @@ O echipă de studenți și-a ales ca proiect **„Moș Secret”**, botul care o
 ### Verificări
 
 - **V1 — cinci participanți:** o tragere cu Irina, Matei, Oana, Radu și Sara, fără excluderi: fiecare a primit un mesaj privat, iar fiecare nume apare o dată ca destinatar.
-- **V2 — o mie de trageri:** cu cei cinci și excluderea (Irina, Oana), `trage()` a fost rulat de o mie de ori: în nicio tragere cineva nu își este propriul destinatar, iar Irina și Oana nu își dăruiesc una alteia.
+- **V2 — o mie de trageri:** cu cei cinci și excluderea (Irina, Oana), operația `trage()` a fost rulată de o mie de ori: în fiecare tragere, nimeni nu este propriul destinatar, iar Irina și Oana nu își dăruiesc una alteia.
 - **V3 — întreabă din nou:** după tragere, `destinatar(Radu)` întoarce același nume ca mesajul privat primit de Radu.
 
 ### Sinteza
@@ -37,7 +37,7 @@ Le-am scris noi, pornind de la cerințe și de la afirmațiile sintezei, înaint
 | Scenariu | Stare de pornire și acțiune | Rezultat așteptat |
 |---|---|---|
 | S1 — trei participanți | participă Irina, Matei și Oana; Irina și Oana au declarat o excludere; `trage()` | tragerea se încheie (afirmația sintezei); cerințele nu spun cu ce rezultat |
-| S2 — organizatorul | după o tragere cu cei cinci, organizatorul încearcă să afle cine îi pregătește cadoul Sarei | nu poate afla (R5) |
+| S2 — organizatorul | după o tragere cu cei cinci, organizatorul, el însuși unul dintre ei, caută numele destinatarului altui participant în tot ce îi arată botul | botul nu i-l arată (R5) |
 
 ## Schimbare
 

@@ -36,7 +36,7 @@ Laboratorul rămâne deschis: echipele hotărăsc la ce lucrează. Încălzirea 
 [Sursa: Interviu Developing Dev — Why writing improves your thinking](https://www.developing.dev/p/turing-award-winner-on-working-with)
 
 ::: notes
-Reluăm citatul din cursul 12. Dosarul este gândirea echipei, scrisă: ce nu este scris în el nu poate fi verificat de nimeni, nici de echipă peste o lună. Și sinteza este scris: trebuie să păstreze drumul până la cerințe, decizii și verificări.
+Reluăm citatul din cursul 12. Dosarul este gândirea echipei, scrisă: ce nu este scris în el nu poate fi verificat de nimeni, nici de echipă peste o lună. Și sinteza face parte din ce am scris: trebuie să păstreze drumul până la cerințe, decizii și verificări.
 
 **Sursă:** interviu cu transcriere, secțiunea „Why writing improves your thinking”: la 00:54:45 intervievatorul reproduce citatul, iar de la 00:54:59 Lamport îl explică. Reverificat la 8 decembrie 2026. Vezi `docs/quotations.md`.
 
@@ -49,14 +49,14 @@ Reluăm citatul din cursul 12. Dosarul este gândirea echipei, scrisă: ce nu es
 
 **Sistem existent:** înaintea unei schimbări scriem **comportamentul de păstrat**, ca scenarii. Un **petic** adaugă cerința nouă peste deciziile existente; o **revizuire** schimbă o **decizie anterioară** și tot ce depinde de ea. Ce nu a fost înregistrat nu poate fi inventat.
 
-**Coerență:** cerințele, deciziile, verificările și sinteza spun același lucru. **Trasabilitate:** de la fiecare cerință există un drum până la decizia care o aplică și până la verificarea care o arată. O celulă goală în **tabelul de trasabilitate** este o **omisiune**.
+**Coerență:** cerințele, deciziile, verificările și sinteza spun același lucru. **Trasabilitate:** de la fiecare cerință există un drum până la decizia care o aplică și până la verificarea care o arată. În **tabelul de trasabilitate**, o cerință pe care nu o aplică nicio decizie este o **omisiune**; una pomenită fără verificare este o **afirmație**.
 
 **Supraveghere:** verificăm fără să refacem. Ce lipsește din sinteză? Ce costă cel mai mult dacă este greșit? Un scenariu al nostru, urmărit până la capăt; o cerință, urmărită peste tot.
 
 **Dosarul vostru** este de acum un sistem existent, iar sinteza lui este un rezumat: le citim cu aceleași întrebări.
 
 ::: notes
-Recapitulăm fără exemplele cursurilor (catalogul de prețuri, garda de sărbători). Legătura cu proiectul: dosarul scris până azi are decizii anterioare și verificări care trebuie să rămână adevărate după fiecare corecție; sinteza lui este un rezumat, iar profesorul o citește înaintea interviului cum am citit noi rezumatul pachetului la cursul 12. Pagina proiectului cere același lucru: „identificatori și legături simple pentru a urmări o cerință până la decizia și verificarea ei”. La curs am spus „reguli” și „rezumat”; în dosar le numim, ca pagina proiectului, „cerințe” și „sinteză”.
+Recapitulăm fără exemplele cursurilor (catalogul de prețuri, garda de sărbători). Legătura cu proiectul: dosarul scris până azi are decizii anterioare și verificări care trebuie să rămână adevărate după fiecare corecție; sinteza lui este un rezumat, iar profesorul o citește înaintea interviului cum am citit noi rezumatul pachetului la cursul 12. Pagina proiectului cere același lucru: „identificatori și legături simple pentru a urmări o cerință până la decizia și verificarea ei”. Regulile de la curs sunt cerințele exemplelor; un dosar are și alte feluri de cerințe (cursul 3). Rezumatului de la curs îi corespunde sinteza dosarului. În dosar folosim cuvintele paginii proiectului: „cerințe” și „sinteză”.
 
 **Organizare:** 2 min; ajungem la minutul 5. []{.pace dur=2}
 :::
@@ -85,14 +85,14 @@ Exemplu didactic: dosarul botului de Discord **„Moș Secret”**, care face tr
 - **R2 (un cadou):** fiecare dăruiește exact unei persoane, destinatarul lui, și primește de la exact una.
 - **R3 (nu sieși):** nimeni nu își este propriul destinatar.
 - **R4 (excluderi):** cei doi participanți dintr-o excludere nu își dăruiesc unul altuia.
-- **R5 (secret):** numai participantul își află destinatarul; nimeni altcineva, nici organizatorul.
+- **R5 (secret):** botul îi spune fiecăruia, inclusiv organizatorului, numai numele propriului destinatar.
 
 **Sinteza dosarului:** „Cerințele R1–R5 sunt acoperite de deciziile D1–D3 și verificate prin V1–V3. Tragerea se încheie întotdeauna, iar destinatarii rămân secreți.”
 
 În chat, la semnal: **ce afirmă sinteza? Care afirmație ar costa cel mai mult dacă este greșită?**
 
 ::: notes
-Sinteza face patru afirmații: cerințele sunt acoperite de decizii; sunt verificate; tragerea se încheie întotdeauna; destinatarii rămân secreți. Primele două sunt despre dosar și se verifică cu tabelul de trasabilitate; ultimele două sunt despre bot. Cea mai costisitoare: secretul. Este rostul jocului și nu se poate repara: odată ce cineva a văzut perechile, tragerea trebuie refăcută, iar cadourile poate au fost cumpărate. O tragere care nu se încheie se vede imediat și se poate relua. Întrebați apoi ce ar trebui să găsim în dosar pentru secret: o decizie care spune unde stau perechile și cine le poate citi și o verificare în care organizatorul încearcă să afle un destinatar și nu reușește. Nu arătați încă deciziile. R1 (context) descrie cadrul și nu o urmărim în tabel, dar „cel puțin trei” contează peste două slide-uri.
+Sinteza face patru afirmații: cerințele sunt acoperite de decizii; sunt verificate; tragerea se încheie întotdeauna; destinatarii rămân secreți. Primele două sunt despre dosar și se verifică cu tabelul de trasabilitate; ultimele două sunt despre bot. Cea mai costisitoare: secretul. Este rostul jocului și nu se poate repara: odată ce cineva a văzut perechile, tragerea trebuie refăcută, iar cadourile poate au fost cumpărate. O tragere care nu se încheie se vede imediat și se poate relua. Întrebați apoi ce ar trebui să găsim în dosar pentru secret: o decizie care spune unde stau perechile și cine le poate citi și o verificare în care organizatorul încearcă să afle un destinatar și nu reușește. Nu arătați încă deciziile. R1 (context) descrie cadrul și nu o urmărim în tabel, dar „cel puțin trei” contează peste două slide-uri. Cu trei participanți, fiecare își deduce toată tragerea din propriul destinatar: R5 privește ce arată botul, nu ce pot deduce participanții.
 
 **Organizare:** 4 min: 2 individual și în chat, 2 în ștafetă. Puneți în chat linkul enunțului. []{.pace dur=4}
 :::
@@ -101,7 +101,7 @@ Sinteza face patru afirmații: cerințele sunt acoperite de decizii; sunt verifi
 
 # Deciziile și verificările dosarului
 
-**Cerințe.** R2 (un cadou): fiecare dăruiește o dată și primește o dată. R3 (nu sieși): nimeni nu își este propriul destinatar. R4 (excluderi): cei doi dintr-o excludere nu își dăruiesc unul altuia. R5 (secret): numai participantul își află destinatarul.
+**Cerințe.** R2 (un cadou): fiecare dăruiește o dată și primește o dată. R3 (nu sieși): nimeni nu își este propriul destinatar. R4 (excluderi): cei doi dintr-o excludere nu își dăruiesc unul altuia. R5 (secret): botul îi spune fiecăruia numai numele propriului destinatar.
 
 **Decizii.** D1 (tragere): `trage()` amestecă lista participanților; dacă rezultatul încalcă R3 sau R4, o amestecă din nou. D2 (mesaje private): botul îi trimite fiecăruia numele destinatarului. D3 (foaia organizatorului): botul scrie perechile în foaia de calcul a organizatorului, pentru `destinatar(p)`.
 
@@ -110,7 +110,7 @@ Sinteza face patru afirmații: cerințele sunt acoperite de decizii; sunt verifi
 Individual, apoi în ștafetă: **desenați tabelul de trasabilitate: lângă fiecare cerință, decizia care o aplică și verificarea care o arată. Ce celulă rămâne goală? Ce decizie nu pornește de la nicio cerință?**
 
 ::: notes
-Tabelul are patru rânduri, R2–R5, și două coloane; completați-l pe ecranul partajat, cu câte un coleg numit pentru fiecare rând, iar ceilalți trimit obiecțiile în chat. R2: D1, fiindcă lista amestecată este o permutare; V1 o arată pentru o tragere. R3 și R4: D1, care nu întoarce decât rezultate ce le respectă; V2 le arată pentru o singură stare de pornire. R5: D2 aplică numai „își află destinatarul”; nicio verificare. D3 nu pornește de la nicio cerință: este o propunere a echipei (comoditatea celui care și-a pierdut mesajul), iar V3 verifică o decizie, nu o cerință. Mai mult, D3 contrazice R5. Dificultatea de urmărit: studenții pun V3 la R5, fiindcă „este despre destinatar”; întrebați ce ar vedea altfel organizatorul dacă V3 ar eșua. Pagina proiectului cere separarea cerințelor confirmate de propunerile echipei sau ale unui asistent AI: D3 este un exemplu.
+Tabelul are patru rânduri, R2–R5, și două coloane; completați-l pe ecranul partajat, cu câte un coleg numit pentru fiecare rând, iar ceilalți trimit obiecțiile în chat. R2: D1, fiindcă lista amestecată este o permutare; V1 o arată pentru o tragere. R3 și R4: D1, care nu întoarce decât rezultate ce le respectă; V2 le arată pentru o singură stare de pornire. R5: D2 aplică numai prima parte, „îi spune fiecăruia numele propriului destinatar”; nicio verificare. D3 nu pornește de la nicio cerință: este o propunere a echipei (comoditatea celui care și-a pierdut mesajul), iar V3 verifică o decizie, nu o cerință. Mai mult, D3 contrazice R5. Dificultatea de urmărit: studenții pun V3 la R5, fiindcă „este despre destinatar”; întrebați ce ar vedea altfel organizatorul dacă V3 ar eșua. Pagina proiectului cere separarea cerințelor confirmate de propunerile echipei sau ale unui asistent AI: D3 este un exemplu.
 
 **Organizare:** 6 min: 3 individual, 3 în ștafetă; ajungem la minutul 15. []{.pace dur=6}
 :::
@@ -145,16 +145,16 @@ Ultimul rând arată o decizie și o verificare fără cerință; sinteza spunea
 
 **C1 (anul trecut):** nimeni nu are același destinatar ca anul trecut. Tragerea de anul trecut s-a făcut cu bilețele dintr-o căciulă și nu a fost notată. Întrebați, participanții își amintesc: Irina i-a dăruit lui Matei, Matei Oanei, Oana lui Radu, Radu Sarei, iar Sara Irinei.
 
-**Un petic:** perechile de anul trecut devin excluderi. **R4 (excluderi):** cei doi dintr-o excludere nu își dăruiesc unul altuia; Irina și Oana au deja o excludere. **D1 (tragere):** dacă rezultatul încalcă R3 (nu sieși) sau R4, botul amestecă lista din nou.
+**Un petic:** perechile de anul trecut devin excluderi. **R4 (excluderi):** cei doi dintr-o excludere nu își dăruiesc unul altuia; Irina și Oana au deja o excludere. **D1 (tragere):** dacă rezultatul încalcă R3 (nu sieși) sau R4, botul amestecă lista din nou; fiecare primește de la exact o persoană (R2).
 
 În chat, la semnal (răspunsul la 1), apoi în ștafetă:
 
 1. Cu peticul, cui mai poate dărui Irina? Dar Oana? Dar Matei? Ce face `trage()`?
 2. Ce interzice peticul fără ca C1 să o ceară?
-3. **R5 (secret):** nimeni în afara participantului nu îi poate afla destinatarul. Ce decizie anterioară revizuim ca, la anul, botul să cunoască tragerea de acum?
+3. **R5 (secret):** botul nu arată nimănui perechile celorlalți. Ce decizie anterioară revizuim ca, la anul, botul să cunoască tragerea de acum?
 
 ::: notes
-1: Irinei îi rămâne numai Radu: Matei și Sara sunt perechile ei de anul trecut, Oana este excluderea ei. Oanei îi rămâne numai Sara. Matei poate dărui lui Radu sau Sarei, amândoi deja destinatari: nicio tragere, iar D1 amestecă la nesfârșit. 2: R4 interzice în ambele sensuri; C1 cere numai să nu se repete destinatarul. Peticul îi interzice și lui Matei să îi dăruiască Irinei. Scrisă ca regulă proprie, C1 lasă 5 trageri din 120; peticul, niciuna. Peticul refolosește o decizie care seamănă, dar spune altceva, ca V1 (câmp în plus) la cursul 11. 3: anul acesta datele vin din amintiri, o sursă din afara sistemului; un participant nou nu are, iar cine nu își amintește rămâne necunoscut: nu ghicim. La anul, tragerea de acum trebuie să existe undeva: revizuim D3 (foaia organizatorului), adică cine păstrează perechile și cine le poate citi. Cu foaia, R5 este încălcată; fără nimic păstrat, C1 nu are date. Întrebare pentru organizator: secretul ține și după schimbul de cadouri? Scenarii de păstrare: V1 și V2 dau aceleași rezultate când nu există date de anul trecut.
+1: Irinei îi rămâne numai Radu: anul trecut i-a dăruit lui Matei și a primit de la Sara, iar cu Oana are deja o excludere. Oanei îi rămâne numai Sara. Matei poate dărui lui Radu sau Sarei, amândoi deja destinatari: nicio tragere, iar D1 amestecă la nesfârșit. 2: R4 interzice în ambele sensuri; C1 cere numai să nu se repete destinatarul. Peticul îi interzice și lui Matei să îi dăruiască Irinei. Scrisă ca regulă proprie, C1 lasă 5 trageri din 120; peticul, niciuna. 3: anul acesta datele vin din amintiri, o sursă din afara sistemului; un participant nou nu are destinatar de anul trecut, iar al celui care nu își amintește rămâne necunoscut: nu ghicim. La anul, tragerea de acum trebuie să existe undeva: revizuim D3 (foaia organizatorului), adică cine păstrează perechile și cine le poate citi. Cu foaia, R5 este încălcată; fără nimic păstrat, C1 nu are date. Întrebare pentru organizator: secretul ține și după schimbul de cadouri? Scenarii de păstrare: V1 și V2 dau aceleași rezultate când nu există date de anul trecut.
 
 **Sursă:** același model, secțiunea C1 din `rezultate.txt`.
 
@@ -182,7 +182,7 @@ De aici, fiecare echipă lucrează la dosarul ei, pe canalul pe care lucrează d
 Facultativ: un mod de a începe. Notițele rămân la voi. [Fișa auditului](https://github.com/traiansf/traiansf.github.io/blob/main/class/amss-2026/lab/scenarios/06-proiect/worksheet.md)
 
 1. **Sinteza, lângă surse.** Fiecare membru notează trei afirmații ale sintezei. Pentru fiecare: unde sunt cerința, decizia și verificarea ei? O afirmație fără drum până la o verificare rămâne o afirmație.
-2. **O cerință, urmărită peste tot.** Alegeți cerința a cărei pierdere ar costa cel mai mult și completați rândul ei din tabelul de trasabilitate: modelul domeniului, contract sau invariant, stare și comportament, responsabil, verificare, sinteză. O celulă goală este o omisiune.
+2. **O cerință, urmărită peste tot.** Alegeți cerința a cărei pierdere ar costa cel mai mult și urmăriți-o prin dosar: modelul domeniului, contract sau invariant, stare și comportament, responsabil, verificare, sinteză. Unde un loc nu se aplică, spuneți de ce; unde se aplică și lipsește decizia, este o omisiune.
 3. **O schimbare.** Alegeți o schimbare plauzibilă a unei cerințe. Ce trebuie să rămână la fel? Este de ajuns un petic sau revizuiți o decizie anterioară?
 
 La pasul 1 puteți folosi și un evaluator (agent AI de revizuire), într-un context nou: îi dați cerințele, modelele și verificările, nu numai sinteza. Constatările lui le verificați voi.
@@ -201,12 +201,12 @@ Cei trei pași sunt verificările de pe slide-ul „Ce verificăm întâi?” (c
 |:--------------------------|:------------------------------------------------------------|
 | **Formularea problemei și cerințe** | Fiecare cerință are un identificator, o sursă și un exemplu de acceptare? Care sunt doar propuneri ale echipei sau ale unui asistent AI? |
 | **Modelarea domeniului** | Conceptele din cerințe au aceleași nume în model? Ce exemplu le distinge? |
-| **Contracte și invarianți** | Pentru cerința cea mai costisitoare: ce operație o aplică, ce invariant o păstrează, ce contraexemplu ați încercat? |
+| **Contracte și invarianți** | Cerința de la pasul 2: ce operație o aplică, ce contract sau invariant o păstrează, ce contraexemplu ați încercat? |
 | **Stare și comportament** | Tranzițiile respectă regulile domeniului? Pe ce scenariu excepțional? |
 | **Responsabilități, coeziune și cuplare** | Cine răspunde de fiecare regulă? La schimbarea aleasă, ce se schimbă și în câte locuri? |
 
 ::: notes
-Criteriile sunt cele din pagina proiectului, cu aceleași nume; întrebările le citesc prin trasabilitate, fără să adauge cerințe. Peste toate stă întrebarea pasului 1: sinteza spune același lucru ca fișierele către care trimite? Validarea, compararea alternativelor și analiza schimbării se evaluează în cadrul celor cinci criterii, nu separat. Nu există cote de diagrame, de șabloane sau de defecte: o celulă goală se rezolvă scriind decizia sau verificarea care lipsește ori notând-o ca întrebare deschisă, nu adăugând volum. Dacă o echipă întreabă „câte rânduri trebuie?”: atâtea câte cerințe ar costa mult dacă s-ar pierde.
+Criteriile sunt cele din pagina proiectului, cu aceleași nume; întrebările le citesc prin trasabilitate, fără să adauge cerințe. Peste toate stă întrebarea pasului 1: sinteza spune același lucru ca fișierele către care trimite? Validarea, compararea alternativelor și analiza schimbării se evaluează în cadrul celor cinci criterii, nu separat. Nu fiecare criteriu se aplică fiecărei cerințe (nu orice cerință privește tranziții): un loc care nu se aplică are nevoie de un motiv, nu de conținut. Nu există cote de diagrame, de șabloane sau de defecte: o celulă goală se rezolvă scriind decizia sau verificarea care lipsește ori notând-o ca întrebare deschisă, nu adăugând volum. Dacă o echipă întreabă „câte rânduri trebuie?”: atâtea câte cerințe ar costa mult dacă s-ar pierde.
 
 **Organizare:** 2 min; ajungem la minutul 30. []{.pace dur=2}
 :::

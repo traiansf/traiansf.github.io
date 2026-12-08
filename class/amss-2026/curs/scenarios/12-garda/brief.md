@@ -1,6 +1,6 @@
 # Enunț — garda de sărbători
 
-Exemplu didactic pentru Cursul 12, versiunea 8 decembrie 2026. Între 24 decembrie și 2 ianuarie, serviciile unei firme mici de găzduire web sunt supravegheate de echipa de operațiuni, în **ture de gardă** (on-call). **Registrul turelor**, componenta pe care o proiectăm, ține programul și acceptă sau refuză schimburile de ture cerute de colegi. Proiectarea operației de schimb a fost delegată unui asistent AI; primim un pachet și rezumatul lui.
+Exemplu didactic pentru Cursul 12, versiunea 8 decembrie 2026. Între 24 decembrie și 2 ianuarie, serviciile unei firme mici de găzduire web sunt supravegheate de echipa de operațiuni, în **ture de gardă** (on-call). **Registrul turelor**, componenta pe care o proiectăm, ține programul și acceptă sau refuză schimburile de ture cerute de colegi. Proiectarea operației de schimb a fost delegată unui asistent AI; primim un pachet, cu rezumatul lui.
 
 ## Reguli convenite cu șeful de echipă
 
@@ -41,7 +41,7 @@ Mesajul nostru către analist (asistentul AI care proiectează operația): preda
 
 ## Pachetul primit
 
-Captură reală, redată integral și neschimbată: răspunsul asistentului AI (Claude Haiku 4.5, 8 decembrie 2026) la mesajul de delegare, din sesiunea 05 a seriei [`captures/2026-12-08`](captures/2026-12-08/README.md). Cuvintele „turi”, „respins” și „true/false” sunt ale asistentului AI; în vocabularul nostru: ture, `refuz`, `acceptat`.
+Captură reală, redată integral și neschimbată: răspunsul asistentului AI (Claude Haiku 4.5, 8 decembrie 2026) la mesajul de delegare, din sesiunea 05 a seriei [`captures/2026-12-08`](captures/2026-12-08/README.md). Cuvintele „turi”, „respins” și „true/false” sunt ale asistentului AI; în vocabularul nostru, „turi” se redă prin „ture”, „respins” prin `refuz`, `true` prin `acceptat`, iar `false` prin `refuz`.
 
 > ## Contract
 >
