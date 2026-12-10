@@ -62,10 +62,12 @@ Eticheta pe care o va scrie catalogul la 12 decembrie:
 
 > `Tastatură K7: 360 lei (redus de la 500 lei, -28%)`
 
-Individual, apoi discutăm: **este adevărat ce scrie eticheta? Ce ar trebui să scrie? Ce ar trebui să știe catalogul ca să poată scrie asta?** *(Exemplu didactic.)*
+**Regula pentru anunțurile de reducere** (din legislația UE, simplificată): „redus de la” arată cel mai mic preț practicat în cele 30 de zile dinaintea reducerii, iar procentul se calculează față de acest preț.
+
+Individual, apoi discutăm: **respectă eticheta regula? Ce ar trebui să scrie? Ce ar trebui să știe catalogul ca să poată scrie asta?** *(Exemplu didactic.)*
 
 ::: notes
-Calculul este corect față de prețul înlocuit: tastatura costa 500 lei. Dacă relatarea proprietarului este completă, prețul a fost 400 lei aproape trei luni, iar 500 lei s-a aplicat 11 zile; față de prețul din noiembrie, reducerea este de 10%. Putem lega discuția de experiențele studenților cu Black Friday. Cerința didactică se inspiră din articolul 6a al Directivei 98/6/CE și îl simplifică: fixăm exact 30 de zile și nu tratăm excepțiile sau reducerile progresive. [Textul consolidat, articolul 6a](https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=celex%3A01998L0006-20220528), verificat la 10 decembrie 2026. Ca să scrie „redus de la 400 lei, -10%”, catalogul ar trebui să cunoască prețurile aplicate în întreaga fereastră. Verificăm în etapa următoare ce a fost înregistrat.
+Calculul de pe etichetă este corect față de prețul înlocuit, 500 lei, dar nu respectă regula. Cele 30 de zile dinaintea zilei 42 sunt zilele 12–41. Dacă relatarea proprietarului este completă, K7 a costat 400 lei în zilele 12–30 și 500 lei în zilele 31–41; minimul este 400 lei, deci eticheta ar trebui să fie „redus de la 400 lei, -10%”. O scumpire chiar înaintea reducerii este exact situația vizată de regulă; putem lega discuția de experiențele studenților cu Black Friday. Regula de pe slide simplifică articolul 6a al Directivei 98/6/CE: fixăm exact 30 de zile și nu tratăm excepțiile sau reducerile progresive. [Textul consolidat, articolul 6a](https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=celex%3A01998L0006-20220528), verificat la 10 decembrie 2026. Ca să scrie eticheta corectă, catalogul ar trebui să cunoască prețurile aplicate în toată fereastra, cu zilele lor. Verificăm în etapa următoare ce a fost înregistrat.
 
 **Organizare:** 5 min: 2 individual, 3 discuție. []{.pace dur=5}
 :::
@@ -179,7 +181,7 @@ Individual, apoi discutăm: **cine mai citește prețul? Ce nu aflați din acest
 **Ce regulă schimbă C1? Ce decizie despre date trebuie revizuită?**
 
 ::: notes
-R1–R3 nu le-a scris nimeni: le-am reconstruit și le-am verificat pe date și pe etichete. În spatele lor stau trei decizii anterioare: prețul este un câmp suprascris; se păstrează un singur preț vechi; timpul nu este înregistrat. C1 schimbă comportamentul din R3: eticheta compară cu prețul de referință, nu cu prețul vechi. R1 rămâne. R2 descrie o decizie de reprezentare de revizuit, nu o cerință de a pierde în continuare date. Catalogului îi lipsesc zilele și prețurile mai vechi decât prețul vechi: exact informația pe care R2 o aruncă. Proprietarul a pomenit și o a doua dorință, pe care nu a cerut-o: prețuri programate dinainte (C2); o folosim mai târziu, ca verificare. C1 urmează regula europeană despre anunțurile de reducere și o simplifică.
+R1–R3 nu le-a scris nimeni: le-am reconstruit și le-am verificat pe date și pe etichete. În spatele lor stau trei decizii anterioare: prețul este un câmp suprascris; se păstrează un singur preț vechi; timpul nu este înregistrat. C1 schimbă comportamentul din R3: eticheta compară cu prețul de referință, nu cu prețul vechi. R1 rămâne. R2 descrie o decizie de reprezentare de revizuit, nu o cerință de a pierde în continuare date. Catalogului îi lipsesc zilele și prețurile mai vechi decât prețul vechi: exact informația pe care R2 o aruncă. Proprietarul a pomenit și o a doua dorință, pe care nu a cerut-o: prețuri programate dinainte (C2); o folosim mai târziu, ca verificare. C1 este regula de pe slide-ul „Reducerile de iarnă”, scrisă precis: fereastra se fixează după ziua din care se aplică prețul curent.
 
 **Organizare:** 4 min. []{.pace dur=4}
 :::
