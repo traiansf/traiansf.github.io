@@ -88,7 +88,7 @@ S1–S3 și S7 sunt **scenarii de păstrare** pentru istorii cunoscute complet: 
 
 ## Variante
 
-- **V1 — câmp în plus** (petic): produsul primește câmpurile `pret_minim` și `ziua_minim`: cel mai mic preț înlocuit și ziua în care a fost înlocuit. Când minimul păstrat a ieșit din cele 30 de zile, îi ia locul prețul înlocuit acum. Eticheta compară prețul curent cu `pret_minim`. Deciziile existente rămân: un preț curent și un preț vechi, suprascrise.
+- **V1 — câmp în plus** (modificare locală): produsul primește câmpurile `pret_minim` și `ziua_minim`: cel mai mic preț înlocuit și ziua în care a fost înlocuit. Când minimul păstrat a ieșit din cele 30 de zile, îi ia locul prețul înlocuit acum. Eticheta compară prețul curent cu `pret_minim`. Deciziile existente rămân: un preț curent și un preț vechi, suprascrise.
 - **V2 — istoric** (revizuire): produsul are un **istoric** de **înregistrări de preț**, fiecare cu prețul și ziua din care se aplică. Prețul curent, prețul vechi și prețul de referință se calculează din istoric. Decizia revizuită: prețul nu mai este un câmp suprascris.
 
 V2 este o alegere de reprezentare. Informația necesară poate fi păstrată și într-un istoric alături de câmpul `pret`, cu invariantul că acest câmp este egal cu prețul aplicabil din istoric. Comparăm costul sincronizării și dependențele apelanților. Modelele V1 și V2 sunt în memorie; încărcarea, salvarea și migrarea fișierului trebuie proiectate separat.

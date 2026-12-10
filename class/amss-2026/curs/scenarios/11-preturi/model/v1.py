@@ -1,4 +1,4 @@
-"""V1 (câmp în plus): peticul discutat la Cursul 11. Exemplu didactic.
+"""V1 (câmp în plus): modificarea locală discutată la Cursul 11. Exemplu didactic.
 
 Produsul primește două câmpuri: cel mai mic preț înlocuit și ziua în care a
 fost înlocuit. Când minimul păstrat a ieșit din fereastra de 30 de zile, îi ia

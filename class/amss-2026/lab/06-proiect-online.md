@@ -47,7 +47,7 @@ Reluăm citatul din cursul 12. Dosarul este gândirea echipei, scrisă: ce nu es
 
 # Ce luăm din cursurile 11–12
 
-**Sistem existent:** înaintea unei schimbări scriem **comportamentul de păstrat**, ca scenarii. Un **petic** adaugă cerința nouă peste deciziile existente; o **revizuire** schimbă o **decizie anterioară** și tot ce depinde de ea. Ce nu a fost înregistrat nu poate fi inventat.
+**Sistem existent:** înaintea unei schimbări scriem **comportamentul de păstrat**, ca scenarii. O **modificare locală** adaugă cerința nouă peste deciziile existente; o **revizuire** schimbă o **decizie anterioară** și tot ce depinde de ea. Ce nu a fost înregistrat nu poate fi inventat.
 
 **Coerență:** cerințele, deciziile, verificările și sinteza spun același lucru. **Trasabilitate:** de la fiecare cerință există un drum până la decizia care o aplică și până la verificarea care o arată. În **tabelul de trasabilitate**, o cerință pe care nu o aplică nicio decizie este o **omisiune**; una pomenită fără verificare este o **afirmație**.
 
@@ -145,16 +145,16 @@ Ultimul rând arată o decizie și o verificare fără cerință; sinteza spunea
 
 **C1 (anul trecut):** nimeni nu are același destinatar ca anul trecut. Tragerea de anul trecut s-a făcut cu bilețele dintr-o căciulă și nu a fost notată. Întrebați, participanții își amintesc: Irina i-a dăruit lui Matei, Matei Oanei, Oana lui Radu, Radu Sarei, iar Sara Irinei.
 
-**Un petic:** perechile de anul trecut devin excluderi. **R4 (excluderi):** cei doi dintr-o excludere nu își dăruiesc unul altuia; Irina și Oana au deja o excludere. **D1 (tragere):** dacă rezultatul încalcă R3 (nu sieși) sau R4, botul amestecă lista din nou; fiecare primește de la exact o persoană (R2).
+**O modificare locală:** perechile de anul trecut devin excluderi. **R4 (excluderi):** cei doi dintr-o excludere nu își dăruiesc unul altuia; Irina și Oana au deja o excludere. **D1 (tragere):** dacă rezultatul încalcă R3 (nu sieși) sau R4, botul amestecă lista din nou; fiecare primește de la exact o persoană (R2).
 
 În chat, la semnal (răspunsul la 1), apoi în ștafetă:
 
-1. Cu peticul, cui mai poate dărui Irina? Dar Oana? Dar Matei? Ce face `trage()`?
-2. Ce interzice peticul fără ca C1 să o ceară?
+1. Cu modificarea locală, cui mai poate dărui Irina? Dar Oana? Dar Matei? Ce face `trage()`?
+2. Ce interzice modificarea locală fără ca C1 să o ceară?
 3. **R5 (secret):** botul nu arată nimănui perechile celorlalți. Ce decizie anterioară revizuim ca, la anul, botul să cunoască tragerea de acum?
 
 ::: notes
-1: Irinei îi rămâne numai Radu: anul trecut i-a dăruit lui Matei și a primit de la Sara, iar cu Oana are deja o excludere. Oanei îi rămâne numai Sara. Matei poate dărui lui Radu sau Sarei, amândoi deja destinatari: nicio tragere, iar D1 amestecă la nesfârșit. 2: R4 interzice în ambele sensuri; C1 cere numai să nu se repete destinatarul. Peticul îi interzice și lui Matei să îi dăruiască Irinei. Scrisă ca regulă proprie, C1 lasă 5 trageri din 120; peticul, niciuna. 3: anul acesta datele vin din amintiri, o sursă din afara sistemului; un participant nou nu are destinatar de anul trecut, iar al celui care nu își amintește rămâne necunoscut: nu ghicim. La anul, tragerea de acum trebuie să existe undeva: revizuim D3 (foaia organizatorului), adică cine păstrează perechile și cine le poate citi. Cu foaia, R5 este încălcată; fără nimic păstrat, C1 nu are date. Întrebare pentru organizator: secretul ține și după schimbul de cadouri? Scenarii de păstrare: V1 și V2 dau aceleași rezultate când nu există date de anul trecut.
+1: Irinei îi rămâne numai Radu: anul trecut i-a dăruit lui Matei și a primit de la Sara, iar cu Oana are deja o excludere. Oanei îi rămâne numai Sara. Matei poate dărui lui Radu sau Sarei, amândoi deja destinatari: nicio tragere, iar D1 amestecă la nesfârșit. 2: R4 interzice în ambele sensuri; C1 cere numai să nu se repete destinatarul. Modificarea locală îi interzice și lui Matei să îi dăruiască Irinei. Scrisă ca regulă proprie, C1 lasă 5 trageri din 120; modificarea locală, niciuna. 3: anul acesta datele vin din amintiri, o sursă din afara sistemului; un participant nou nu are destinatar de anul trecut, iar al celui care nu își amintește rămâne necunoscut: nu ghicim. La anul, tragerea de acum trebuie să existe undeva: revizuim D3 (foaia organizatorului), adică cine păstrează perechile și cine le poate citi. Cu foaia, R5 este încălcată; fără nimic păstrat, C1 nu are date. Întrebare pentru organizator: secretul ține și după schimbul de cadouri? Scenarii de păstrare: V1 și V2 dau aceleași rezultate când nu există date de anul trecut.
 
 **Sursă:** același model, secțiunea C1 din `rezultate.txt`.
 
@@ -183,7 +183,7 @@ Facultativ: un mod de a începe. Notițele rămân la voi. [Fișa auditului](htt
 
 1. **Sinteza, lângă surse.** Fiecare membru notează trei afirmații ale sintezei. Pentru fiecare: unde sunt cerința, decizia și verificarea ei? O afirmație fără drum până la o verificare rămâne o afirmație.
 2. **O cerință, urmărită peste tot.** Alegeți cerința a cărei pierdere ar costa cel mai mult și urmăriți-o prin dosar: modelul domeniului, contract sau invariant, stare și comportament, responsabil, verificare, sinteză. Unde un loc nu se aplică, spuneți de ce; unde se aplică și lipsește decizia, este o omisiune.
-3. **O schimbare.** Alegeți o schimbare plauzibilă a unei cerințe. Ce trebuie să rămână la fel? Este de ajuns un petic sau revizuiți o decizie anterioară?
+3. **O schimbare.** Alegeți o schimbare plauzibilă a unei cerințe. Ce trebuie să rămână la fel? Este de ajuns o modificare locală sau revizuiți o decizie anterioară?
 
 La pasul 1 puteți folosi și un evaluator (agent AI de revizuire), într-un context nou: îi dați cerințele, modelele și verificările, nu numai sinteza. Constatările lui le verificați voi.
 

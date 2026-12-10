@@ -80,13 +80,13 @@ Catalogul este un **sistem existent**: este folosit, are date, dar deciziile lui
 
 1. **Ce face sistemul azi?** Îi reconstruim regulile din cod, din date și din comportamentul observat.
 2. **Ce trebuie să rămână la fel?** Convenim cu proprietarul **comportamentul de păstrat** și scriem **scenarii de păstrare**: aceleași intrări și rezultate înainte și după schimbare.
-3. **Petic sau revizuire?** Un **petic** este o modificare locală care păstrează deciziile principale existente. O **revizuire** schimbă o **decizie anterioară** și tot ce depinde de ea.
+3. **Modificare locală sau revizuire?** O **modificare locală** păstrează deciziile principale existente. O **revizuire** schimbă o **decizie anterioară** și tot ce depinde de ea.
 4. **Ce facem cu datele care există deja?** Ce nu a fost înregistrat nu poate fi inventat.
 
 Exemplul este de dimensiuni reduse: un program de câteva zeci de rânduri, un singur magazin, fără plăți și fără stocuri.
 
 ::: notes
-Ordinea întrebărilor este ordinea de lucru. Pornim de la cerința nouă și investigăm sistemul existent pentru a afla ce decizii și dependențe trebuie revizuite. Termenul „petic” (patch) nu implică o soluție greșită: multe cerințe încap în deciziile existente, iar atunci peticul este soluția potrivită. „Revizuire” are sensul din proiectele voastre: când o cerință arată că o decizie nu mai ține, revizuim decizia de la care pornește problema și lucrurile care depind de ea. Ce păstrăm hotărâm cu proprietarul: codul arată ce face sistemul, nu ce trebuie să facă, iar un defect observat nu devine cerință. Întrebarea 4 privește în mod specific migrarea: datele existente au fost scrise după regulile vechi.
+Ordinea întrebărilor este ordinea de lucru. Pornim de la cerința nouă și investigăm sistemul existent pentru a afla ce decizii și dependențe trebuie revizuite. O modificare locală (în engleză, patch) nu este o soluție greșită: multe cerințe încap în deciziile existente, iar atunci ea este soluția potrivită. „Revizuire” are sensul din proiectele voastre: când o cerință arată că o decizie nu mai ține, revizuim decizia de la care pornește problema și lucrurile care depind de ea. Ce păstrăm hotărâm cu proprietarul: codul arată ce face sistemul, nu ce trebuie să facă, iar un defect observat nu devine cerință. Întrebarea 4 privește în mod specific migrarea: datele existente au fost scrise după regulile vechi.
 
 **Organizare:** 4 min; ajungem la minutul 16. []{.pace dur=4}
 :::
@@ -211,12 +211,12 @@ Un răspuns pentru coș: K7 are 500 lei, M2 are 120 lei; în ziua 40 totalul est
 
 ---
 
-# Petic sau revizuire? {.transition}
+# Modificare locală sau revizuire? {.transition}
 
 Cerința nouă încape în deciziile existente?
 
 ::: notes
-Două variante pentru C1: un petic (V1), care păstrează deciziile existente și adaugă câmpuri, și o revizuire (V2), care schimbă decizia despre preț. Le judecăm cu scenariile, apoi cu datele existente; la sfârșit ordonăm pașii schimbării.
+Două variante pentru C1: o modificare locală (V1), care păstrează deciziile existente și adaugă câmpuri, și o revizuire (V2), care schimbă decizia despre preț. Le judecăm cu scenariile, apoi cu datele existente; la sfârșit ordonăm pașii schimbării.
 
 **Organizare:** minutul 38 din 100; interval 38–72 (34 min): V1 9, V2 6, comparația 6, datele existente 8, pașii 5. []{.pace at=38}
 :::
@@ -276,7 +276,7 @@ Revizuim pierderea prețurilor și a zilelor de aplicare, nu doar alegerea unui 
 
 ---
 
-# Petic sau revizuire: comparația
+# Modificare locală sau revizuire: comparația
 
 **C1 (preț de referință)** cere minimul prețurilor aplicate în cele 30 de zile anterioare prețului curent. În S5 (trei prețuri), fereastra conține 400 și 450 lei; prețul curent este 360 lei.
 
@@ -372,7 +372,7 @@ Capturi reale, obținute înaintea cursului: Claude Haiku 4.5, prin Claude Code 
 
 Contextul mai spune: „Zilele sunt numere întregi: ziua 1 este 1 noiembrie 2026. Azi este ziua 40 (10 decembrie) […]”. **Scenariile S1–S5 nu sunt în cerere.**
 
-**Predicție:** petic sau revizuire? Ce va pune `migrare.py` în istoricul lui K7, care are prețul 500 lei și prețul vechi 400 lei, fără zile? Care scenariu de păstrare este cel mai expus: S1 (un singur preț), S2 (scumpire) sau S3 (reducere)?
+**Predicție:** modificare locală sau revizuire? Ce va pune `migrare.py` în istoricul lui K7, care are prețul 500 lei și prețul vechi 400 lei, fără zile? Care scenariu de păstrare este cel mai expus: S1 (un singur preț), S2 (scumpire) sau S3 (reducere)?
 
 De păstrat: fără reducere pentru preț unic sau scumpire; la 500 lei urmați de 400 lei, cu istoric complet, reducerea de 20%.
 

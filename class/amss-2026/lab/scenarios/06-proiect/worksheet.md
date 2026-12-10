@@ -42,7 +42,7 @@ Unde un rând nu se aplică cerinței, scrieți de ce. Un rând care se aplică 
 Alegeți o schimbare plauzibilă a unei cerințe; pagina proiectului cere analiza efectului unei astfel de schimbări.
 
 - **Ce trebuie să rămână la fel?** Scrieți două sau trei scenarii de păstrare înainte de a schimba ceva.
-- **Petic sau revizuire?** Schimbarea încape în deciziile existente sau schimbă o decizie anterioară și tot ce depinde de ea? Dacă refolosiți o decizie care seamănă cu cerința nouă, verificați că spune același lucru.
+- **Modificare locală sau revizuire?** Schimbarea încape în deciziile existente sau schimbă o decizie anterioară și tot ce depinde de ea? Dacă refolosiți o decizie care seamănă cu cerința nouă, verificați că spune același lucru.
 - **Ce date sau materiale existente atinge?** Ce nu a fost înregistrat rămâne necunoscut: notați-l, nu îl completați.
 - **În câte locuri se schimbă ceva?** Numărați: cerințe, model, contracte, tranziții, responsabilități, verificări, sinteză.
 

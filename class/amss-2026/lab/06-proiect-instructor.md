@@ -14,7 +14,7 @@ Față de foaia de parcurs (5 minute de deschidere, 85 de lucru, 10 de încheier
 | 5–9 | Minidosarul: cerințele și sinteza. | „Ce afirmă sinteza? Ce ar costa cel mai mult?” |
 | 9–15 | Deciziile și verificările; tabelul de trasabilitate, desenat de fiecare. | Completați tabelul pe tablă, cu răspunsurile clasei. |
 | 15–19 | Tabelul completat; scenariul nostru cu trei participanți. | „Ce face `trage()`? Ce spunea sinteza?” |
-| 19–25 | Schimbarea C1 (anul trecut): peticul, urmărit de mână. | „Ce interzice peticul fără ca C1 să o ceară?” |
+| 19–25 | Schimbarea C1 (anul trecut): modificarea locală, urmărită de mână. | „Ce interzice modificarea locală fără ca C1 să o ceară?” |
 | 25–30 | Auditul dosarului în trei pași; criteriile, ca întrebări. | Auditul este un sprijin, nu o sarcină. |
 | 30–90 | Lucru în echipă, întrebări și discuții între echipe. | Treceți pe la fiecare echipă; porniți de la ce vă arată în repository. |
 | 90–100 | Consemnarea progresului, pașii următori, anunțuri. | Termenul dosarului și programarea interviurilor, pe Teams. |
@@ -29,7 +29,7 @@ Față de foaia de parcurs (5 minute de deschidere, 85 de lucru, 10 de încheier
 
 **Scenariul cu trei participanți:** Irinei și Oanei le rămâne numai Matei, deci nicio tragere nu respectă R2–R4, iar D1 amestecă la nesfârșit. V2 avea cinci participanți, unde 24 de permutări din 120 sunt bune. Greșeala de urmărit: „botul dă o eroare”. Dosarul nu spune asta nicăieri; cerințele nu spun ce trebuie să se întâmple, deci răspunsul corect este o întrebare pentru organizator, nu o decizie luată în tăcere de echipă.
 
-**Schimbarea C1:** cu peticul, Irinei îi rămâne Radu, Oanei Sara, iar Matei nu mai are niciun destinatar liber: nicio tragere din 120. Scrisă ca regulă proprie, C1 lasă 5 trageri. R4 interzice în ambele sensuri, C1 numai destinatarul de anul trecut: peticul refolosește o decizie care seamănă, dar spune altceva. Datele lui C1 vin din amintiri; pentru cine nu își amintește, destinatarul de anul trecut rămâne necunoscut. Decizia anterioară de revizuit este D3: tragerea de acum trebuie păstrată pentru la anul, iar cine o poate citi este exact întrebarea lui R5. Detaliile și numerele sunt în [referință](scenarios/06-proiect/reference.md).
+**Schimbarea C1:** cu modificarea locală, Irinei îi rămâne Radu, Oanei Sara, iar Matei nu mai are niciun destinatar liber: nicio tragere din 120. Scrisă ca regulă proprie, C1 lasă 5 trageri. R4 interzice în ambele sensuri, C1 numai destinatarul de anul trecut: modificarea locală refolosește o decizie care seamănă, dar spune altceva. Datele lui C1 vin din amintiri; pentru cine nu își amintește, destinatarul de anul trecut rămâne necunoscut. Decizia anterioară de revizuit este D3: tragerea de acum trebuie păstrată pentru la anul, iar cine o poate citi este exact întrebarea lui R5. Detaliile și numerele sunt în [referință](scenarios/06-proiect/reference.md).
 
 Modelul este opțional: rezultatele sunt pe slide-uri și în note. Îl puteți rula, `python tragere.py`, dacă vreți să arătați ieșirea; nu depindeți de el.
 
@@ -56,7 +56,7 @@ Anunțați pe Teams programarea interviurilor și termenul pentru dosar: reposit
 
 [Prezentarea online](06-proiect-online.md) păstrează cele 14 slide-uri, minidosarul și toate duratele. Cerințele proiectului rămân identice; se adaptează numai desfășurarea pe Teams, unde întâlnirea este în plen, fără grupuri separate:
 
-- **Încălzirea (5–25):** răspunsurile se scriu în chat și se trimit la semnal (afirmația cea mai costisitoare; ce face `trage()` cu trei participanți; cui mai poate dărui Irina, cu peticul). Tabelul de trasabilitate se completează pe ecranul partajat, în ștafetă, cu câte un coleg numit pentru fiecare rând. Puneți în chat linkul prezentării și al enunțului.
+- **Încălzirea (5–25):** răspunsurile se scriu în chat și se trimit la semnal (afirmația cea mai costisitoare; ce face `trage()` cu trei participanți; cui mai poate dărui Irina, cu modificarea locală). Tabelul de trasabilitate se completează pe ecranul partajat, în ștafetă, cu câte un coleg numit pentru fiecare rând. Puneți în chat linkul prezentării și al enunțului.
 - **Lucrul echipelor (25–90):** fiecare echipă lucrează pe canalul ei obișnuit (apel propriu, chat, document comun); întâlnirea principală rămâne deschisă pentru întrebări. O întrebare se scrie în chatul întâlnirii, cu numele echipei și linkul materialului; le luați în ordine, iar echipa numită își partajează ecranul. Celelalte echipe pot asculta: este forma online a discuțiilor între echipe. Pe la minutele 45 și 70, cereți fiecărei echipe câte un rând în chat despre ce lucrează.
 - **Încheierea (90–100):** chemați echipele înapoi în întâlnire, în chat, pe la minutul 88; anunțurile se fac cu toți prezenți.
 

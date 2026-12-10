@@ -23,12 +23,12 @@ anul trecut, din amintirile participanților: Irina → Matei, Matei → Oana, O
 C1 ca regulă proprie (este interzis numai destinatarul de anul trecut), fără excluderi: 13 din 120 permutări respectă R2, R3 și C1
 C1 ca regulă proprie, cu excluderea (Irina, Oana): 5 din 120 permutări respectă R2–R4 și C1
    de exemplu: Irina → Radu, Matei → Irina, Oana → Sara, Radu → Matei, Sara → Oana
-petic: perechile de anul trecut ca excluderi R4, fără excluderea (Irina, Oana): 2 din 120 permutări respectă R2–R4
-petic: perechile de anul trecut ca excluderi R4, cu excluderea (Irina, Oana): 0 din 120 permutări respectă R2–R4
-cu peticul, cui mai poate dărui fiecare:
+modificare locală: perechile de anul trecut ca excluderi R4, fără excluderea (Irina, Oana): 2 din 120 permutări respectă R2–R4
+modificare locală: perechile de anul trecut ca excluderi R4, cu excluderea (Irina, Oana): 0 din 120 permutări respectă R2–R4
+cu modificarea locală, cui mai poate dărui fiecare:
    Irina: Radu
    Matei: Radu, Sara
    Oana: Sara
    Radu: Irina, Matei
    Sara: Matei, Oana
-D1 cu peticul: nicio tragere după 100000 de amestecări; modelul se oprește, botul nu
+D1 cu modificarea locală: nicio tragere după 100000 de amestecări; modelul se oprește, botul nu

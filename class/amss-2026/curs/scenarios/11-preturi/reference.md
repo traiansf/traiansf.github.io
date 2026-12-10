@@ -27,7 +27,7 @@ C1 (preț de referință) schimbă comportamentul din R3 și cere revizuirea pie
 
 S1–S3 și S7 sunt scenarii de păstrare cu istoric complet; pentru coș, S8 verifică 620 lei în ziua 40 și 480 lei după schimbarea prețului lui K7 în ziua 42. Aceste verificări nu demonstrează echivalența programelor pe toate intrările. În S4, în zilele 12–41 s-au aplicat 400 lei (zilele 12–30) și 500 lei (zilele 31–41). Atât forma etichetei, cât și totalul coșului sunt comportament de păstrat: nu știm cine le citește. Ce păstrăm hotărâm cu proprietarul: codul arată ce face sistemul, nu ce trebuie să facă. S7 a fost adăugat după rulările AI: scenariile noastre citeau eticheta numai în ziua 42, iar „eticheta nu se schimbă de la o zi la alta cât timp prețul rămâne același” era de la sine înțeles într-un sistem care nu știe ce zi este.
 
-## Petic sau revizuire
+## Modificare locală sau revizuire
 
 **V1 (câmp în plus)** păstrează deciziile existente și adaugă cel mai mic preț înlocuit și ziua înlocuirii. Trece S1–S4 și S7. Pe S5, câmpurile sunt: ziua 10: `pret` 400, `pret_vechi` 300, `pret_minim` 300, `ziua_minim` 10; ziua 20: 450, 400, 300, 10; ziua 42: 360, 450, 450, 42. Minimul de 300 lei a expirat (32 de zile), iar locul lui îl ia prețul înlocuit atunci, 450 lei; prețul de 400 lei, aplicat în zilele 12–19, nu mai este nicăieri. Eticheta: -20% față de 450 lei, în loc de -10% față de 400 lei. Un al doilea minim păstrat ar ceda la patru prețuri. Cu cel mult un preț nou pe zi, fereastra poate avea până la 30 de prețuri. Avem nevoie de informația din care se recalculează minimul după ce acesta iese din fereastră; în V2 alegem istoricul.
 

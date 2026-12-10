@@ -109,16 +109,16 @@ numara('C1 ca regulă proprie (este interzis numai destinatarul de anul trecut),
 valide = numara('C1 ca regulă proprie, cu excluderea (Irina, Oana)',
                 CEI_CINCI, EXCLUDERE, ANUL_TRECUT, 'R2–R4 și C1')
 print('   de exemplu:', arata(valide[0]))
-numara('petic: perechile de anul trecut ca excluderi R4, fără excluderea (Irina, Oana)',
+numara('modificare locală: perechile de anul trecut ca excluderi R4, fără excluderea (Irina, Oana)',
        CEI_CINCI, ANUL_TRECUT)
-numara('petic: perechile de anul trecut ca excluderi R4, cu excluderea (Irina, Oana)',
+numara('modificare locală: perechile de anul trecut ca excluderi R4, cu excluderea (Irina, Oana)',
        CEI_CINCI, EXCLUDERE + ANUL_TRECUT)
-print('cu peticul, cui mai poate dărui fiecare:')
+print('cu modificarea locală, cui mai poate dărui fiecare:')
 for cine in CEI_CINCI:
     permise = [cui for cui in CEI_CINCI if respecta({cine: cui}, EXCLUDERE + ANUL_TRECUT)]
     print(f'   {cine}: {", ".join(permise)}')
 tragere, cate = d1(CEI_CINCI, EXCLUDERE + ANUL_TRECUT, random.Random(2026))
 if tragere is None:
-    print(f'D1 cu peticul: nicio tragere după {cate} de amestecări; modelul se oprește, botul nu')
+    print(f'D1 cu modificarea locală: nicio tragere după {cate} de amestecări; modelul se oprește, botul nu')
 else:
-    print('D1 cu peticul:', arata(tragere))
+    print('D1 cu modificarea locală:', arata(tragere))

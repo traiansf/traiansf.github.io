@@ -51,9 +51,9 @@ V2 nu avea cum să arate acest lucru: cu cei cinci și excluderea (Irina, Oana),
 
 **Datele.** C1 cere tragerea de anul trecut, iar ea nu a fost notată. Singura sursă sunt amintirile participanților: fiecare știe cui i-a dăruit. Este o sursă din afara sistemului. Un participant nou nu are destinatar de anul trecut, deci C1 nu îl constrânge. Pentru cine nu își amintește, destinatarul de anul trecut este necunoscut: îl notăm ca necunoscut și spunem că pentru el C1 nu poate fi garantată; nu ghicim (cursul 11: ce nu a fost înregistrat nu poate fi inventat). Amintirile le strânge cineva, de obicei organizatorul: dacă perechile de anul trecut mai sunt secrete după schimbul de cadouri este o ipoteză de confirmat cu organizatorul: R5 nu spune până când ține secretul.
 
-**Peticul.** Perechile de anul trecut intră ca excluderi, peste deciziile existente: nu se schimbă nici D1, nici datele. Dar R4 interzice în ambele sensuri („cei doi nu își dăruiesc unul altuia”), iar C1 cere numai să nu se repete destinatarul. Cu amintirile din enunț (Irina i-a dăruit lui Matei, Matei Oanei, Oana lui Radu, Radu Sarei, Sara Irinei) și cu excluderea (Irina, Oana):
+**Modificarea locală.** Perechile de anul trecut intră ca excluderi, peste deciziile existente: nu se schimbă nici D1, nici datele. Dar R4 interzice în ambele sensuri („cei doi nu își dăruiesc unul altuia”), iar C1 cere numai să nu se repete destinatarul. Cu amintirile din enunț (Irina i-a dăruit lui Matei, Matei Oanei, Oana lui Radu, Radu Sarei, Sara Irinei) și cu excluderea (Irina, Oana):
 
-| Participant | Cui mai poate dărui, cu peticul |
+| Participant | Cui mai poate dărui, cu modificarea locală |
 |---|---|
 | Irina | Radu |
 | Matei | Radu, Sara |
@@ -61,9 +61,9 @@ V2 nu avea cum să arate acest lucru: cu cei cinci și excluderea (Irina, Oana),
 | Radu | Irina, Matei |
 | Sara | Matei, Oana |
 
-Irina îi dăruiește lui Radu, Oana Sarei; lui Matei nu îi mai rămâne niciun destinatar liber. Nicio permutare din 120 nu respectă cerințele, iar D1 amestecă la nesfârșit: peticul scoate la iveală presupunerea ascunsă a lui D1, de data aceasta cu cinci participanți. Fără excluderea (Irina, Oana), peticul lasă 2 trageri din 120.
+Irina îi dăruiește lui Radu, Oana Sarei; lui Matei nu îi mai rămâne niciun destinatar liber. Nicio permutare din 120 nu respectă cerințele, iar D1 amestecă la nesfârșit: modificarea locală scoate la iveală presupunerea ascunsă a lui D1, de data aceasta cu cinci participanți. Fără excluderea (Irina, Oana), modificarea locală lasă 2 trageri din 120.
 
-**C1 ca regulă proprie.** Dacă este interzis numai destinatarul de anul trecut, 5 trageri din 120 respectă R2–R4 și C1 (13, fără excluderea Irinei și a Oanei). De exemplu: Irina → Radu, Matei → Irina, Oana → Sara, Radu → Matei, Sara → Oana. În această tragere Matei îi dăruiește Irinei, lucru pe care peticul îl interzice fără ca C1 să o ceară. Peticul refolosește o decizie care seamănă cu cerința nouă, dar spune altceva; la cursul 11, V1 (câmp în plus) făcea același lucru cu prețul vechi.
+**C1 ca regulă proprie.** Dacă este interzis numai destinatarul de anul trecut, 5 trageri din 120 respectă R2–R4 și C1 (13, fără excluderea Irinei și a Oanei). De exemplu: Irina → Radu, Matei → Irina, Oana → Sara, Radu → Matei, Sara → Oana. În această tragere Matei îi dăruiește Irinei, lucru pe care modificarea locală îl interzice fără ca C1 să o ceară. Modificarea locală refolosește o decizie care seamănă cu cerința nouă, dar spune altceva; la cursul 11, V1 (câmp în plus) făcea același lucru cu prețul vechi.
 
 **Revizuirea.** Deciziile anterioare atinse: D1 (verifică și C1; se oprește când nicio tragere nu este posibilă) și D3 (ca la anul botul să cunoască tragerea de acum, ea trebuie păstrată: de cine și cine o poate citi?). Cu foaia organizatorului, R5 este încălcată; fără nimic păstrat, C1 nu va avea date nici la anul. De aici o întrebare pentru organizator, pe care C1 o face inevitabilă: secretul ține până la schimbul de cadouri sau și după? Se adaugă o dată nouă (destinatarul de anul trecut al fiecărui participant sau „necunoscut”) și un responsabil pentru ea.
 
@@ -81,8 +81,8 @@ Irina îi dăruiește lui Radu, Oana Sarei; lui Matei nu îi mai rămâne niciun
 | cinci participanți, excluderea (Irina, Oana) — V2 | 24 din 120 |
 | C1 ca regulă proprie, fără excluderi | 13 din 120 |
 | C1 ca regulă proprie, cu excluderea (Irina, Oana) | 5 din 120 |
-| peticul, fără excluderea (Irina, Oana) | 2 din 120 |
-| peticul, cu excluderea (Irina, Oana) | 0 din 120 |
+| modificarea locală, fără excluderea (Irina, Oana) | 2 din 120 |
+| modificarea locală, cu excluderea (Irina, Oana) | 0 din 120 |
 
 V2, refăcută în model: 1000 de trageri cu D1, nicio încălcare a lui R3 sau R4. Modelul numără prin enumerarea permutărilor; D1 este rulată cu un generator de numere aleatoare pornit de la o valoare fixă, deci ieșirea este aceeași la fiecare rulare.
 

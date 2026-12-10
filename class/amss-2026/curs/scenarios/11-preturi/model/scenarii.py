@@ -35,7 +35,7 @@ def existent(nume, pret, preturi, zile):
     return [catalog.eticheta('p') for _ in zile]
 
 
-def petic(nume, pret, preturi, zile, urma=False):
+def modificare_locala(nume, pret, preturi, zile, urma=False):
     v1.produse.clear()
     v1.adauga('p', nume, pret)
     pasi = [dict(v1.produse['p'], ziua='adăugat')]
@@ -65,12 +65,12 @@ print('=== Scenariile S1-S5 (eticheta din ziua 42) și S7 (eticheta din ziua 43)
 for nume_s, produs, pret, preturi, zile in SCENARII:
     print(f'--- {nume_s}: {pret} lei' + ''.join(f'; ziua {z}: {p} lei' for z, p in preturi))
     print('existent:', *existent(produs, pret, preturi, zile))
-    print('V1:      ', *petic(produs, pret, preturi, zile))
+    print('V1:      ', *modificare_locala(produs, pret, preturi, zile))
     print('V2:      ', *cu_istoric(produs, pret, preturi, zile))
 
 print()
 print('=== V1 pe S5, câmpurile după fiecare preț nou')
-for pas in petic('Tastatură K7', 300, [(10, 400), (20, 450), (42, 360)], [42], urma=True):
+for pas in modificare_locala('Tastatură K7', 300, [(10, 400), (20, 450), (42, 360)], [42], urma=True):
     print(f"ziua {pas['ziua']}: pret={pas['pret']}, pret_vechi={pas['pret_vechi']}, "
           f"pret_minim={pas['pret_minim']}, ziua_minim={pas['ziua_minim']}")
 v2.nume.clear()

@@ -562,7 +562,7 @@ break-inside: avoid;
 <ol style="list-style-type: decimal">
 <li><strong>Ce face sistemul azi?</strong> Îi reconstruim regulile din cod, din date și din comportamentul observat.</li>
 <li><strong>Ce trebuie să rămână la fel?</strong> Convenim cu proprietarul <strong>comportamentul de păstrat</strong> și scriem <strong>scenarii de păstrare</strong>: aceleași intrări și rezultate înainte și după schimbare.</li>
-<li><strong>Petic sau revizuire?</strong> Un <strong>petic</strong> este o modificare locală care păstrează deciziile principale existente. O <strong>revizuire</strong> schimbă o <strong>decizie anterioară</strong> și tot ce depinde de ea.</li>
+<li><strong>Modificare locală sau revizuire?</strong> O <strong>modificare locală</strong> păstrează deciziile principale existente. O <strong>revizuire</strong> schimbă o <strong>decizie anterioară</strong> și tot ce depinde de ea.</li>
 <li><strong>Ce facem cu datele care există deja?</strong> Ce nu a fost înregistrat nu poate fi inventat.</li>
 </ol>
 <p>Exemplul este de dimensiuni reduse: un program de câteva zeci de rânduri, un singur magazin, fără plăți și fără stocuri.</p>
@@ -711,8 +711,8 @@ break-inside: avoid;
 </div>
 <p><strong>Ce etichete păstrăm? Corectați S4.</strong> Coșul adună prețurile curente: <strong>construiți un scenariu pentru K7 și un mouse de 120 lei</strong>, înainte și după schimbarea prețului.</p>
 </div>
-<div id="petic-sau-revizuire" class="slide section level1 transition">
-<h1 class="transition">Petic sau revizuire?</h1>
+<div id="modificare-locală-sau-revizuire" class="slide section level1 transition">
+<h1 class="transition">Modificare locală sau revizuire?</h1>
 <p>Cerința nouă încape în deciziile existente?</p>
 </div>
 <div id="v1-câmp-în-plus" class="slide section level1">
@@ -767,8 +767,8 @@ break-inside: avoid;
 <p><strong>Scenariul S5 (trei prețuri):</strong> 300 lei; din ziua 10, 400 lei; din ziua 20, 450 lei; din ziua 42, 360 lei. În zilele <span class="nowrap">12–41</span> <span class="nowrap">s-au</span> aplicat 400 și 450 lei: eticheta scrie „redus de la 400 lei, -10%”.</p>
 <p>Coșul citește câmpul <code>pret</code>. <strong>Ce schimbăm în afara catalogului? Formulați contractul operației <span class="operatie">preț curent(cod, azi)</span>, prin care coșul cere prețul fără să cunoască istoricul.</strong></p>
 </div>
-<div id="petic-sau-revizuire-comparația" class="slide section level1">
-<h1>Petic sau revizuire: comparația</h1>
+<div id="modificare-locală-sau-revizuire-comparația" class="slide section level1">
+<h1>Modificare locală sau revizuire: comparația</h1>
 <p><strong>C1 (preț de referință)</strong> cere minimul prețurilor aplicate în cele 30 de zile anterioare prețului curent. În S5 (trei prețuri), fereastra conține 400 și 450 lei; prețul curent este 360 lei.</p>
 <div class="table-wrap">
 <table>
@@ -886,7 +886,7 @@ break-inside: avoid;
 <p>Modifică programul de mai jos astfel încât să respecte cerința nouă C1. Dă, în această ordine: (1) fiecare fișier modificat, integral, <span class="nowrap">într-un</span> bloc de cod precedat de numele fișierului; (2) un script <code>migrare.py</code>, care aduce datele din <code>produse.json</code> la forma de care are nevoie programul modificat; (3) sub titlul „Ce am schimbat”, cel mult cinci propoziții. Răspunde în română.</p>
 </blockquote>
 <p>Contextul mai spune: „Zilele sunt numere întregi: ziua 1 este 1 noiembrie 2026. Azi este ziua 40 (10 decembrie) […]”. <strong>Scenariile <span class="nowrap">S1–S5</span> nu sunt în cerere.</strong></p>
-<p><strong>Predicție:</strong> petic sau revizuire? Ce va pune <code>migrare.py</code> în istoricul lui K7, care are prețul 500 lei și prețul vechi 400 lei, fără zile? Care scenariu de păstrare este cel mai expus: S1 (un singur preț), S2 (scumpire) sau S3 (reducere)?</p>
+<p><strong>Predicție:</strong> modificare locală sau revizuire? Ce va pune <code>migrare.py</code> în istoricul lui K7, care are prețul 500 lei și prețul vechi 400 lei, fără zile? Care scenariu de păstrare este cel mai expus: S1 (un singur preț), S2 (scumpire) sau S3 (reducere)?</p>
 <p>De păstrat: fără reducere pentru preț unic sau scumpire; la 500 lei urmați de 400 lei, cu istoric complet, reducerea de 20%.</p>
 </div>
 <div id="schimbarea-propusă" class="slide section level1">

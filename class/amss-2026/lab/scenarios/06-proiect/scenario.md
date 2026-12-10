@@ -45,6 +45,6 @@ Le-am scris noi, pornind de la cerințe și de la afirmațiile sintezei, înaint
 
 ## Întrebările discuției
 
-Ce afirmă sinteza și ce se poate verifica din ce afirmă? Care afirmație ar costa cel mai mult dacă este greșită? Pentru fiecare cerință: ce decizie o aplică și ce verificare o arată? Ce decizie nu pornește de la nicio cerință? La C1: ce date cere schimbarea și de unde vin; este de ajuns un petic sau revizuim o decizie anterioară; ce trebuie să rămână la fel?
+Ce afirmă sinteza și ce se poate verifica din ce afirmă? Care afirmație ar costa cel mai mult dacă este greșită? Pentru fiecare cerință: ce decizie o aplică și ce verificare o arată? Ce decizie nu pornește de la nicio cerință? La C1: ce date cere schimbarea și de unde vin; este de ajuns o modificare locală sau revizuim o decizie anterioară; ce trebuie să rămână la fel?
 
 Puteți nota idei; nu se predă nimic. [Modelul](model/tragere.py) este opțional: rezultatele lui sunt pe slide-uri și în [`model/rezultate.txt`](model/rezultate.txt). După discuție, fiecare echipă poate face același audit pe dosarul ei, cu [fișa auditului](worksheet.md).
