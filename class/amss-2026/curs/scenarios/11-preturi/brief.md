@@ -1,6 +1,6 @@
 # Enunț — prețurile magazinului
 
-Exemplu didactic pentru Cursul 11, versiunea 8 decembrie 2026. Un magazin online mic vinde componente și periferice: tastaturi, mouse-uri, plăci video. **Catalogul** lui, un program scris acum trei ani de un coleg care nu mai lucrează în echipă, ține prețurile și scrie eticheta fiecărui produs. Programul este în folosință și nu are documentație. Înaintea reducerilor de iarnă, care încep la 12 decembrie, proprietarul cere o schimbare.
+Exemplu didactic pentru Cursul 11, revizuit la 10 decembrie 2026. Un magazin online vinde componente și periferice: tastaturi, mouse-uri, plăci video. **Catalogul** lui, un program scris acum trei ani de un coleg care nu mai lucrează în echipă, păstrează prețurile și produce eticheta fiecărui produs. Programul este în folosință și nu are documentație. Înaintea reducerilor de iarnă, care încep la 12 decembrie, proprietarul cere o schimbare.
 
 ## Sursele
 
@@ -55,18 +55,24 @@ Sistemul nu înregistrează ziua din care se aplică un preț și nici prețuril
 
 Numărăm zilele de la 1 noiembrie 2026: ziua 1 este 1 noiembrie, ziua 31 este 1 decembrie, ziua 40 este 10 decembrie, ziua 42 este 12 decembrie (încep reducerile de iarnă), iar ziua 56 este 26 decembrie. Un produs primește cel mult un preț nou pe zi.
 
+## Limitele modelului
+
+Operațiile au apeluri secvențiale. La `adaugă` codul este nou; la celelalte operații codul este cunoscut. Prețurile sunt numere întregi pozitive, iar fiecare preț nou diferă de cel înlocuit. Acestea sunt precondiții ale exemplului, nu verificări implementate de codul existent. Nu modelăm stocuri, plăți, reduceri individuale, corecții retroactive sau actualizări concurente. Pentru C1, schimbările se înregistrează în ordinea aplicării, în ziua aplicării; C2 este discutată separat. Citim un preț curent numai după prima observație cunoscută a produsului.
+
 ## Schimbări
 
 - **C1 — preț de referință** (cerută de proprietar): **prețul de referință** al unui produs este cel mai mic preț aplicat în cele 30 de zile dinaintea zilei din care se aplică prețul curent. Eticheta anunță o reducere numai dacă prețul curent este mai mic decât prețul de referință; în locul prețului vechi arată prețul de referință, iar procentul se calculează față de el.
 - **C2 — preț programat** (pomenită de proprietar, necerută): un preț poate fi stabilit dinainte, pentru o zi viitoare; până în acea zi, eticheta și coșul folosesc prețul curent.
 
-Dacă prețul curent se aplică din ziua z, cele 30 de zile sunt zilele z−30, …, z−1. C1 urmează o regulă reală: în Uniunea Europeană, orice anunț de reducere trebuie să indice prețul anterior, adică cel mai mic preț practicat în cel puțin ultimele 30 de zile dinaintea reducerii (articolul 6a din Directiva 98/6/CE, introdus prin Directiva (UE) 2019/2161). Enunțul o simplifică; nu este o prezentare a legislației.
+Dacă prețul curent se aplică din ziua z, cele 30 de zile sunt zilele z−30, …, z−1, indiferent de ziua citirii etichetei. Dacă nu cunoaștem prețul aplicat în fiecare zi a ferestrei, referința rămâne necunoscută; în varianta de referință, eticheta afișează numai prețul curent. Acceptarea acestei reguli pentru datele migrate trebuie convenită cu proprietarul. Un produs fără preț anterior nu anunță o reducere.
+
+C1 este o regulă didactică inspirată din articolul 6a al Directivei 98/6/CE: prețul anterior folosit la anunțarea unei reduceri se raportează la minimul unei perioade de cel puțin 30 de zile. Enunțul fixează exact 30 de zile și nu tratează excepțiile sau reducerile progresive. [Textul consolidat, articolul 6a](https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=celex%3A01998L0006-20220528), verificat la 10 decembrie 2026; exemplul nu specifică un sistem complet de conformitate juridică.
 
 ## Scenarii
 
 Fiecare scenariu pornește de la un produs care are primul preț din septembrie; eticheta este citită în ziua 42, dacă scenariul nu spune altfel.
 
-| Scenariu | Prețuri | Eticheta de azi | Eticheta cerută de C1 |
+| Scenariu | Prețuri | Eticheta sistemului existent | Eticheta cerută după schimbare |
 |---|---|---|---|
 | S1 — un singur preț | 120 lei | `Mouse M2: 120 lei` | aceeași |
 | S2 — scumpire | 300 lei; din ziua 20, 320 lei | `Mouse M2: 320 lei` | aceeași |
@@ -76,18 +82,24 @@ Fiecare scenariu pornește de la un produs care are primul preț din septembrie;
 | S6 — preț programat (C2) | 500 lei; în ziua 40 se stabilește: din ziua 56, 400 lei | în ziua 42: `Tastatură K7: 400 lei (redus de la 500 lei, -20%)` | în ziua 42: `Tastatură K7: 500 lei`; din ziua 56: `Tastatură K7: 400 lei (redus de la 500 lei, -20%)` |
 | S7 — a doua zi | ca în S3, dar eticheta este citită în ziua 43 | `Tastatură K7: 400 lei (redus de la 500 lei, -20%)` | aceeași |
 
-S1–S3 și S7 sunt **scenarii de păstrare**: comportamentul de azi, pe care schimbarea nu are voie să îl atingă. S4 și S5 sunt scenariile pe care C1 le schimbă intenționat. S7 spune un lucru atât de firesc în sistemul existent, care nu știe ce zi este, încât nu l-am scris de la început: eticheta nu se schimbă de la o zi la alta cât timp prețul rămâne același. L-am adăugat la 8 decembrie 2026, după ce am rulat programele propuse de asistentul AI (vezi [capturile](captures/2026-12-08/README.md)).
+S1–S3 și S7 sunt **scenarii de păstrare** pentru istorii cunoscute complet: rezultatele lor trebuie să rămână aceleași. S4 și S5 sunt scenariile pe care C1 le schimbă intenționat; S6 privește numai ipoteza C2. Pentru date migrate incomplete, pierderea unui anunț de reducere poate fi efectul acceptat al regulii despre referința necunoscută, nu o regresie. S7 spune un lucru atât de firesc în sistemul existent, care nu știe ce zi este, încât nu l-am scris de la început: fără un preț nou, eticheta nu se schimbă de la o zi la alta. L-am adăugat la 8 decembrie 2026, după ce am rulat programele propuse de asistentul AI (vezi [capturile](captures/2026-12-08/README.md)).
+
+**S8 — coș actualizat:** K7 are 500 lei și M2 are 120 lei. În ziua 40 citim totalul coșului cu câte un exemplar: 620 lei. Stabilim 360 lei pentru K7 în ziua 42 și citim din nou totalul: 480 lei. Ambele rezultate trebuie păstrate. Scenariul a fost explicitat la 10 decembrie; verificarea capturilor AI includea deja aceleași totaluri. Scenariile sunt verificări de regresie și ale schimbării cerute, nu o demonstrație a corectitudinii pe toate intrările.
 
 ## Variante
 
 - **V1 — câmp în plus** (petic): produsul primește câmpurile `pret_minim` și `ziua_minim`: cel mai mic preț înlocuit și ziua în care a fost înlocuit. Când minimul păstrat a ieșit din cele 30 de zile, îi ia locul prețul înlocuit acum. Eticheta compară prețul curent cu `pret_minim`. Deciziile existente rămân: un preț curent și un preț vechi, suprascrise.
 - **V2 — istoric** (revizuire): produsul are un **istoric** de **înregistrări de preț**, fiecare cu prețul și ziua din care se aplică. Prețul curent, prețul vechi și prețul de referință se calculează din istoric. Decizia revizuită: prețul nu mai este un câmp suprascris.
 
+V2 este o alegere de reprezentare. Informația necesară poate fi păstrată și într-un istoric alături de câmpul `pret`, cu invariantul că acest câmp este egal cu prețul aplicabil din istoric. Comparăm costul sincronizării și dependențele apelanților. Modelele V1 și V2 sunt în memorie; încărcarea, salvarea și migrarea fișierului trebuie proiectate separat.
+
 ## Datele existente
 
-Pentru K7 știm prețul curent (500 lei) și prețul vechi (400 lei), fără zile. În ziua 42, K7 primește prețul de 360 lei. Ce punem în istoricul lui V2?
+Fișierul păstrează pentru K7 prețul curent (500 lei) și prețul vechi (400 lei), fără zile. Proprietarul relatează că au fost 400 lei din septembrie și 500 lei din ziua 31; folosim relatarea în scenariul complet S4, dar migrarea nu o poate deduce din fișier. În ziua 42, K7 primește prețul de 360 lei. Ce punem în istoricul lui V2?
 
 - **M1:** numai prețul curent, din ziua migrării: (40, 500).
 - **M2:** și prețul vechi, cu o zi aleasă de noi: (10, 400), (40, 500).
 
-Ce ar fi trebuit înregistrat și nu a fost nu se poate reconstrui din sistem. Alte surse posibile: comenzile ultimelor 30 de zile (au prețul plătit), copiile de siguranță ale lui `produse.json`, mesajele proprietarului.
+M1 înregistrează observația din ziua 40; nu afirmă că produsul a fost introdus atunci. Perioada anterioară rămâne necunoscută, iar minimul calculat numai din zilele cunoscute nu satisface C1. M2 atribuie date neverificate.
+
+Exercițiu: construiți două istorii compatibile cu fișierul care cer etichete diferite. Relatarea inițială și o istorie cu 380 lei până în ziua 24, 400 lei din ziua 25 și 500 lei din ziua 31 sunt compatibile cu același fișier, dar nu pot fi ambele adevărate. Alte surse posibile: comenzi, copii de siguranță, mesaje; verificăm dacă acoperă întreaga fereastră. Câteva prețuri plătite nu stabilesc singure toate prețurile aplicate. În lipsa datelor, propunem proprietarului recuperarea lor ori amânarea anunțului reducerii, cu referința marcată ca necunoscută.

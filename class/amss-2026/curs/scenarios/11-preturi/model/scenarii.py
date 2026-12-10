@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import catalog
+import cos
 import v1
 import v2
 
@@ -99,7 +100,23 @@ print('=== Coșul: K7 și M2 din produse.json')
 date = json.loads((AICI / 'produse.json').read_text(encoding='utf-8'))
 catalog.produse.clear()
 catalog.produse.update(date)
-print('existent: total =', sum(catalog.produse[cod]['pret'] for cod in ['K7', 'M2']), 'lei')
+coduri = ['K7', 'M2']
+print('S8 (coș actualizat), ziua 40:')
+v2.nume.clear()
+v2.istoric.clear()
+for cod in coduri:
+    v2.adauga(cod, date[cod]['nume'], date[cod]['pret'], 40)
+total_existent = cos.total(coduri)
+total_v2 = sum(v2.pret_curent(cod, 40) for cod in coduri)
+assert total_existent == total_v2 == 620
+print('existent:', total_existent, 'lei; V2:', total_v2, 'lei')
+catalog.stabileste_pretul('K7', 360)
+v2.stabileste_pretul('K7', 360, 42)
+total_existent = cos.total(coduri)
+total_v2 = sum(v2.pret_curent(cod, 42) for cod in coduri)
+assert total_existent == total_v2 == 480
+print('S8 (coș actualizat), ziua 42:')
+print('existent:', total_existent, 'lei; V2:', total_v2, 'lei')
 
 print()
 print('=== Migrarea lui K7 (pret 500, pret_vechi 400, fără zile), apoi 360 lei din ziua 42')
@@ -119,3 +136,36 @@ print('    380 lei până în ziua 24, 400 lei din ziua 25, 500 lei din ziua 31'
 v2.nume['K7'] = date['K7']['nume']
 v2.istoric['K7'] = [(ADAUGAT, 380), (25, 400), (31, 500), (42, 360)]
 print('istoricul adevărat ar da:', v2.eticheta('K7', 42))
+
+# Verificări ale rezultatelor din enunț și ale limitelor temporale discutate.
+# Păstrăm V1 greșită: ea este contraexemplul didactic, nu soluția de reparat.
+ASTEPTATE = [
+    'Mouse M2: 120 lei',
+    'Mouse M2: 320 lei',
+    'Tastatură K7: 400 lei (redus de la 500 lei, -20%)',
+    'Tastatură K7: 360 lei (redus de la 400 lei, -10%)',
+    'Tastatură K7: 360 lei (redus de la 400 lei, -10%)',
+    'Tastatură K7: 400 lei (redus de la 500 lei, -20%)',
+]
+for scenariu, asteptata in zip(SCENARII, ASTEPTATE):
+    nume_s, produs, pret, preturi, zile = scenariu
+    assert cu_istoric(produs, pret, preturi, zile) == [asteptata], nume_s
+    if nume_s.startswith(('S1 ', 'S2 ', 'S3 ', 'S7 ')):
+        assert existent(produs, pret, preturi, zile) == [asteptata], nume_s
+
+# Minimul din ultima zi exclusă nu contează; cel aplicat în prima zi inclusă contează.
+for ziua_scumpirii, referinta in [(12, 400), (13, 300)]:
+    v2.adauga('limita', 'Produs', 300, ADAUGAT)
+    v2.stabileste_pretul('limita', 400, ziua_scumpirii)
+    v2.stabileste_pretul('limita', 360, 42)
+    assert v2.pret_de_referinta('limita', 42) == referinta
+    assert v2.pret_de_referinta('limita', 43) == referinta
+
+# Așteptarea nu completează trecutul; un preț nou poate avea fereastră completă.
+v2.adauga('migrat', 'Produs', 500, 40)
+v2.stabileste_pretul('migrat', 360, 42)
+assert v2.pret_de_referinta('migrat', 70) is None
+v2.stabileste_pretul('migrat', 350, 70)
+assert v2.pret_de_referinta('migrat', 70) == 360
+print()
+print('Verificări: S1–S5, S7, S8, limitele ferestrei și istoricul incomplet — OK.')

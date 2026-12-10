@@ -43,7 +43,10 @@ V2, ziua 55: Tastatură K7: 500 lei
 V2, ziua 56: Tastatură K7: 400 lei (redus de la 500 lei, -20%)
 
 === Coșul: K7 și M2 din produse.json
-existent: total = 620 lei
+S8 (coș actualizat), ziua 40:
+existent: 620 lei; V2: 620 lei
+S8 (coș actualizat), ziua 42:
+existent: 480 lei; V2: 480 lei
 
 === Migrarea lui K7 (pret 500, pret_vechi 400, fără zile), apoi 360 lei din ziua 42
 --- M1: numai prețul curent, din ziua migrării (40)
@@ -55,3 +58,5 @@ minimul din ce avem:                                  Tastatură K7: 360 lei (re
 --- Ce nu poate ști nicio migrare: dacă, de fapt, prețurile au fost
     380 lei până în ziua 24, 400 lei din ziua 25, 500 lei din ziua 31
 istoricul adevărat ar da: Tastatură K7: 360 lei (redus de la 380 lei, -5%)
+
+Verificări: S1–S5, S7, S8, limitele ferestrei și istoricul incomplet — OK.

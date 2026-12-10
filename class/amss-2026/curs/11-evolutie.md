@@ -7,10 +7,10 @@ operation-names: [adaugă, "stabilește prețul", etichetă, total, "preț curen
 
 # Sistemul există deja {.transition}
 
-Până acum am proiectat de la zero. Ce se schimbă când codul și datele există deja?
+Am analizat schimbări de cerințe și costurile lor. Ce se adaugă când sistemul este deja folosit, are date, iar deciziile lui nu sunt documentate?
 
 ::: notes
-În cursul 10 am încercat schimbările pe hârtie, pe un cod scris de noi. Azi cerința nouă vine la un program pe care nu l-am scris, care este folosit și are date. Nu întrebăm „cum ar fi trebuit proiectat?”, ci „ce face azi, ce trebuie să rămână la fel și ce decizie anterioară trebuie revizuită?”.
+În cursul 10 am analizat schimbările pe un cod cunoscut. Azi reconstruim întâi deciziile unui sistem existent. Reluăm dependențele din cursul 5, contractele și invarianții din cursul 6, limitele verificării din cursul 9 și alegerea interfeței din cursul 10. Ca la Laboratorul 5, un contraexemplu poate infirma o variantă care trece scenariile inițiale; aici se adaugă compatibilitatea cu apelanții și datele existente.
 
 **Organizare:** minutul 0 din 100; interval 0–16 (16 min), inclusiv coperta, citatul, întrebarea deschisă, problema și conceptele. 24 de slide-uri cu copertă, dintre care unul pentru studiu individual (transferul de la sfârșit); planul se încheie la minutul 94, cu 6 minute de rezervă. []{.pace at=0 of=100}
 :::
@@ -56,7 +56,7 @@ Nu căutăm un singur răspuns corect. Surse pe care le vor numi: codul, rularea
 
 Un magazin online de componente și periferice își pregătește reducerile de iarnă, care încep la 12 decembrie. **Catalogul** lui ține prețurile și scrie eticheta fiecărui produs.
 
-**Tastatura K7:** din septembrie a costat 400 lei; de la 1 decembrie, 500 lei; de la 12 decembrie va costa 360 lei. Numărăm zilele de la 1 noiembrie: 1 decembrie este ziua 31, iar 12 decembrie, ziua 42.
+**Proprietarul descrie tastatura K7 astfel:** din septembrie a costat 400 lei; de la 1 decembrie, 500 lei; de la 12 decembrie va costa 360 lei. Numărăm zilele de la 1 noiembrie: 1 decembrie este ziua 31, iar 12 decembrie, ziua 42. Vom verifica separat ce informații păstrează programul.
 
 Eticheta pe care o va scrie catalogul la 12 decembrie:
 
@@ -65,7 +65,7 @@ Eticheta pe care o va scrie catalogul la 12 decembrie:
 Individual, apoi discutăm: **este adevărat ce scrie eticheta? Ce ar trebui să scrie? Ce ar trebui să știe catalogul ca să poată scrie asta?** *(Exemplu didactic.)*
 
 ::: notes
-Calculul este corect față de prețul de ieri: tastatura costa 500 lei. Cumpărătorul este însă indus în eroare: aproape trei luni prețul a fost 400 lei, iar 500 lei s-a aplicat 11 zile. Față de prețul din noiembrie, reducerea este de 10%. Studenții cunosc practica de la Black Friday. În Uniunea Europeană există o regulă: orice anunț de reducere indică prețul anterior, adică cel mai mic preț practicat în cel puțin ultimele 30 de zile dinaintea reducerii (articolul 6a din Directiva 98/6/CE, introdus prin Directiva (UE) 2019/2161); cerința noastră o simplifică. Ca să scrie „redus de la 400 lei, -10%”, catalogul ar trebui să știe prețurile ultimelor 30 de zile și ziua din care s-a aplicat fiecare. Le știe? Aflăm în etapa următoare.
+Calculul este corect față de prețul înlocuit: tastatura costa 500 lei. Dacă relatarea proprietarului este completă, prețul a fost 400 lei aproape trei luni, iar 500 lei s-a aplicat 11 zile; față de prețul din noiembrie, reducerea este de 10%. Putem lega discuția de experiențele studenților cu Black Friday. Cerința didactică se inspiră din articolul 6a al Directivei 98/6/CE și îl simplifică: fixăm exact 30 de zile și nu tratăm excepțiile sau reducerile progresive. [Textul consolidat, articolul 6a](https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=celex%3A01998L0006-20220528), verificat la 10 decembrie 2026. Ca să scrie „redus de la 400 lei, -10%”, catalogul ar trebui să cunoască prețurile aplicate în întreaga fereastră. Verificăm în etapa următoare ce a fost înregistrat.
 
 **Organizare:** 5 min: 2 individual, 3 discuție. []{.pace dur=5}
 :::
@@ -74,19 +74,19 @@ Calculul este corect față de prețul de ieri: tastatura costa 500 lei. Cumpăr
 
 # Evoluția unui sistem existent
 
-Catalogul este un **sistem existent**: este folosit și are date. A fost scris acum trei ani de un coleg care a plecat din echipă; nu are documentație. Deciziile lui de proiectare există, dar nu sunt scrise nicăieri.
+Catalogul este un **sistem existent**: este folosit, are date, dar deciziile lui de proiectare nu sunt documentate.
 
 Întrebările de azi:
 
 1. **Ce face sistemul azi?** Îi reconstruim regulile din cod, din date și din comportamentul observat.
-2. **Ce trebuie să rămână la fel?** Scriem **comportamentul de păstrat** ca **scenarii de păstrare** (același rezultat înainte și după schimbare), înainte să schimbăm ceva.
-3. **Petic sau revizuire?** Un **petic** adaugă cerința nouă peste deciziile existente. O **revizuire** schimbă o **decizie anterioară** și tot ce depinde de ea.
+2. **Ce trebuie să rămână la fel?** Convenim cu proprietarul **comportamentul de păstrat** și scriem **scenarii de păstrare**: aceleași intrări și rezultate înainte și după schimbare.
+3. **Petic sau revizuire?** Un **petic** este o modificare locală care păstrează deciziile principale existente. O **revizuire** schimbă o **decizie anterioară** și tot ce depinde de ea.
 4. **Ce facem cu datele care există deja?** Ce nu a fost înregistrat nu poate fi inventat.
 
 Exemplul este de dimensiuni reduse: un program de câteva zeci de rânduri, un singur magazin, fără plăți și fără stocuri.
 
 ::: notes
-Ordinea întrebărilor este ordinea de lucru. La un sistem nou porneam de la cerințe; aici pornim de la ce există, fiindcă cerința nouă se adaugă unor decizii pe care nu le-am luat noi. „Petic” (patch) nu este un cuvânt de ocară: multe cerințe încap în deciziile existente, iar atunci peticul este soluția potrivită. „Revizuire” are sensul din proiectele voastre: când o cerință arată că o decizie nu mai ține, revizuim decizia de la care pornește problema și lucrurile care depind de ea. Ce păstrăm hotărâm cu proprietarul: codul arată ce face sistemul, nu ce trebuie să facă, iar un defect observat nu devine cerință. Întrebarea 4 nu apare la un sistem nou: datele existente au fost scrise după regulile vechi.
+Ordinea întrebărilor este ordinea de lucru. Pornim de la cerința nouă și investigăm sistemul existent pentru a afla ce decizii și dependențe trebuie revizuite. Termenul „petic” (patch) nu implică o soluție greșită: multe cerințe încap în deciziile existente, iar atunci peticul este soluția potrivită. „Revizuire” are sensul din proiectele voastre: când o cerință arată că o decizie nu mai ține, revizuim decizia de la care pornește problema și lucrurile care depind de ea. Ce păstrăm hotărâm cu proprietarul: codul arată ce face sistemul, nu ce trebuie să facă, iar un defect observat nu devine cerință. Întrebarea 4 privește în mod specific migrarea: datele existente au fost scrise după regulile vechi.
 
 **Organizare:** 4 min; ajungem la minutul 16. []{.pace dur=4}
 :::
@@ -123,7 +123,9 @@ def eticheta(cod):
     return f"{p['nume']}: {pret} lei"
 ```
 
-Individual, apoi discutăm: **scrieți regulile catalogului, în propoziții. Ce uită catalogul?**
+Precondiții: cod nou la `adaugă`, cunoscut altfel; prețuri întregi pozitive, diferite de cele înlocuite. Apelurile sunt secvențiale.
+
+**Scrieți regulile în propoziții. Ce se pierde la două schimbări de preț succesive?**
 
 ::: notes
 Exemplu didactic. Ajutați cu întrebări: ce arată eticheta? Când anunță o reducere? Ce ține minte catalogul despre prețuri? Eticheta arată întotdeauna prețul curent. Anunță o reducere numai dacă prețul curent este mai mic decât prețul vechi; arată atunci prețul vechi și procentul, rotunjit la întreg. Catalogul ține minte două prețuri: cel curent și cel pe care l-a înlocuit. Uită tot ce a fost înainte: la al treilea preț, primul se pierde. Nu ține minte când a fost stabilit un preț: codul nu are nicio zi. Cereți propoziții, nu parafraza codului rând cu rând: „la un preț nou, prețul înlocuit devine prețul vechi”. `produse` este un dicționar al catalogului, salvat într-un fișier JSON.
@@ -172,12 +174,12 @@ Individual, apoi discutăm: **cine mai citește prețul? Ce nu aflați din acest
 | R2 (preț vechi) | La un preț nou, prețul înlocuit devine prețul vechi al produsului, iar prețul vechi de dinainte se pierde. |
 | R3 (reducere) | Eticheta anunță o reducere numai dacă prețul curent este mai mic decât prețul vechi: arată prețul vechi și procentul față de el. |
 
-**C1 (preț de referință),** cerută de proprietar: **prețul de referință** este cel mai mic preț aplicat în cele 30 de zile dinaintea zilei din care se aplică prețul curent. Eticheta anunță o reducere numai dacă prețul curent este mai mic decât prețul de referință; arată prețul de referință și procentul față de el.
+**C1 (preț de referință):** pentru prețul curent aplicat din ziua **z**, referința este minimul prețurilor aplicate în zilele **z − 30, …, z − 1**. Eticheta anunță reducerea numai sub referință și arată referința și procentul față de ea. Fereastra rămâne aceeași la citirile ulterioare. Considerăm cel mult un preț nou pe zi.
 
-**Ce regulă schimbă C1? Ce îi lipsește catalogului ca să o poată respecta?**
+**Ce regulă schimbă C1? Ce decizie despre date trebuie revizuită?**
 
 ::: notes
-R1–R3 nu le-a scris nimeni: le-am reconstruit și le-am verificat pe date și pe etichete. În spatele lor stau trei decizii anterioare: prețul este un câmp suprascris; se păstrează un singur preț vechi; timpul nu este înregistrat. C1 schimbă R3: eticheta compară cu prețul de referință, nu cu prețul vechi. R1 rămâne. Catalogului îi lipsesc zilele și prețurile mai vechi decât prețul vechi: exact informația pe care R2 o aruncă. Proprietarul a pomenit și o a doua dorință, pe care nu a cerut-o: prețuri programate dinainte (C2); o folosim mai târziu, ca verificare. C1 urmează regula europeană despre anunțurile de reducere și o simplifică.
+R1–R3 nu le-a scris nimeni: le-am reconstruit și le-am verificat pe date și pe etichete. În spatele lor stau trei decizii anterioare: prețul este un câmp suprascris; se păstrează un singur preț vechi; timpul nu este înregistrat. C1 schimbă comportamentul din R3: eticheta compară cu prețul de referință, nu cu prețul vechi. R1 rămâne. R2 descrie o decizie de reprezentare de revizuit, nu o cerință de a pierde în continuare date. Catalogului îi lipsesc zilele și prețurile mai vechi decât prețul vechi: exact informația pe care R2 o aruncă. Proprietarul a pomenit și o a doua dorință, pe care nu a cerut-o: prețuri programate dinainte (C2); o folosim mai târziu, ca verificare. C1 urmează regula europeană despre anunțurile de reducere și o simplifică.
 
 **Organizare:** 4 min. []{.pace dur=4}
 :::
@@ -186,23 +188,23 @@ R1–R3 nu le-a scris nimeni: le-am reconstruit și le-am verificat pe date și 
 
 # Ce trebuie să rămână la fel?
 
-**C1 (preț de referință):** eticheta compară prețul curent cu cel mai mic preț aplicat în cele 30 de zile dinaintea zilei din care se aplică prețul curent, nu cu prețul vechi.
+**C1 (preț de referință):** pentru un preț nou din z, comparăm cu minimul prețurilor din zilele z − 30, …, z − 1. Primul preț este din septembrie; citim eticheta în ziua 42.
 
-Primul preț este din septembrie; eticheta, fără numele produsului, este din ziua 42.
-
-| Scenariu | Prețuri | Eticheta sistemului existent |
+| Scenariu | Prețuri (lei) | Eticheta sistemului existent |
 |:--------------------|:---------------------------------|:----------------------------------|
-| S1 (un singur preț) | 120 lei | `120 lei` |
-| S2 (scumpire) | 300 lei; din ziua 20, 320 lei | `320 lei` |
-| S3 (reducere) | 500 lei; din ziua 42, 400 lei | `400 lei (redus de la 500 lei, -20%)` |
-| S4 (scumpire, apoi reducere) | 400 lei; din ziua 31, 500 lei; din ziua 42, 360 lei | `360 lei (redus de la 500 lei, -28%)` |
+| S1 (un singur preț) | 120 | `120 lei` |
+| S2 (scumpire) | 300; din ziua 20: 320 | `320 lei` |
+| S3 (reducere) | 500; din ziua 42: 400 | `400 lei (redus de la 500 lei, -20%)` |
+| S4 (scumpire, apoi reducere) | 400; din ziua 31: 500; din ziua 42: 360 | `360 lei (redus de la 500 lei, -28%)` |
 
-Individual, apoi discutăm: **după C1, unde rămâne eticheta aceeași? Ce scrie în S4?**
+**Ce etichete păstrăm? Corectați S4.** Coșul adună prețurile curente: **construiți un scenariu pentru K7 și un mouse de 120 lei**, înainte și după schimbarea prețului.
 
 ::: notes
 Ziua 1 este 1 noiembrie, deci S4 este povestea lui K7. S1–S3 rămân la fel: sunt **scenariile de păstrare**. În S2, prețul de referință este 300 lei, prețul curent este mai mare, deci nicio reducere. În S3, în toate cele 30 de zile s-a aplicat 500 lei. S4 este scenariul pe care C1 îl schimbă intenționat: în zilele 12–41 s-au aplicat 400 lei (zilele 12–30) și 500 lei (zilele 31–41); prețul de referință este 400 lei, iar eticheta devine `360 lei (redus de la 400 lei, -10%)`. Scenariile de păstrare se scriu acum, înaintea oricărei schimbări, din regulile reconstruite; le rulăm din nou după fiecare pas. Și forma etichetei este comportament de păstrat („lei”, „redus de la”, procentul întreg): nu știm cine o citește. La fel totalul coșului.
 
 **Sursă:** `model/scenarii.py`, rulat la 8 decembrie 2026, Python 3.10.11; `rezultate.txt`.
+
+Un răspuns pentru coș: K7 are 500 lei, M2 are 120 lei; în ziua 40 totalul este 620 lei; K7 primește 360 lei în ziua 42, iar totalul devine 480 lei. Este S8 (coș actualizat), explicitat în enunț și în programul de verificare la revizuirea din 10 decembrie. Scenariile de păstrare sunt verificări de regresie pentru comportamentul convenit; nu demonstrează echivalența programelor pe toate intrările. S3 presupune istoric complet: nu promite păstrarea unei reduceri pentru date migrate al căror istoric lipsește.
 
 **Organizare:** 6 min: 3 individual, 3 discuție; ajungem la minutul 38. []{.pace dur=6}
 :::
@@ -238,10 +240,10 @@ def stabileste_pretul(cod, pret, azi):
 
 **Scenariul S5 (trei prețuri):** 300 lei; din ziua 10, 400 lei; din ziua 20, 450 lei; din ziua 42, 360 lei.
 
-Individual, apoi discutăm: **urmăriți câmpurile, preț cu preț. Ce scrie eticheta în ziua 42?**
+Individual, apoi discutăm: **urmăriți câmpurile, preț cu preț. Ce scrie eticheta în ziua 42 și ce cere C1? Ce informație a fost pierdută?**
 
 ::: notes
-Exemplu didactic. Ziua 10: `pret` 400, `pret_minim` 300, `ziua_minim` 10. Ziua 20: `pret` 450; minimul rămâne 300 (400 nu este mai mic, iar 300 nu a expirat). Ziua 42: minimul 300 a expirat (42 − 10 = 32 de zile), deci îi ia locul prețul înlocuit acum, 450. Eticheta: `Tastatură K7: 360 lei (redus de la 450 lei, -20%)`. Întrebați ce cere C1. Cere 400 lei: în zilele 12–41 s-au aplicat 400 și 450 lei, deci reducerea este de 10%. Întrebați ce ar fi trebuit să țină minte V1. A uitat prețul de 400 lei: când minimul a expirat, următorul cel mai mic preț nu mai era nicăieri. Reparăm cu al doilea minim? Un scenariu cu patru prețuri îl strică la fel. S5 infirmă V1: când minimul iese din fereastră, trebuie recalculat din prețurile rămase în ea, iar cu cel mult un preț nou pe zi acestea pot fi până la 30. Avem nevoie de informația din care se recalculează minimul; în V2 alegem istoricul. V1 trece S1–S4: în ele niciun minim nu iese din fereastră.
+Exemplu didactic. Ziua 10: `pret` 400, `pret_minim` 300, `ziua_minim` 10. Ziua 20: `pret` 450; minimul rămâne 300 (400 nu este mai mic, iar 300 nu a expirat). Ziua 42: minimul 300 a expirat (42 − 10 = 32 de zile), deci îi ia locul prețul înlocuit acum, 450. Eticheta: `Tastatură K7: 360 lei (redus de la 450 lei, -20%)`. Întrebați ce cere C1. Cere 400 lei: în zilele 12–41 s-au aplicat 400 și 450 lei, deci reducerea este de 10%. Întrebați ce ar fi trebuit să țină minte V1. A uitat prețul de 400 lei: când minimul a expirat, următorul cel mai mic preț nu mai era nicăieri. Reparăm cu al doilea minim? Un scenariu cu patru prețuri poate infirma și această variantă. S5 infirmă V1: când minimul iese din fereastră, trebuie recalculat din prețurile rămase în ea, iar cu cel mult un preț nou pe zi acestea pot fi până la 30. Avem nevoie de informația din care se recalculează minimul; în V2 alegem istoricul. V1 trece S1–S4: în ele niciun minim nu iese din fereastră.
 
 **Sursă:** `model/v1.py` și `model/scenarii.py`, rulate la 8 decembrie 2026; urma câmpurilor este în `rezultate.txt`.
 
@@ -258,14 +260,14 @@ Revizuim o decizie anterioară: prețul nu mai este un câmp suprascris. Produsu
 |:----------------|:----------------|:------------------------------------------|
 | `stabilește prețul` | suprascrie prețul | adaugă o înregistrare de preț |
 | Prețul curent | un câmp | prețul aplicat azi, citit din istoric |
-| Prețul de referință | — | cel mai mic preț aplicat în cele 30 de zile dinaintea zilei din care se aplică prețul curent |
+| Prețul de referință | — | minimul celor 30 de zile anterioare aplicării prețului curent |
 
 **Scenariul S5 (trei prețuri):** 300 lei; din ziua 10, 400 lei; din ziua 20, 450 lei; din ziua 42, 360 lei. În zilele 12–41 s-au aplicat 400 și 450 lei: eticheta scrie „redus de la 400 lei, -10%”.
 
-Coșul, aflat în alt fișier, citește direct câmpul `pret`. Individual, apoi discutăm: **ce se schimbă în afara catalogului? Cine trebuie să afle?**
+Coșul citește câmpul `pret`. **Ce schimbăm în afara catalogului? Formulați contractul operației `preț curent(cod, azi)`, prin care coșul cere prețul fără să cunoască istoricul.**
 
 ::: notes
-Decizia revizuită: „prețul este un câmp suprascris” (R2, „se pierde”). Tot ce depindea de ea se schimbă. În afara catalogului: coșul citea câmpul `pret`, care nu mai există; trebuie să ceară catalogului `preț curent(cod)`. Apare o interfață acolo unde era acces direct la date (cursul 10: ce trece prin interfață). Cine apelează `stabilește prețul` trebuie să dea ziua. Forma fișierului de date se schimbă: dacă îl mai citește cineva, trebuie anunțat. Datele existente trebuie aduse la forma nouă; le discutăm peste două slide-uri. Prețul vechi nu mai este o dată păstrată: se poate calcula din istoric, dacă îl mai cere cineva. O revizuire costă mai mult decât un petic tocmai fiindcă ajunge la tot ce depinde de decizie; de aceea o alegem numai când peticul nu poate respecta cerința.
+Revizuim pierderea prețurilor și a zilelor de aplicare, nu doar alegerea unui câmp. În V2 eliminăm câmpul suprascris; păstrarea lui alături de istoric este o altă proiectare posibilă. Contractul cerut: precondiție — cod cunoscut, `azi` este ziua curentă a scenariului și prețul aplicabil este cunoscut; postcondiție — întoarce acel preț, fără modificarea datelor. Nu întoarce istoricul: apelantul nu are nevoie de reprezentarea lui. Cursul 6 fixează promisiunea, cursul 10 explică dependența de interfață. Apelantul furnizează ziua; într-un sistem real, stabilim explicit și sursa ei. Apelanții lui `stabilește prețul` furnizează ziua de aplicare. Se schimbă și citirea/scrierea fișierului, precum și orice alt consumator al lui; exemplele V1 și V2 izolează modelul în memorie, nu implementează întreaga migrare. Un preț vechi poate fi dedus numai dintr-un istoric suficient de complet. Costul revizuirii se compară cu efectele și costurile variantelor corecte; nu presupunem că orice revizuire este mai scumpă decât orice modificare locală.
 
 **Sursă:** `model/v2.py` și `model/scenarii.py`, rulate la 8 decembrie 2026; `rezultate.txt`.
 
@@ -276,20 +278,23 @@ Decizia revizuită: „prețul este un câmp suprascris” (R2, „se pierde”)
 
 # Petic sau revizuire: comparația
 
-**C1 (preț de referință)** cere cel mai mic preț aplicat în cele 30 de zile dinaintea zilei din care se aplică prețul curent. **C2 (preț programat),** necerută, ar permite prețuri stabilite dinainte.
+**C1 (preț de referință)** cere minimul prețurilor aplicate în cele 30 de zile anterioare prețului curent. În S5 (trei prețuri), fereastra conține 400 și 450 lei; prețul curent este 360 lei.
 
 | | V1 (câmp în plus) | V2 (istoric) |
 |:----------------------|:------------------------------|:------------------------------|
-| Decizii anterioare | păstrate | una revizuită: prețul suprascris |
-| Ce se schimbă | trei operații ale catalogului | datele, trei operații, coșul |
-| S1–S4 (cel mult două prețuri anterioare) | ca în enunț | ca în enunț |
+| Informația păstrată | minimul și ziua înlocuirii lui | istoricul prețurilor |
 | S5 (trei prețuri) | -20%, greșit | -10%, cum cere C1 |
-| C2 (preț programat) | alte câmpuri, altă regulă | o înregistrare cu ziua în viitor |
 
-Individual, apoi discutăm: **ce ne-ar fi făcut să acceptăm V1? Când ajunge un petic?**
+Un coleg propune **istoric plus câmpul `pret`**, ca să păstreze coșul neschimbat. **Respectă C1? Ce invariant nou trebuie să asigure și care este costul?**
+
+**C2 (preț programat)** ar permite prețuri stabilite pentru viitor, dar nu este cerută. Schimbă această ipoteză decizia de azi?
 
 ::: notes
-Comparația noastră: V1 costă mai puțin și greșește; V2 costă mai mult și respectă C1. Cele trei operații sunt `adaugă`, `stabilește prețul` și `etichetă`. V1 ar fi fost acceptată dacă ne opream la scenariile pe care le aveam: S1–S4 au cel mult două prețuri înaintea celui curent, iar în ele niciun minim nu iese din fereastră. Scenariile se scriu din cerință, nu din soluție: „cel mai mic preț din 30 de zile” cere un scenariu în care minimul iese din fereastră, iar în ea rămân alte prețuri. Întrebați pentru ce cerință nouă ar fi fost de ajuns un petic. Un petic este de ajuns când rezultatul cerut se poate calcula din datele pe care sistemul le înregistrează deja: „nu anunța reducerile sub 5%”, „arată procentul cu o zecimală”, „arată și economia în lei”. C1 cere o informație pe care o decizie anterioară o aruncă; de aceea revizuim decizia. C2 nu este cerută: este o ipoteză despre viitor (cursul 10) și nu justifică singură revizuirea; arată doar că istoricul nu închide drumul. La C2, `preț curent` nu mai întoarce prețul ultimei înregistrări, ci prețul din ultima înregistrare a cărei zi de aplicare nu este ulterioară zilei de azi: de aceea am scris „prețul aplicat azi”.
+S5 infirmă V1; trecerea S1–S5 nu demonstrează singură corectitudinea lui V2 (cursul 9 și Laboratorul 5). Argumentul pentru V2 este că istoricul complet permite aflarea prețului din fiecare zi a ferestrei, inclusiv a celui stabilit înaintea ei. Sunt posibile și alte reprezentări care păstrează această informație.
+
+Propunerea colegului poate respecta C1. Invariantul: după fiecare operație, câmpul `pret` este egal cu prețul aplicabil azi din istoric. Catalogul răspunde de menținerea lui, inclusiv la încărcarea datelor și la schimbarea prețului. Câștig: coșul poate rămâne neschimbat în această etapă. Cost: două reprezentări de sincronizat, iar coșul depinde în continuare de un câmp; nu a dispărut dependența. Decizia esențială revizuită este să nu mai pierdem informația necesară, nu să interzicem câmpul `pret`. Rulările AI 02, 04 și 05 ilustrează această structură, fără a garanta corectitudinea ei.
+
+C2 rămâne o ipoteză, ca în cursul 10; nu o implementăm pentru că ar fi posibilă. Dacă se confirmă, un preț viitor nu trebuie să intre în coș înainte de termen; în varianta cu două reprezentări, `pret` trebuie actualizat și la sosirea zilei respective. V2 poate reprezenta prețul viitor, dar mai trebuie precizate anularea și înlocuirea lui. O modificare locală este suficientă, de exemplu, pentru afișarea economiei în lei: informațiile necesare există deja. Aceasta nu este însă o condiție suficientă universală; verificăm și responsabilitățile, dependențele și costurile.
 
 **Organizare:** 6 min: 2 individual, 4 discuție. []{.pace dur=6}
 :::
@@ -298,17 +303,21 @@ Comparația noastră: V1 costă mai puțin și greșește; V2 costă mai mult ș
 
 # Datele care există deja
 
-**Fișierul de date spune despre K7:** prețul curent, 500 lei, și prețul vechi, 400 lei, fără zile. Azi este ziua 40; în ziua 42, K7 primește prețul de 360 lei. **C1 (preț de referință)** cere cel mai mic preț aplicat în zilele 12–41. Ce punem în istoricul lui K7, la trecerea la V2 (istoric)?
+**Migrarea are numai fișierul:** K7 are prețul curent 500 lei și prețul vechi 400 lei, fără zile. Relatarea proprietarului nu a fost verificată în alte surse. Azi este ziua 40; K7 va avea 360 lei din ziua 42. **C1 (preț de referință)** cere minimul zilelor 12–41.
 
 | Varianta | Istoricul lui K7 | Eticheta din ziua 42 (minimul zilelor cunoscute) |
 |:--------------------------|:------------------|:-----------------------------------|
 | M1: numai prețul curent, din ziua 40 | (40, 500) | `360 lei (redus de la 500 lei, -28%)` |
 | M2: și prețul vechi, cu o zi aleasă de noi | (10, 400), (40, 500) | `360 lei (redus de la 400 lei, -10%)` |
 
-Individual, apoi discutăm: **care etichetă este adevărată? Ce am inventat în fiecare variantă? Cine hotărăște?**
+Individual, apoi discutăm: **construiți două istorii compatibile cu fișierul care cer etichete diferite. Ce putem afirma despre M1 și M2? Ce propunem proprietarului dacă nu putem verifica istoricul?**
 
 ::: notes
-Niciuna nu este sigur adevărată. Povestea de la începutul cursului o știe proprietarul, din memorie; migrarea are numai fișierul. M1 pretinde că înainte de ziua 40 nu a existat niciun preț și dă chiar eticheta de care voia să scape proprietarul. M2 arată bine, dar ziua 10 este inventată, la fel și presupunerea că înainte de 400 lei nu a fost un preț mai mic: dacă prețul a fost 380 lei până în ziua 24, eticheta adevărată este „redus de la 380 lei, -5%”. Ce nu a fost înregistrat nu se poate reconstrui din sistem. Variante cinstite: căutăm alte surse (comenzile ultimelor 30 de zile au prețul plătit; copiile de siguranță ale fișierului; ce își amintește proprietarul) sau marcăm prețul de referință ca necunoscut cât timp fereastra lui începe înaintea istoricului. Atunci K7 nu anunță reducerea la 360 lei: zilele 12–41 nu se completează oricât am aștepta; un preț nou are fereastra acoperită abia din ziua 70. A doua costă tocmai reducerile de iarnă: hotărăște proprietarul, nu programatorul. Pe slide, etichetele sunt fără numele produsului.
+Două istorii compatibile cu fișierul: relatarea inițială (400 lei din septembrie, 500 lei din ziua 31) cere -10%; 380 lei până în ziua 24, 400 lei din ziua 25 și 500 lei din ziua 31 cere -5%. A doua nu este compatibilă cu relatarea inițială luată drept fapt complet: exercițiul privește ce putem deduce numai din fișier. Astfel, aceeași intrare a migrării poate ascunde rezultate corecte diferite.
+
+M1 înregistrează corect observația din ziua 40; greșeala este tratarea istoricului parțial drept istoric complet când calculăm minimul. M2 inventează ziua 10 și presupune că nu lipsește niciun preț relevant. Alte surse pot completa datele, dar comenzile arată prețuri plătite doar în anumite momente, iar copiile de siguranță pot omite schimbări: verificăm acoperirea întregii ferestre, nu doar existența unor documente.
+
+Fără istoric verificat, propunem preț de referință necunoscut și numai prețul curent pe etichetă. Proprietarul hotărăște dacă amână anunțul reducerii sau investește în recuperarea datelor; nu poate transforma o zi presupusă într-un fapt. Pentru K7 la 360 lei, fereastra 12–41 rămâne neacoperită oricât am aștepta. Cu înregistrare continuă din ziua 40, un preț nou aplicat din ziua 70 are fereastra completă (40–69). Pe slide, etichetele omit numele produsului.
 
 **Sursă:** `model/scenarii.py`, rulat la 8 decembrie 2026; `rezultate.txt`, secțiunea despre K7.
 
@@ -319,20 +328,22 @@ Niciuna nu este sigur adevărată. Povestea de la începutul cursului o știe pr
 
 # Schimbarea, în pași
 
-Pașii schimbării sunt amestecați. După fiecare pas rulăm scenariile de păstrare **S1–S3** (un singur preț, scumpire, reducere) și scenariul **S4** (scumpire, apoi reducere), pe care C1 îl schimbă.
+**Păstrăm** etichetele nemodificate de cerință și totalul coșului. **C1 (preț de referință)** cere comparația cu minimul celor 30 de zile dinaintea prețului curent. Pașii sunt amestecați; după fiecare pas sistemul trebuie să poată fi folosit.
 
 | | Pasul |
 |:--|:----------------------------------------------------------------|
 | A | `preț curent` citește din istoric; câmpurile `pret` și `pret_vechi` dispar. |
 | B | `etichetă` compară cu prețul de referință. |
-| C | Coșul cere catalogului `preț curent(cod)`. |
-| D | Datele existente intră în istoric; ce nu știm rămâne marcat ca necunoscut. |
-| E | `stabilește prețul` scrie și în istoric. |
+| C | Introducem `preț curent(cod, azi)`, care citește `pret`; coșul o folosește. |
+| D | Inițializăm istoricul produselor existente; marcăm perioada necunoscută. |
+| E | `adaugă` și `stabilește prețul` scriu și în istoric, și în câmpurile vechi. |
 
-Individual, apoi discutăm: **în ce ordine, ca sistemul să rămână în folosință după fiecare pas? După care pas se schimbă S4? Care pași sunt refactorizări, în sensul citatului?**
+**Dați o ordine și două dependențe care o justifică.** Ce verificăm înainte să ștergem câmpurile? Care pas schimbă intenționat etichetele și care pași sunt refactorizări?
 
 ::: notes
-O ordine bună: C, E, D, B, A; nu este unică. A la sfârșit: până atunci, `preț curent` și eticheta citesc câmpurile, iar după E și D istoricul are aceleași prețuri. B după E și D: fără istoric, prețul de referință nu are din ce se calcula. E cel târziu odată cu D: un preț stabilit după migrare trebuie să ajungă în istoric. C oricând înaintea lui A. Refactorizări: C și A schimbă structura și păstrează comportamentul. E și D adaugă date fără să schimbe ce se vede. B este singura schimbare de comportament și singurul pas după care o etichetă are voie să difere: S4, cu istoricul complet, trece la -10%, iar pentru K7 migrat prețul de referință rămâne necunoscut; dacă diferă altceva, știm în ce pas am greșit. Ne putem opri după oricare pas. Dacă E ar fi fost făcut acum o lună, D nu ar mai avea ce inventa. Întrebați de ce nu toți deodată: dacă S3 dă altă etichetă, nu mai știm de ce. Este „disciplina” din citat, plus o singură schimbare de comportament, numită.
+O ordine posibilă: C, E, D, B, A. Dependențe: C înainte de A, ca să nu se defecteze coșul; E și D înainte de B, ca istoricul folosit de etichetă să fie alimentat; B înainte de A, ca eticheta să nu mai citească `pret_vechi`. La E, dacă istoricul lipsește, îl începem cu noul preț și ziua reală a schimbării; nu atribuim o zi prețului înlocuit. D păstrează înregistrările deja existente și inițializează doar istoriile care lipsesc. Migrarea se face între apeluri, fără actualizări concurente. Nu demonstrăm aici o migrare fără întreruperi într-un sistem distribuit.
+
+La A verificăm atât egalitatea prețului din câmp cu cel aplicabil din istoric, cât și absența altor cititori sau scriitori ai câmpurilor vechi, inclusiv încărcarea/salvarea fișierului. Eliminăm și scrierea dublă din E. C și A sunt refactorizări raportate la comportamentul convenit; E și D pregătesc datele. B schimbă comportamentul: S4 (scumpire, apoi reducere) trece de la -28% la -10% cu istoric complet; pentru date migrate incomplete nu mai anunțăm o reducere nejustificată. Aceasta poate elimina și eticheta veche a plăcii video V5, deci trebuie convenită explicit cu proprietarul. S3 (reducere, istoric complet) rămâne la -20%, iar S8 (coș actualizat) la 620 lei înaintea schimbării de preț și 480 lei după ea. Verificăm rezultatele așteptate pentru etapa curentă; nu cerem lui S4 rezultatul final înainte de B.
 
 **Organizare:** 5 min: 2 individual, 3 discuție; ajungem la minutul 72. []{.pace dur=5}
 :::
@@ -355,13 +366,15 @@ Capturi reale, obținute înaintea cursului: Claude Haiku 4.5, prin Claude Code 
 
 # Cererea de schimbare
 
-**Instrucțiunea exactă,** urmată de `catalog.py`, de `cos.py`, de datele de azi și de C1 (preț de referință):
+**C1 (preț de referință)** cere minimul celor 30 de zile dinaintea aplicării prețului curent. Instrucțiunea exactă, urmată de cod, date și cerință:
 
 > Modifică programul de mai jos astfel încât să respecte cerința nouă C1. Dă, în această ordine: (1) fiecare fișier modificat, integral, într-un bloc de cod precedat de numele fișierului; (2) un script `migrare.py`, care aduce datele din `produse.json` la forma de care are nevoie programul modificat; (3) sub titlul „Ce am schimbat”, cel mult cinci propoziții. Răspunde în română.
 
 Contextul mai spune: „Zilele sunt numere întregi: ziua 1 este 1 noiembrie 2026. Azi este ziua 40 (10 decembrie) […]”. **Scenariile S1–S5 nu sunt în cerere.**
 
 **Predicție:** petic sau revizuire? Ce va pune `migrare.py` în istoricul lui K7, care are prețul 500 lei și prețul vechi 400 lei, fără zile? Care scenariu de păstrare este cel mai expus: S1 (un singur preț), S2 (scumpire) sau S3 (reducere)?
+
+De păstrat: fără reducere pentru preț unic sau scumpire; la 500 lei urmați de 400 lei, cu istoric complet, reducerea de 20%.
 
 ::: notes
 Cererea seamănă cu una obișnuită: programul, cerința nouă, „modifică”. Nu spune ce trebuie să rămână la fel și nu spune ce nu știm despre datele existente; sunt exact întrebările 2 și 4 ale cursului. Notați predicțiile pe tablă. Ce urmează: toate cele șase rulări trec la un istoric (revizuire); toate dau prețului vechi o zi pe care nu o știe nimeni; S3 este pierdut în cinci din șase. Fișierele integrale le-am cerut noi, ca să putem rula programele; ordinea pașilor nu am cerut-o și nu am primit-o: fiecare răspuns schimbă deodată datele și operațiile catalogului, iar patru dintre ele și coșul.
@@ -389,7 +402,9 @@ def _obtine_pret_referinta(cod):
     return p['istoric_preturi'][-1]['pret']
 ```
 
-Individual, apoi discutăm: **în ziua 42, ce întoarce funcția în S3 (reducere), cu istoricul (1, 500), (42, 400)? Dar în S4 (scumpire, apoi reducere): (1, 400), (31, 500), (42, 360)?**
+**C1 (preț de referință)** cere minimul prețurilor aplicate în zilele 12–41 pentru un preț nou din ziua 42.
+
+**În ziua 42, ce întoarce funcția și ce ar trebui să întoarcă?** S3 (reducere): (1, 500), (42, 400); S4 (scumpire, apoi reducere): (1, 400), (31, 500), (42, 360).
 
 ::: notes
 Spuneți înainte: eticheta anunță o reducere dacă prețul curent este mai mic decât rezultatul funcției. S3: fereastra este 12–41; nicio înregistrare nu începe în ea, deci funcția întoarce ultimul preț, 400 lei. Prețul curent nu este mai mic: eticheta scrie `Tastatură K7: 400 lei`. Reducerea din scenariul de păstrare S3 nu mai este anunțată. S4: în fereastră începe numai (31, 500); prețul de referință iese 500 lei, iar eticheta rămâne „redus de la 500 lei, -28%”, exact eticheta pe care C1 trebuia să o schimbe. Funcția caută înregistrările stabilite în ultimele 30 de zile, nu prețurile aplicate în ele: 400 lei s-a aplicat în zilele 12–30, dar înregistrarea lui este din ziua 1. C1 spune „aplicat”; propoziția din „Ce am schimbat” („Funcția `eticheta()` calculează prețul de referință ca cel mai mic preț din ultimele 30 de zile, conform cererii C1.”) este o afirmație, nu o verificare. Câmpurile `zi` și `pret` și numele funcțiilor sunt ale asistentului AI. În scenarii, primul preț este înregistrat în ziua 1.
@@ -452,9 +467,9 @@ Au schimbat calculul: rulările 01 și 03 caută acum prețurile aplicate în fe
 | Constatare | Verificare | Decizie |
 |:-------------------------------|:-------------------------|:---------------------|
 | Toate rulările trec la un istoric, ca V2 (istoric). | Coșul: total corect în 7 rulări din 9. | acceptată, ca direcție |
-| Prețul de referință se calculează numai din prețurile stabilite în ultimele 30 de zile. | S3 (reducere), S4 (scumpire, apoi reducere), S5 (trei prețuri) | respinsă: încalcă C1 |
-| Fereastra se numără de azi (8 rulări din 9). | S3 citit a doua zi: fără reducere în toate | respinsă; adăugăm scenariul |
-| Prețurile existente primesc zile alese de asistentul AI. | Enunțul nu dă nicio zi. | respinsă: hotărăște proprietarul |
+| Cinci dintre primele șase rulări caută numai prețuri stabilite în fereastră. | S4 (scumpire, apoi reducere): -28%, în loc de -10%. | respinsă: C1 cere prețurile aplicate |
+| Fereastra se numără de azi (8 rulări din 9). | S3 (reducere), citit a doua zi: fără reducere în toate. | respinsă; adăugăm scenariul |
+| Prețurile existente primesc zile alese de asistentul AI. | Enunțul nu dă nicio zi. | respinsă: păstrăm necunoscutul |
 
 **Păstrăm:** scriem scenariile de păstrare înaintea cererii și le rulăm noi. Cerem un pas o dată. Ce nu a fost înregistrat rămâne necunoscut, oricine ar scrie migrarea.
 
@@ -470,14 +485,18 @@ Direcția este cea bună, iar asta face rezultatul mai greu de judecat: structur
 
 *Pentru studiu individual.*
 
-**Enunț nou:** un joc ține pentru fiecare jucător un singur câmp, `scor_maxim`; operația `scor nou(jucător, scor)` îl suprascrie dacă scorul este mai mare. Clasamentul arată jucătorii după `scor_maxim`. Cerință nouă: un **clasament al săptămânii**, după cel mai bun scor al fiecărui jucător din ultimele 7 zile.
+**Enunț nou:** un joc păstrează `scor_maxim` pentru fiecare jucător; `scor nou(jucător, scor)` îl înlocuiește numai cu un scor mai mare. Clasamentul general îl folosește în ordine descrescătoare. Se cere **și un clasament al ultimelor 7 zile**: în ziua z, cel mai bun scor din zilele z − 6, …, z. Clasamentul general se păstrează.
 
-1. Ce reguli reconstruiți și ce scenarii de păstrare scrieți înainte de orice schimbare?
-2. Un coleg propune două câmpuri, `scor_saptamana` și ziua lui: un scor mai mare îl înlocuiește, iar după 7 zile îl înlocuiește următorul scor primit. Scrieți un scenariu pe care propunerea îl greșește. Ce decizie anterioară trebuie revizuită?
-3. Ce puneți în istoricul unui jucător care are azi `scor_maxim` 9000? Ce arată clasamentul săptămânii în prima zi?
+1. Dați un scenariu în care noul scor schimbă numai unul dintre clasamente. Ce verificăm pentru cel general?
+2. Un coleg păstrează numai `scor_saptamana` și ziua lui: reține scorurile mai mari, iar după 7 zile înlocuiește maximul expirat cu următorul scor primit. Construiți un contraexemplu. Ce se întâmplă dacă nu mai sosește niciun scor?
+3. La migrare găsim numai `scor_maxim = 9000`. Ce păstrăm și ce rămâne necunoscut? Propuneți o regulă pentru lansarea noului clasament, care să poată fi explicată jucătorilor.
 
 ::: notes
-1: scorul maxim nu scade niciodată; un scor mai mic nu schimbă nimic; clasamentul general rămâne același după schimbare (scenariu de păstrare). 2: scoruri de 9000 (ziua 1), 7000 (ziua 5), 6000 (ziua 9): în ziua 10, cel mai bun scor din ultimele 7 zile este 7000; propunerea are 6000, fiindcă 7000 a fost ignorat cât timp 9000 nu expirase. Este S5 în alt domeniu. Decizia de revizuit: „păstrăm numai maximul”. 3: nu știm când a fost obținut scorul; dacă îl punem în ziua de azi, toți jucătorii vechi conduc clasamentul săptămânii cu scoruri care pot fi de acum doi ani. Variante cinstite: istoricul începe gol și clasamentul săptămânii pornește de la zero, anunțat jucătorilor; hotărăște cine răspunde de joc.
+1: Ana are maximul general 9000 din ziua 1 și 4000 din ziua 8; Bogdan are 7000 din ziua 8. În ziua 10, Ana obține 8000: îl depășește pe Bogdan în clasamentul ultimelor șapte zile, dar maximul ei general rămâne 9000 și ordinea clasamentului general se păstrează. Acesta este un scenariu concret de păstrare, nu doar afirmația că maximul nu scade.
+
+2: 9000 în ziua 1, 7000 în ziua 5, 6000 în ziua 9. În ziua 10, fereastra 4–10 cere 7000, însă propunerea a pierdut acel scor și reține 6000. Fără un scor nou, maximul expirat rămâne afișat; în ziua 16 niciunul dintre aceste scoruri nu mai aparține ferestrei. Trebuie revizuită decizia de a păstra numai maximul pentru calculul nou. Spre deosebire de C1 (preț de referință), aici fereastra se deplasează la fiecare zi: schimbarea rezultatului fără un scor nou poate fi corectă. Nu transferăm mecanic proprietatea din S7 (a doua zi).
+
+3: păstrăm 9000 în clasamentul general; nu inventăm o zi și nu resetăm recordul. O propunere pentru beneficiar: noul clasament ia în calcul numai sesiunile înregistrate de la lansare, lucru anunțat explicit; cei fără sesiuni nu apar încă. Aceasta este o regulă tranzitorie, nu reconstrucția ultimelor șapte zile. Un clasament gol nu înseamnă scor zero. O altă variantă este amânarea lansării până există șapte zile complete de înregistrări.
 
 **Organizare:** studiu individual; dacă rămâne timp, discutăm întrebarea 3. []{.pace dur=0}
 :::
