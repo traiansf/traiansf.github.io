@@ -53,11 +53,11 @@ Sistemul nu înregistrează ziua din care se aplică un preț și nici prețuril
 
 ## Zilele
 
-Numărăm zilele de la 1 noiembrie 2026: ziua 1 este 1 noiembrie, ziua 31 este 1 decembrie, ziua 40 este 10 decembrie, ziua 42 este 12 decembrie (încep reducerile de iarnă), iar ziua 56 este 26 decembrie. Un produs primește cel mult un preț nou pe zi.
+Numărăm zilele de la 1 noiembrie 2026: ziua 1 este 1 noiembrie, ziua 31 este 1 decembrie, ziua 40 este 10 decembrie, ziua 42 este 12 decembrie (încep reducerile de iarnă), iar ziua 56 este 26 decembrie. Numărul zilei este o simplificare a exemplului: un program real ar păstra data, iar diferența a două date dă același număr de zile (de la 1 la 12 decembrie, 11 zile, ca 42 − 31); cu numere, fereastra de 30 de zile se calculează printr-o scădere, fără aritmetică de calendar. Un produs primește cel mult un preț nou pe zi.
 
 ## Limitele modelului
 
-Operațiile au apeluri secvențiale. La `adaugă` codul este nou; la celelalte operații codul este cunoscut. Prețurile sunt numere întregi pozitive, iar fiecare preț nou diferă de cel înlocuit. Acestea sunt precondiții ale exemplului, nu verificări implementate de codul existent. Nu modelăm stocuri, plăți, reduceri individuale, corecții retroactive sau actualizări concurente. Pentru C1, schimbările se înregistrează în ordinea aplicării, în ziua aplicării; C2 este discutată separat. Citim un preț curent numai după prima observație cunoscută a produsului.
+Operațiile au apeluri secvențiale. `adaugă(cod, nume, preț)` primește codul unui produs care nu este încă în catalog; celelalte operații primesc codul unui produs din catalog. Prețurile sunt numere întregi pozitive, iar fiecare preț nou diferă de cel înlocuit. Acestea sunt precondiții ale exemplului, nu verificări implementate de codul existent. Nu modelăm stocuri, plăți, reduceri individuale, corecții retroactive sau actualizări concurente. Pentru C1, schimbările se înregistrează în ordinea aplicării, în ziua aplicării; C2 este discutată separat. Citim un preț curent numai după prima observație cunoscută a produsului.
 
 ## Schimbări
 

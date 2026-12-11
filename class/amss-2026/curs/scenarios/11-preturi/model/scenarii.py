@@ -137,6 +137,22 @@ v2.nume['K7'] = date['K7']['nume']
 v2.istoric['K7'] = [(ADAUGAT, 380), (25, 400), (31, 500), (42, 360)]
 print('istoricul adevărat ar da:', v2.eticheta('K7', 42))
 
+print()
+print('=== Prețul de referință după migrarea M1 (istoricul începe în ziua 40)')
+for cod in ['K7', 'M2', 'V5']:
+    v2.nume[cod] = date[cod]['nume']
+    v2.istoric[cod] = [(40, date[cod]['pret'])]
+v2.stabileste_pretul('K7', 360, 42)
+v2.stabileste_pretul('M2', 100, 70)
+print('K7, 360 lei din ziua 42; ziua 42:', v2.eticheta('K7', 42))
+print('K7, ziua 75 (fereastra 12-41 rămâne neacoperită):', v2.eticheta('K7', 75))
+print('V5, fără preț nou; ziua 42:', v2.eticheta('V5', 42))
+print('M2, 100 lei din ziua 70 (fereastra 40-69); ziua 70:', v2.eticheta('M2', 70))
+print('M2, minimul din ce avem, 100 lei din ziua 70:', v2.eticheta('M2', 70, True))
+assert v2.eticheta('K7', 42) == 'Tastatură K7: 360 lei'
+assert v2.eticheta('V5', 42) == 'Placă video V5: 2400 lei'
+assert v2.eticheta('M2', 70) == 'Mouse M2: 100 lei (redus de la 120 lei, -17%)'
+
 # Verificări ale rezultatelor din enunț și ale limitelor temporale discutate.
 # Păstrăm V1 greșită: ea este contraexemplul didactic, nu soluția de reparat.
 ASTEPTATE = [

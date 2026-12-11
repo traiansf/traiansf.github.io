@@ -1,6 +1,6 @@
 # Raționament de referință — prețurile magazinului
 
-Material de pregătire pentru [enunț](brief.md), construit didactic. Etichetele sunt din rularea efectivă a [`model/scenarii.py`](model/scenarii.py) (reluată la 10 decembrie 2026, Python 3.10.11), păstrate în [`model/rezultate.txt`](model/rezultate.txt).
+Material de pregătire pentru [enunț](brief.md), construit didactic. Etichetele sunt din rularea efectivă a [`model/scenarii.py`](model/scenarii.py) (reluată la 11 decembrie 2026, Python 3.12.3, după adăugarea secțiunii despre prețul de referință după migrare; restul ieșirii a rămas identic), păstrate în [`model/rezultate.txt`](model/rezultate.txt).
 
 ## Ce face sistemul azi
 
@@ -52,7 +52,7 @@ Două istorii compatibile cu fișierul: relatarea inițială (400 lei din septem
 
 M1 înregistrează corect observația din ziua 40; greșeala este tratarea istoricului parțial drept istoric complet când calculăm minimul. M2 inventează ziua 10 și presupune că nu lipsește niciun preț relevant. Alte surse pot completa datele, dar comenzile arată prețuri plătite doar în anumite momente, iar copiile de siguranță pot omite schimbări: verificăm acoperirea întregii ferestre, nu doar existența unor documente.
 
-Fără istoric verificat, propunem preț de referință necunoscut și numai prețul curent pe etichetă. Proprietarul hotărăște dacă amână anunțul reducerii sau investește în recuperarea datelor; nu poate transforma o zi presupusă într-un fapt. Pentru K7 la 360 lei, fereastra 12–41 rămâne neacoperită oricât am aștepta. Cu înregistrare continuă din ziua 40, un preț nou aplicat din ziua 70 are fereastra completă (40–69). Pe slide, etichetele omit numele produsului.
+Fără istoric verificat, propunem preț de referință necunoscut și numai prețul curent pe etichetă. Proprietarul hotărăște dacă amână anunțul reducerii sau investește în recuperarea datelor; nu poate transforma o zi presupusă într-un fapt. Pentru K7 la 360 lei, fereastra 12–41 rămâne neacoperită oricât am aștepta. Cu înregistrare continuă din ziua 40, un preț nou aplicat din ziua 70 are fereastra completă (40–69). După migrarea M1, K7 la 360 lei din ziua 42 și V5 fără preț nou au referința necunoscută și etichete fără reducere (V5 pierde eticheta `redus de la 2600 lei, -8%`), iar M2 la 100 lei din ziua 70 are `redus de la 120 lei, -17%`. Minimul zilelor cunoscute ar da pentru K7 `redus de la 500 lei, -28%`, mai mult decât reducerea față de minimul real din relatarea proprietarului: o încălcare a regulii din omisiune. Pe slide, etichetele omit numele produsului.
 
 ## Schimbarea, în pași
 
@@ -62,7 +62,7 @@ Fără istoric verificat, propunem preț de referință necunoscut și numai pre
 4. B: `etichetă` compară cu prețul de referință, cu regula convenită pentru istoricul incomplet.
 5. A: `preț curent` citește istoricul; eliminăm câmpurile vechi și scrierile în ele.
 
-O ordine posibilă: C, E, D, B, A. Dependențe: C înainte de A, ca să nu se defecteze coșul; E și D înainte de B, ca istoricul folosit de etichetă să fie alimentat; B înainte de A, ca eticheta să nu mai citească `pret_vechi`. La E, dacă istoricul lipsește, îl începem cu noul preț și ziua reală a schimbării; nu atribuim o zi prețului înlocuit. D păstrează înregistrările deja existente și inițializează doar istoriile care lipsesc. Migrarea se face între apeluri, fără actualizări concurente. Nu demonstrăm aici o migrare fără întreruperi într-un sistem distribuit.
+O ordine posibilă: C, E, D, B, A (sau E, D, C, B, A: C trebuie doar să preceadă A). Dependențe: C înainte de A, ca să nu se defecteze coșul; E și D înainte de B, ca istoricul folosit de etichetă să fie alimentat; E și D împreună, fără schimbări de preț între ele (cu D întâi, o schimbare făcută înaintea lui E ar lipsi din istoric; cu E întâi, E ar începe istoria cu noul preț, iar D nu ar mai adăuga prețul observat la migrare); B înainte de A, ca eticheta să nu mai citească `pret_vechi`. E scrie în istoric cu ziua reală a schimbării; D nu atribuie o zi prețului înlocuit. Migrarea se face între apeluri, fără actualizări concurente. Nu demonstrăm aici o migrare fără întreruperi într-un sistem distribuit.
 
 La A verificăm atât egalitatea prețului din câmp cu cel aplicabil din istoric, cât și absența altor cititori sau scriitori ai câmpurilor vechi, inclusiv încărcarea/salvarea fișierului. Eliminăm și scrierea dublă din E. C și A sunt refactorizări raportate la comportamentul convenit; E și D pregătesc datele. B schimbă comportamentul: S4 (scumpire, apoi reducere) trece de la -28% la -10% cu istoric complet; pentru date migrate incomplete nu mai anunțăm o reducere nejustificată. Aceasta poate elimina și eticheta veche a plăcii video V5, deci trebuie convenită explicit cu proprietarul. S3 (reducere, istoric complet) rămâne la -20%, iar S8 (coș actualizat) la 620 lei înaintea schimbării de preț și 480 lei după ea. Verificăm rezultatele așteptate pentru etapa curentă; nu cerem lui S4 rezultatul final înainte de B.
 

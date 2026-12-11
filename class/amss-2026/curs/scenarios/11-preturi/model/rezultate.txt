@@ -59,4 +59,11 @@ minimul din ce avem:                                  Tastatură K7: 360 lei (re
     380 lei până în ziua 24, 400 lei din ziua 25, 500 lei din ziua 31
 istoricul adevărat ar da: Tastatură K7: 360 lei (redus de la 380 lei, -5%)
 
+=== Prețul de referință după migrarea M1 (istoricul începe în ziua 40)
+K7, 360 lei din ziua 42; ziua 42: Tastatură K7: 360 lei
+K7, ziua 75 (fereastra 12-41 rămâne neacoperită): Tastatură K7: 360 lei
+V5, fără preț nou; ziua 42: Placă video V5: 2400 lei
+M2, 100 lei din ziua 70 (fereastra 40-69); ziua 70: Mouse M2: 100 lei (redus de la 120 lei, -17%)
+M2, minimul din ce avem, 100 lei din ziua 70: Mouse M2: 100 lei (redus de la 120 lei, -17%)
+
 Verificări: S1–S5, S7, S8, limitele ferestrei și istoricul incomplet — OK.

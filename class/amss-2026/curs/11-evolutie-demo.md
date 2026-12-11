@@ -1,6 +1,6 @@
 # Cursul 11 — ghid de predare
 
-[Prezentarea](11-evolutie.md) are **24 de slide-uri cu copertă**, dintre care unul pentru studiu individual (transferul), și un parcurs planificat de **94 de minute din 100**. [Enunțul](scenarios/11-preturi/brief.md), [referința](scenarios/11-preturi/reference.md) și [programele](scenarios/11-preturi/model/) (sistemul existent, V1, V2) cu [ieșirile înregistrate](scenarios/11-preturi/model/rezultate.txt) fixează regulile și răspunsurile. Toate datele folosite la curs apar pe slide-uri; nu sunt necesare calculatoare sau fișe pentru studenți și nu se rulează nimic în timpul cursului. Cursurile 11 și 12 sunt ultimele dinaintea vacanței de iarnă; exemplul acestui curs îl constituie reducerile de iarnă ale unui magazin online de componente.
+[Prezentarea](11-evolutie.md) are **28 de slide-uri cu copertă**, dintre care unul pentru studiu individual (transferul), și un parcurs planificat de **96 de minute din 100**. [Enunțul](scenarios/11-preturi/brief.md), [referința](scenarios/11-preturi/reference.md) și [programele](scenarios/11-preturi/model/) (sistemul existent, V1, V2) cu [ieșirile înregistrate](scenarios/11-preturi/model/rezultate.txt) fixează regulile și răspunsurile. Toate datele folosite la curs apar pe slide-uri; nu sunt necesare calculatoare sau fișe pentru studenți și nu se rulează nimic în timpul cursului. Cursurile 11 și 12 sunt ultimele dinaintea vacanței de iarnă; exemplul acestui curs îl constituie reducerile de iarnă ale unui magazin online de componente.
 
 ## Parcurs
 
@@ -8,11 +8,11 @@
 |---|---|
 | 0–16 | Orientare, citatul, întrebarea deschisă „Nu l-am scris eu” (5), eticheta tastaturii K7 (5), cele patru întrebări ale evoluției unui sistem existent (4). |
 | 16–38 | Regulile citite din cod (6), ce spun în plus datele, etichetele și coșul (6), regulile reconstruite și cerința C1 (4), scenariile de păstrare S1–S3, schimbarea cerută în S4 și construirea scenariului S8 pentru coș (6). |
-| 38–72 | V1, urmărită pe S5 (9), V2 și contractul cerut de coș (6), varianta cu istoric și câmp păstrat, cu invariantul ei (6), două istorii compatibile cu același fișier și migrarea M1/M2 (8), dependențele celor cinci pași (5). |
-| 72–94 | Lecția AI: cererea și predicția (4), funcția propusă, urmărită pe S3 și S4 (6), rulările pe scenarii și migrarea (4), cererea cu scenarii și eticheta din S3 în ziua 43 (5), decizia (3). |
-| 94–100 | Rezervă. Dacă rămâne timp: întrebarea 3 a transferului. |
+| 38–74 | V1: o părere despre cod, apoi, după pauză, urmărirea pe S5 (9), V2 și contractul cerut de coș (6), varianta cu istoric și câmp păstrat, cu invariantul ei (6), două istorii compatibile cu același fișier și migrarea M1/M2 (5), prețul de referință după migrare: nicio reducere anunțată până la ziua 70 (5), dependențele celor cinci pași (3), apoi diagrama dependențelor, ca soluție posibilă (2). |
+| 74–96 | Lecția AI: cererea și predicția (3), funcția propusă, urmărită pe S3 și S4 (5), rezultatele celor șase rulări pe scenarii (3), ziua inventată de migrare (3), cererea cu scenarii (3), eticheta din S3 citită în ziua 43 (3), decizia (2). |
+| 96–100 | Rezervă. Dacă rămâne timp: întrebarea 3 a transferului. |
 
-Cursul are 17 slide-uri de conținut în plan și 6 minute de rezervă. Dacă rămâneți în urmă, scurtați tabelul rulărilor AI la rularea 01 și una cu scenarii; păstrați întrebarea despre eticheta citită a doua zi. La contractul lui `preț curent`, acceptați o formulare orală în două propoziții. Nu eliminați urmărirea lui V1, exercițiul despre migrare sau dependențele dintre pași: ele susțin lecția despre evoluție, dincolo de calculul reducerii.
+Cursul are 21 de slide-uri de conținut în plan și 4 minute de rezervă. Dacă rămâneți în urmă, spuneți concluzia de pe „Migrarea: ziua inventată” într-o propoziție (două greșeli se ascund una pe alta) și treceți mai departe; păstrați întrebarea despre eticheta citită a doua zi. La contractul lui `preț curent`, acceptați o formulare orală în două propoziții. Nu eliminați urmărirea lui V1, exercițiul despre migrare sau dependențele dintre pași: ele susțin lecția despre evoluție, dincolo de calculul reducerii.
 
 ## Distincțiile importante
 
@@ -26,9 +26,9 @@ Cursul are 17 slide-uri de conținut în plan și 6 minute de rezervă. Dacă r�
 
 **Migrarea distinge observația de presupunere:** M1 observă corect 500 lei în ziua 40; eroarea este calcularea referinței ca și cum acele date ar acoperi întreaga fereastră. M2 inventează date. Studenții construiesc două istorii compatibile cu fișierul (-10% și -5%), fără a pretinde că ambele sunt compatibile cu relatarea inițială a proprietarului. Alte surse trebuie verificate pentru acoperire; câteva comenzi nu descriu toate prețurile aplicate. Proprietarul hotărăște recuperarea datelor ori amânarea anunțului reducerii, nu adevărul unor zile presupuse. Pentru prețul de 360 lei, fereastra 12–41 rămâne necunoscută; cu observații continue din ziua 40, un preț nou din ziua 70 are fereastra completă.
 
-**Pașii au dependențe și verificări proprii:** o ordine este C, E, D, B, A; C înainte de A, E și D înainte de B, B înainte de A. E actualizează atât adăugarea produselor, cât și schimbarea prețului; D păstrează datele deja înregistrate. Migrarea se face între apeluri, fără concurență. Înainte de A verificăm egalitatea reprezentărilor și toți cititorii/scriitorii, inclusiv persistența. C și A sunt refactorizări; B schimbă comportamentul și aplică regula despre necunoscut. Nu cerem rezultatul final al lui S4 înainte de B. Detaliile și răspunsurile sunt în referință și în notele slide-urilor.
+**Pașii au dependențe și verificări proprii:** o ordine este C, E, D, B, A; C înainte de A, E și D înainte de B, B înainte de A; E și D împreună, fără schimbări de preț între ele (în orice ordine separată se pierde ceva: schimbarea sau prețul observat la migrare). E actualizează atât adăugarea produselor, cât și schimbarea prețului. Migrarea se face între apeluri, fără concurență. Înainte de A verificăm egalitatea reprezentărilor și toți cititorii/scriitorii, inclusiv persistența. C și A sunt refactorizări; B schimbă comportamentul și aplică regula despre necunoscut. Nu cerem rezultatul final al lui S4 înainte de B. Detaliile și răspunsurile sunt în referință și în notele slide-urilor.
 
-**Exemple didactice:** programele sunt scrise de noi, cu rezultate reproduse la revizuirea din 10 decembrie 2026. C1 fixează o regulă simplificată inspirată din articolul 6a al Directivei 98/6/CE; sursa și limitele sunt în enunț. Capturile AI și prompturile din 8 decembrie rămân neschimbate.
+**Exemple didactice:** programele sunt scrise de noi, cu rezultate reproduse la revizuirea din 10 decembrie 2026; secțiunea despre prețul de referință după migrare a fost adăugată și rulată la 11 decembrie 2026. C1 fixează o regulă simplificată inspirată din articolul 6a al Directivei 98/6/CE; sursa și limitele sunt în enunț. Capturile AI și prompturile din 8 decembrie rămân neschimbate.
 
 ## Pregătirea AI și proveniența
 
