@@ -71,7 +71,7 @@ Individual, apoi discutăm: **respectă eticheta regula? Ce ar trebui să scrie?
 ::: notes
 Calculul este corect față de prețul înlocuit, 500 lei, dar nu respectă regula. Fereastra zilei 42 este 12–41: după relatarea proprietarului, 400 lei în zilele 12–30 și 500 lei în zilele 31–41, deci eticheta corectă este „redus de la 400 lei, -10%”. O scumpire chiar înaintea reducerii este exact ce vizează regula (legătura cu Black Friday). Ca să scrie eticheta, catalogul trebuie să știe prețurile aplicate în toată fereastra, cu zilele lor; verificăm în etapa următoare ce a fost înregistrat.
 
-Zilele ca numere sunt o alegere a exemplului: fereastra devine o scădere, fără aritmetică de calendar. Un program real păstrează data (`datetime.date`), iar diferența a două date dă același număr (de la 1 la 12 decembrie, 11 zile, ca 42 − 31). Zilele dinaintea lui 1 noiembrie au numere negative (programele pun primul preț, din septembrie, în ziua −60).
+Zilele ca numere sunt o alegere a exemplului: fereastra devine o scădere, fără aritmetică de calendar. Un program real păstrează data (`datetime.date`), iar diferența a două date dă același număr (de la 1 la 12 decembrie, 11 zile, ca 42 − 31). Zilele dinaintea lui 1 noiembrie au numere zero sau negative (programele pun primul preț, din septembrie, în ziua −60).
 
 Regula simplifică articolul 6a al Directivei 98/6/CE: exact 30 de zile, fără excepții și fără reduceri progresive. [Textul consolidat, articolul 6a](https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=celex%3A01998L0006-20220528), verificat la 10 decembrie 2026.
 
@@ -131,7 +131,7 @@ def eticheta(cod):
     return f"{p['nume']}: {pret} lei"
 ```
 
-Precondiții: `adaugă` primește codul unui produs care nu este în catalog; celelalte operații, codul unui produs din catalog. Prețurile sunt întregi pozitive și diferite de cele înlocuite.
+Precondiții: `adaugă` primește codul unui produs nou; celelalte operații, codul unui produs din catalog. Prețurile sunt numere întregi pozitive, diferite de cele înlocuite.
 
 **Scrieți regulile în propoziții. Ce se pierde la două schimbări de preț succesive?**
 
@@ -208,11 +208,11 @@ R1–R3 nu le-a scris nimeni: le-am reconstruit și le-am verificat pe date și 
 **Ce etichete păstrăm? Corectați S4.** Coșul adună prețurile curente: **construiți un scenariu cu produsele din S4 și S1, cu totalul în zilele 40 și 42.**
 
 ::: notes
-S1–S3 rămân la fel: sunt **scenariile de păstrare** (S2: referința 300 lei, prețul curent mai mare; S3: 500 lei în toată fereastra). S4 este schimbarea intenționată: în zilele 12–41 s-au aplicat 400 și 500 lei, deci `360 lei (redus de la 400 lei, -10%)`. Scenariile de păstrare se scriu acum, înaintea schimbării, și se rulează după fiecare pas; forma etichetei („lei”, „redus de la”, procentul întreg) și totalul coșului sunt și ele comportament de păstrat.
+Ziua 1 este 1 noiembrie, deci S4 este povestea lui K7. S1–S3 rămân la fel: sunt **scenariile de păstrare** (S2: referința 300 lei, prețul curent mai mare; S3: 500 lei în toată fereastra). S4 este schimbarea intenționată: în zilele 12–41 s-au aplicat 400 și 500 lei, deci `360 lei (redus de la 400 lei, -10%)`. Scenariile de păstrare se scriu acum, înaintea schimbării, și se rulează după fiecare pas; forma etichetei („lei”, „redus de la”, procentul întreg) și totalul coșului sunt și ele comportament de păstrat.
 
 Coșul (produsul din S4 este K7, cel din S1 este M2): 620 lei în ziua 40, 480 lei în ziua 42; este S8 (coș actualizat) din enunț. Scenariile verifică comportamentul convenit, nu echivalența pe toate intrările; S3 presupune istoric complet.
 
-**Sursă:** `model/scenarii.py`, rulat la 8 decembrie 2026, Python 3.10.11; `rezultate.txt`.
+**Sursă:** `model/scenarii.py`, rulat la 8 decembrie 2026 și reluat la 11 decembrie 2026, Python 3.12.3, cu aceeași ieșire; `rezultate.txt`.
 
 **Organizare:** 6 min: 3 individual, 3 discuție; ajungem la minutul 38. []{.pace dur=6}
 :::
@@ -255,11 +255,11 @@ def stabileste_pretul(cod, pret, azi):
 Individual, apoi discutăm: **urmăriți câmpurile: ce scrie eticheta în ziua 42 și ce cere C1?**
 
 ::: notes
-V1 pare plauzibilă, iar S1–S4 o confirmă; S5 o infirmă. Exemplu didactic. Înaintea pauzei, cereți o părere, fără un răspuns corect. Îndoiala bună: ce se întâmplă când minimul expiră? Cine propune un scenariu cu mai multe prețuri a ajuns deja la S5.
+V1 pare plauzibilă: trece S1–S4 (în ele niciun minim nu iese din fereastră); S5 o infirmă. Exemplu didactic. Înaintea pauzei, cereți o părere, fără un răspuns corect. Îndoiala bună: ce se întâmplă când minimul expiră? Cine propune un scenariu cu mai multe prețuri a ajuns deja la S5.
 
 Întrebați la final ce informație s-a pierdut. Urma pe S5: în ziua 10, `pret` 400 și minimul 300 (`ziua_minim` 10); în ziua 20, `pret` 450, minimul rămâne 300; în ziua 42 minimul a expirat (42 − 10 = 32) și îi ia locul prețul înlocuit acum, 450. Eticheta: `360 lei (redus de la 450 lei, -20%)`. C1 cere 400 lei (în zilele 12–41 s-au aplicat 400 și 450), deci -10%. V1 a uitat prețul de 400 lei. Un al doilea minim nu ajunge, un scenariu cu patru prețuri îl infirmă: cu un preț nou pe zi, minimul se recalculează din până la 30 de prețuri. Avem nevoie de informația din care se recalculează; în V2 alegem istoricul.
 
-**Sursă:** `model/v1.py` și `model/scenarii.py`, rulate la 8 decembrie 2026; urma câmpurilor este în `rezultate.txt`.
+**Sursă:** `model/v1.py` și `model/scenarii.py` (ieșirea înregistrată, reluată la 11 decembrie 2026); urma câmpurilor este în `rezultate.txt`.
 
 **Organizare:** 9 min: 2 pentru părerea despre cod, înaintea pauzei; 3 individual pe S5; 4 discuție. []{.pace dur=9}
 :::
@@ -283,7 +283,7 @@ Coșul citește câmpul `pret`. **Ce schimbăm în afara catalogului? Formulați
 ::: notes
 Revizuim pierderea prețurilor și a zilelor, nu doar un câmp; păstrarea câmpului alături de istoric este altă proiectare posibilă (slide-ul următor). Contractul lui `preț curent`: precondiție — cod cunoscut, `azi` este ziua curentă, prețul aplicabil este cunoscut; postcondiție — întoarce acel preț, fără modificarea datelor. Nu întoarce istoricul: apelantul nu are nevoie de reprezentare (cursurile 6 și 10). Apelanții furnizează ziua, inclusiv cei ai lui `stabilește prețul`. Se schimbă și citirea și scrierea fișierului; V1 și V2 sunt modele în memorie. Nu presupunem că orice revizuire costă mai mult decât orice modificare locală.
 
-**Sursă:** `model/v2.py` și `model/scenarii.py`, rulate la 8 decembrie 2026; `rezultate.txt`.
+**Sursă:** `model/v2.py` și `model/scenarii.py` (ieșirea înregistrată, reluată la 11 decembrie 2026); `rezultate.txt`.
 
 **Organizare:** 6 min: 2 individual, 4 discuție. []{.pace dur=6}
 :::
@@ -308,7 +308,7 @@ S5 infirmă V1; trecerea S1–S5 nu demonstrează singură corectitudinea lui V2
 
 Propunerea colegului poate respecta C1. Invariantul: după fiecare operație, `pret` este egal cu prețul aplicabil azi din istoric; catalogul îl menține, inclusiv la încărcarea datelor. Câștig: coșul rămâne neschimbat deocamdată. Cost: două reprezentări de sincronizat, iar dependența coșului de un câmp rămâne. Rulările AI 02, 04 și 05 au această structură.
 
-C2 rămâne o ipoteză (cursul 10): nu o implementăm pentru că ar fi posibilă. Dacă se confirmă, un preț viitor nu intră în coș înainte de termen, iar cu două reprezentări `pret` trebuie actualizat la sosirea zilei. O modificare locală ajunge când informația necesară există deja (de exemplu, pentru economia în lei), dar verificăm și responsabilitățile, dependențele și costurile.
+C2 rămâne o ipoteză (cursul 10): nu o implementăm pentru că ar fi posibilă. Dacă se confirmă, un preț viitor nu intră în coș înainte de termen, iar cu două reprezentări `pret` trebuie actualizat la sosirea zilei. C2 nu schimbă decizia: V2 poate reprezenta un preț viitor, iar varianta cu două reprezentări ar primi un cost în plus. O modificare locală ajunge când informația necesară există deja (de exemplu, pentru economia în lei), dar verificăm și responsabilitățile, dependențele și costurile.
 
 **Organizare:** 6 min: 2 individual, 4 discuție. []{.pace dur=6}
 :::
@@ -333,7 +333,7 @@ M1 înregistrează corect observația din ziua 40; greșeala este tratarea istor
 
 Ce facem fără istoric verificat discutăm pe slide-ul următor. Pe slide, etichetele omit numele produsului.
 
-**Sursă:** `model/scenarii.py`, rulat la 8 decembrie 2026; `rezultate.txt`, secțiunea despre K7.
+**Sursă:** `model/scenarii.py`, rulat la 8 decembrie 2026 și reluat la 11 decembrie 2026, Python 3.12.3, cu aceeași ieșire; `rezultate.txt`, secțiunea despre K7.
 
 **Organizare:** 5 min: 2 individual, 3 discuție. []{.pace dur=5}
 :::
@@ -347,17 +347,17 @@ Ce facem fără istoric verificat discutăm pe slide-ul următor. Pe slide, etic
 **Propunerea noastră:** dacă istoricul nu acoperă fiecare zi a ferestrei, prețul de referință este necunoscut, iar eticheta arată numai prețul curent.
 
 | Produs, la migrare: preț curent; preț vechi | Preț nou | Eticheta |
-|:--------------------------------------------------------|:---------------------|:------|
+|:--------------------------------------------------|:--------------------|:----------|
 | K7: 500 lei; 400 lei | 360 lei, din ziua 42 | ? |
 | V5: 2400 lei; 2600 lei (azi: „redus de la 2600 lei, -8%”) | niciunul | ? |
-| M2: 120 lei; niciunul | 100 lei, din ziua 70 | ? |
+| Mouse M2: 120 lei; niciunul | 100 lei, din ziua 70 | ? |
 
 Individual, apoi discutăm: **ce scrie fiecare etichetă? De ce nu luăm minimul zilelor cunoscute? Ce propunem proprietarului pentru reducerile de iarnă?**
 
 ::: notes
-K7: din fereastra 12–41 cunoaștem numai zilele 40–41, deci referința este necunoscută: `360 lei`, cât timp prețul rămâne 360 lei. V5: nu știm din ce zi se aplică 2400 lei, deci nici fereastra: `2400 lei`, fără reducerea anunțată azi. M2: fereastra 40–69 este acoperită (120 lei), deci `100 lei (redus de la 120 lei, -17%)`. După migrare nu anunțăm nicio reducere până nu avem 30 de zile de istoric: primul preț nou care poate face asta se aplică din ziua 70.
+K7: din fereastra 12–41 cunoaștem numai zilele 40–41, deci referința este necunoscută: `360 lei`, cât timp prețul rămâne 360 lei. V5: nu știm din ce zi se aplică 2400 lei, deci nici fereastra: `2400 lei`, fără reducerea anunțată azi. Mouse-ul M2: fereastra 40–69 este acoperită (120 lei), deci `100 lei (redus de la 120 lei, -17%)`. Mouse-ul M2 nu a avut alt preț, dar fișierul nu spune de când este în catalog; dacă proprietarul confirmă că are peste 30 de zile, referința lui este 120 lei și mai devreme: o sursă ieftină care completează datele. După migrare nu anunțăm nicio reducere până nu avem 30 de zile de istoric: primul preț nou care poate face asta se aplică din ziua 70 (9 ianuarie).
 
-Minimul zilelor cunoscute poate fi numai mai mare sau egal cu cel real: pentru K7 ar da -28%, față de minimul de 400 lei din relatarea proprietarului. Am anunța o reducere mai mare decât cea reală și am încălca regula din omisiune, fără să știm.
+Minimul zilelor cunoscute poate fi numai mai mare sau egal cu cel real: pentru K7 ar da -28%, față de minimul de 400 lei din relatarea proprietarului. Am anunța o reducere mai mare decât cea reală și am încălca regula prin omisiune, fără să știm.
 
 Proprietarul hotărăște: amână anunțurile pentru produsele migrate până la ziua 70 sau recuperează istoricul din alte surse care acoperă fiecare zi a ferestrei. Pierderea etichetei lui V5 se convine explicit cu el. Discutăm ce poate justifica sistemul, nu o interpretare juridică.
 
@@ -385,7 +385,7 @@ Proprietarul hotărăște: amână anunțurile pentru produsele migrate până l
 ::: notes
 E scrie în istoric și la `adaugă`, și la `stabilește prețul`, cu ziua reală; D nu atribuie o zi prețului vechi. E și D se fac împreună, între apeluri, fără schimbări de preț între ele (slide-ul următor). B schimbă comportamentul: S4 trece de la -28% la -10% cu istoric complet, iar produsele migrate (și V5) nu mai anunță reduceri nejustificate; S3 rămâne la -20%, S8 la 620 și 480 lei. După fiecare pas verificăm rezultatele așteptate pentru acel pas: nu cerem lui S4 rezultatul final înainte de B. La A eliminăm și scrierea dublă din E.
 
-**Organizare:** studenții propun o ordine și dependențe; soluția este pe slide-ul următor. 3 min: 1 individual, 2 discuție. []{.pace dur=3}
+**Organizare:** studenții propun o ordine și dependențe; soluția este pe slide-ul următor, unde continuă discuția. 3 min: 2 individual, 1 discuție. []{.pace dur=3}
 :::
 
 ---
@@ -396,9 +396,9 @@ E scrie în istoric și la `adaugă`, și la `stabilește prețul`, cu ziua real
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#F3F7F8","primaryTextColor":"#0A2145","primaryBorderColor":"#087373","lineColor":"#087373","fontFamily":"Arial","fontSize":"22px"},"themeCSS":".nodeLabel, .nodeLabel p {white-space: nowrap !important; max-width: none !important;}"}}%%
 flowchart LR
   accTitle: Dependențele dintre pașii schimbării
-  accDescr: C înainte de A; E și D, fără schimbări de preț între ele, înainte de B; B înainte de A. B este singurul pas care schimbă etichetele.
+  accDescr: C înainte de A; E și D, fără prețuri noi între ele, înainte de B; B înainte de A. B este singurul pas care schimbă etichetele.
   C["C: coșul citește prin preț curent"] --> A["A: câmpurile vechi dispar"]
-  subgraph DE["fără schimbări de preț între ele"]
+  subgraph DE["fără prețuri noi între ele"]
     direction TB
     E["E: prețurile noi intră și în istoric"]
     D["D: istoricul produselor existente"]
@@ -410,12 +410,12 @@ flowchart LR
   class B schimbare
 ```
 
-Săgeata X → Y înseamnă „X înaintea lui Y”. **C → A:** coșul nu mai citește `pret` când câmpul dispare. **E, D → B:** eticheta citește un istoric alimentat. **B → A:** eticheta nu mai citește `pret_vechi`. **E și D**, fără nicio schimbare de preț între ele: cu D întâi, schimbarea ar lipsi din istoric; cu E întâi, ar lipsi prețul observat la migrare.
+Săgeata X → Y înseamnă „X înaintea lui Y”. **C → A:** coșul nu mai citește `pret` când câmpul dispare. **E, D → B:** eticheta citește un istoric alimentat. **B → A:** eticheta nu mai citește `pret_vechi`. **E și D**, fără niciun preț nou între ele: cu D întâi, prețul nou ar lipsi din istoric; cu E întâi, ar lipsi prețul observat la migrare.
 
-O ordine: C, apoi E și D, apoi B și A. **B** este singurul pas care schimbă intenționat etichetele; C și A sunt refactorizări; E și D pregătesc datele. Înaintea lui A verificăm că `pret` este egal cu prețul din istoric și că nimeni nu mai folosește câmpurile vechi.
+O ordine: C; E și D împreună; B; A. **B** este singurul pas care schimbă intenționat etichetele; C și A sunt refactorizări; E și D pregătesc datele. Înaintea lui A verificăm că `pret` este egal cu prețul din istoric și că nimeni nu mai folosește câmpurile vechi.
 
 ::: notes
-Este o soluție posibilă, nu singura: orice ordine care respectă săgețile, cu E și D ca un singur pas, este bună, iar C se poate face oricând înaintea lui A. Între E și D nu există o ordine sigură dacă prețurile se schimbă între ele: cu D întâi, o schimbare făcută înaintea lui E ajunge numai în câmpuri; cu E întâi, E începe istoria cu noul preț, iar D nu mai adaugă prețul observat la migrare (ziua 40). De aceea le facem împreună, ca un singur pas de trecere, între apeluri: astfel rămâne adevărat că sistemul poate fi folosit după fiecare pas. După fiecare pas rulăm scenariile de păstrare (S1–S3, S7, S8); S4 trece de la -28% la -10% numai la B. Diagrama este o schiță de dependențe, ca în cursul 10, nu UML.
+Este o soluție posibilă, nu singura: orice ordine care respectă săgețile, cu E și D ca un singur pas, este bună, iar C se poate face oricând înaintea lui A. Cele două ordini nu pierd la fel: cu D întâi, un preț nou stabilit înaintea lui E ajunge numai în câmpuri, iar istoricul le contrazice (o greșeală); cu E întâi, istoricul acelui produs începe cu noul preț, fără prețul observat la migrare: nu este greșit, dar referința rămâne necunoscută mai mult timp. Le facem împreună, ca un singur pas, între apeluri, ca să nu pierdem nimic; sistemul rămâne utilizabil după fiecare pas. După fiecare pas rulăm scenariile de păstrare (S1–S3, S7, S8); S4 trece de la -28% la -10% numai la B. Diagrama este o schiță, nu UML; săgeata arată ordinea, nu „folosește” din cursul 10: aici Y depinde de X.
 
 **Organizare:** arătați slide-ul după discuția pe slide-ul anterior. 2 min; ajungem la minutul 74. []{.pace dur=2}
 :::
@@ -490,21 +490,18 @@ Funcția caută prețurile stabilite în fereastră, nu pe cele aplicate. S3: î
 
 # Ce am rulat înainte de curs
 
-Am trimis aceeași cerere unui asistent AI de șase ori, în sesiuni noi, și **am rulat noi programele propuse** pe scenariile enunțului: primul preț pus de noi în ziua 1, eticheta citită în ziua 42. **C1 (preț de referință):** reducerea se anunță numai sub minimul prețurilor aplicate în cele 30 de zile dinaintea prețului curent.
+Aceeași cerere, trimisă de șase ori unui asistent AI; **programele propuse le-am rulat noi**. Coloanele 01–06: reducerea anunțată în ziua 42 („fără”: numai prețul). **C1 (preț de referință)** cere minimul prețurilor aplicate în cele 30 de zile dinaintea prețului curent.
 
 | Scenariu: prețurile (lei) | C1 cere | 01–04 | 05 | 06 |
-|:----------------------------------------------------------------------|:------------------|:------|:------|:------|
-| S1 (un singur preț): 120 · S2 (scumpire): 300, din ziua 20 320 | fără reducere | fără | fără | fără |
-| S3 (reducere): 500, din ziua 42 400 | -20% (de păstrat) | fără | fără | -20% |
-| S4 (scumpire, apoi reducere): 400, din ziua 31 500, din ziua 42 360 | -10% (schimbarea) | -28% | fără | -28% |
-| S5 (trei prețuri): 300, din ziua 10 400, din ziua 20 450, din ziua 42 360 | -10% | -20% | fără | -20% |
+|:------------------------------------------------------|:--------|:-------|:-------|:-------|
+| S1 (un singur preț): 120 · S2 (scumpire): 300; din ziua 20: 320 | fără | fără | fără | fără |
+| S3 (reducere): 500; din ziua 42: 400 | -20% | fără | fără | -20% |
+| S4 (scumpire, apoi reducere): 400; din ziua 31: 500; din ziua 42: 360 | -10% | -28% | fără | -28% |
 
-Coloanele 01–06: reducerea anunțată de fiecare rulare; „fără”: eticheta arată numai prețul.
-
-Individual, apoi discutăm: **ce comportament de păstrat s-a pierdut? Ce schimbare cerută nu s-a făcut? Ce ar fi spus cine încerca programele numai pe S1 și S2?**
+Individual, apoi discutăm: **ce comportament de păstrat s-a pierdut? Ce schimbare lipsește?**
 
 ::: notes
-S3 este un scenariu de păstrare: reducerea de 20% trebuie să rămână. Se pierde în cinci rulări din șase: funcția rulării 01, de pe slide-ul anterior, nu găsește nicio înregistrare care să înceapă în zilele 12–41 și întoarce prețul curent. S4 este motivul schimbării (-28% trebuia să devină -10%) și nu este respectat în nicio rulare. S5 iese greșit acolo unde S4 iese greșit: 400 lei se aplica în fereastră, dar fusese stabilit în ziua 10. Rularea 05 nu mai anunță nicio reducere, niciodată: caută minimul pornind de la prețul curent. Pe S1 și S2 toate rulările par corecte: cine încerca numai acolo ar fi spus „am testat, merge” (cursul 9). Rularea 06 păstrează S3, dar coșul ei adună prețurile din ziua 40, oricând ar fi întrebat (620 lei și în ziua 42, în loc de 480).
+Primul preț al fiecărui scenariu este pus în ziua 1. S3 este un scenariu de păstrare: reducerea de 20% trebuie să rămână. Se pierde în cinci rulări din șase: funcția rulării 01, de pe slide-ul anterior, nu găsește nicio înregistrare care să înceapă în zilele 12–41 și întoarce prețul curent. S4 este motivul schimbării (-28% trebuia să devină -10%) și nu este respectat în nicio rulare. S5 (trei prețuri: 300; din ziua 10: 400; din ziua 20: 450; din ziua 42: 360), care nu este pe slide, iese greșit acolo unde S4 iese greșit (-20% în loc de -10%): 400 lei se aplica în fereastră, dar fusese stabilit în ziua 10. Rularea 05 nu mai anunță nicio reducere, niciodată: caută minimul pornind de la prețul curent. Întrebați și ce ar fi spus cine încerca programele numai pe S1 și S2: toate par corecte acolo, deci „am testat, merge” (cursul 9). Rularea 06 păstrează S3, dar coșul ei adună prețurile din ziua 40, oricând ar fi întrebat (620 lei și în ziua 42, în loc de 480).
 
 **Sursă:** `verificare.py` și `verificare.txt`, arhiva `11-preturi/captures/2026-12-08`, rulate la 8 decembrie 2026, Python 3.10.11. Verificarea dă fiecărui program ziua pe calea lui (parametru, variabilă a modulului sau data calculatorului).
 
@@ -515,19 +512,17 @@ S3 este un scenariu de păstrare: reducerea de 20% trebuie să rămână. Se pie
 
 # Migrarea: ziua inventată
 
-Fișierul are pentru K7 prețul 500 lei și prețul vechi 400 lei, fără zile. **Toate cele șase scripturi `migrare.py` propuse de asistentul AI dau prețului vechi o zi** care nu este în enunț: ziua 39 (rulările 01–05) sau 35 (rularea 06).
+În fișier, K7 are prețul 500 lei și prețul vechi 400 lei, fără zile. **Toate cele șase scripturi `migrare.py` propuse de asistentul AI dau prețului vechi o zi** care nu este în enunț: ziua 39 (rulările 01–05) sau 35 (rularea 06). Apoi K7 primește 360 lei din ziua 42. **C1 (preț de referință)** cere minimul prețurilor **aplicate** în zilele 12–41; funcția rulării 01 îl caută numai printre înregistrările care **încep** în aceste zile.
 
-Apoi K7 primește 360 lei din ziua 42. Funcția rulării 01 caută cel mai mic preț dintre înregistrările care **încep** în zilele 12–41; dacă nu găsește niciuna, ia prețul curent.
-
-| Istoricul (lei, din ziua) | Încep în 12–41 | Rularea 01 | Justificat de date |
+| Istoricul (ziua, lei) | Încep în 12–41 | Rularea 01 | Justificat de date |
 |:----------------------------------------------|:----------|:----------|:----------------------------|
-| K7 migrat: 400 din 39, 500 din 40, 360 din 42 | 400, 500 | -10% | fără reducere (12–39 neacoperite) |
-| S4 (scumpire, apoi reducere): 400 din 1, 500 din 31, 360 din 42 | 500 | -28% | -10%, după C1 |
+| K7 migrat: (39, 400), (40, 500), (42, 360) | 400, 500 | -10% | fără reducere (12–39 neacoperite) |
+| S4 (scumpire, apoi reducere): (1, 400), (31, 500), (42, 360) | 500 | -28% | -10%, după C1 |
 
 Individual, apoi discutăm: **de ce iese K7 cum se așteaptă proprietarul, iar S4 greșit?**
 
 ::: notes
-Întrebați și ce ar fi conchis cine încerca programul numai pe K7. Ziua inventată, 39, pune înregistrarea de 400 lei în fereastră, unde funcția o găsește; în S4, aceeași înregistrare este din ziua 1, deci funcția nu o vede. Două greșeli se ascund una pe alta: pe produsul real, programul pare să respecte C1, iar cine încerca numai pe K7 ar fi spus că merge. Rezultatul -10% coincide cu relatarea proprietarului, dar nu îl justifică nimic din fișier: cu propunerea noastră (referință necunoscută cât timp istoricul nu acoperă fereastra), eticheta corectă este `360 lei`, fără reducere. Numai rulările 05 și 06 spun în „Ce am schimbat” că au presupus o zi; rulările 01–04 nu o pomenesc.
+Ziua inventată, 39, pune înregistrarea de 400 lei în fereastră, unde funcția o găsește; în S4, aceeași înregistrare este din ziua 1, deci funcția nu o vede. Două greșeli se ascund una pe alta: pe produsul real, programul pare să respecte C1. Întrebați ce ar fi conchis cine încerca programul numai pe K7: că merge. Rezultatul -10% coincide cu relatarea proprietarului, dar nu îl justifică nimic din fișier: cu propunerea noastră (referință necunoscută cât timp istoricul nu acoperă fereastra), eticheta corectă este `360 lei`, fără reducere. Numai rulările 05 și 06 spun în „Ce am schimbat” că au presupus o zi; rulările 01–04 nu o pomenesc.
 
 **Sursă:** `verificare.txt`, aceeași arhivă; istoricul migrat al lui K7, rulările 01–06.
 
@@ -538,17 +533,17 @@ Individual, apoi discutăm: **de ce iese K7 cum se așteaptă proprietarul, iar 
 
 # A doua cerere: cu scenariile
 
-Am adăugat cererii către asistentul AI scenariile **S1 (un singur preț), S2 (scumpire), S3 (reducere) și S4 (scumpire, apoi reducere), cu etichetele cerute** (fără reducere, fără, -20%, -10%), și propoziția „Nu știm din ce zi se aplică prețurile din `produse.json`.” Fără S5 (trei prețuri).
+Am adăugat cererii către asistentul AI scenariile **S1 (un singur preț), S2 (scumpire), S3 (reducere) și S4 (scumpire, apoi reducere), cu etichetele cerute**, și propoziția „Nu știm din ce zi se aplică prețurile din `produse.json`.” Fără S5 (trei prețuri). **Prima cerere:** S3 pierdut în cinci rulări din șase; S4 și S5 greșite și zile inventate în toate.
 
-| Rulare | S1–S4, trimise în cerere | S5, netrimis | K7 migrat (lei, din ziua) |
+| Rularea | S1–S4 (cerute: fără, fără, -20%, -10%) | S5, netrimis | K7 migrat (ziua, lei) |
 |:---------|:------------------------------------------|:---------------|:--------------------------------------|
-| 01, 03 | toate corecte | -10%, corect | 01: 500 din 1, fără prețul vechi; 03: 400 din 1, 500 din 20 |
-| 02 | S2: „redus de la 300 lei, -\-7%”; S3, S4: fără reducere | fără | 400 din 1, 500 din 40 |
+| 01, 03 | toate corecte | -10%, corect | 01: (1, 500), fără prețul vechi; 03: (1, 400), (20, 500) |
+| 02 | S2: „redus de la 300 lei, -\-7%”; S3, S4: fără reducere | fără | (1, 400), (40, 500) |
 
 Individual, apoi discutăm: **ce au schimbat scenariile din cerere și ce nu?**
 
 ::: notes
-Trei rulări noi, în sesiuni noi, verificate la fel. Au schimbat calculul: rulările 01 și 03 caută acum prețurile aplicate în fereastră, nu numai pe cele stabilite în ea, și trec inclusiv S5, pe care nu l-au primit. Rularea 02 are comparația inversată: în S2 anunță scumpirea ca reducere și contrazice trei dintre cele patru scenarii primite: scenariile din cerere nu le rulează nimeni în locul nostru (întrebați cine verifică rularea 02). Nu au schimbat istoria inventată: toate trei aleg zile, deși cererea spune că nu le știm; rularea 01 renunță chiar la prețul vechi. Cu istoricul ei, K7 la 360 lei din ziua 42 primește „redus de la 500 lei, -28%”: scenariile sunt respectate, iar produsul real iese greșit. „--7%” este scris exact așa de programul rulării 02. Rularea 03 scrie datele migrate într-un fișier nou, `produse_nou.json`.
+Trei rulări noi, în sesiuni noi, verificate la fel. Au schimbat calculul: rulările 01 și 03 caută acum prețurile aplicate în fereastră, nu numai pe cele stabilite în ea, și trec inclusiv S5, pe care nu l-au primit. Rularea 02 are comparația inversată: în S2 anunță scumpirea ca reducere și contrazice trei dintre cele patru scenarii primite: scenariile din cerere nu le rulează nimeni în locul nostru (întrebați cine verifică rularea 02). Nu au schimbat istoria inventată: toate trei aleg zile, deși cererea spune că nu le știm; rularea 01 renunță chiar la prețul vechi. Cu istoricul ei, K7 la 360 lei din ziua 42 primește „redus de la 500 lei, -28%”: scenariile sunt respectate, iar produsul real iese greșit. „-\-7%” este scris exact așa de programul rulării 02. Rularea 03 scrie datele migrate într-un fișier nou, `produse_nou.json`.
 
 **Sursă:** `schimbare-scenarii-prompt.md`, `haiku45-schimbare-scenarii-01`–`03` și `verificare.txt`, aceeași arhivă.
 
@@ -563,12 +558,12 @@ Rulările 01 și 03 ale asistentului AI, cu scenarii, caută prețurile **aplica
 
 **S3 (reducere):** 500 lei din ziua 1; 400 lei din ziua 42.
 
-| Citim eticheta în | Fereastra rulării 01 | Fereastra din C1 | Eticheta rulării 01 | Eticheta cerută |
-|:---------|:-----------|:-----------|:-------------|:-------------|
+| Citim în | Fereastra rulării 01 | Fereastra din C1 | Eticheta rulării 01 | Eticheta cerută |
+|:----------|:--------------------|:-----------------|:--------------------|:-----------------|
 | ziua 42 | 12–41 | 12–41 | -20% | -20% |
 | ziua 43 | 13–42 | 12–41 | ? | ? |
 
-Individual, apoi discutăm: **ce scrie eticheta în ziua 43, în rularea 01 și după C1? De ce nu a prins diferența niciunul dintre scenariile noastre, citite numai în ziua 42?**
+Individual, apoi discutăm: **ce scrie eticheta în ziua 43, în rularea 01 cu scenarii și după C1? De ce nu au prins-o scenariile noastre, citite în ziua 42?**
 
 ::: notes
 Ziua 43: fereastra rulării 01 este 13–42 și cuprinde ziua 42, cu 400 lei; minimul devine 400, prețul curent nu este sub el, iar reducerea dispare: `400 lei`. După C1 fereastra rămâne 12–41, deci tot „redus de la 500 lei, -20%”. În toate cele nouă rulări, S3 nu mai anunță reducerea a doua zi; în opt, fereastra se numără de azi. Scenariile noastre citeau eticheta numai în ziua 42. Faptul că eticheta nu se schimbă cât timp prețul rămâne același părea atât de firesc într-un sistem care nu știe ce zi este, încât nu scrisesem un scenariu pentru el. Am adăugat acest scenariu în enunț ca S7 (a doua zi), după rulări. Și scenariile se revizuiesc.
@@ -592,7 +587,7 @@ Ziua 43: fereastra rulării 01 este 13–42 și cuprinde ziua 42, cu 400 lei; mi
 **Păstrăm:** scriem scenariile de păstrare înaintea cererii și le rulăm noi. Cerem un pas o dată. Ce nu a fost înregistrat rămâne necunoscut, oricine ar scrie migrarea.
 
 ::: notes
-Direcția este cea bună, iar asta face rezultatul mai greu de judecat: structura arată ca V2, rezumatul spune „conform cererii C1”, K7 iese bine. Ce desparte o schimbare bună de una care arată bine sunt verificările scrise înainte, din regulile reconstruite. „Un pas o dată” este planul nostru în cinci pași: la pasul 1 (coșul cere prețul curent) orice etichetă schimbată este o greșeală, ușor de văzut. La proiect: dacă dosarul vostru a trecut printr-o schimbare de cerință făcută cu un asistent AI, verificați ce s-a pierdut dintre lucrurile care trebuiau să rămână la fel. La cursul 12 urmărim același lucru la scară mai mare: cum verificăm o sarcină delegată fără să o refacem. Feedback pentru proiect se poate cere oricând.
+Direcția este cea bună, iar asta face rezultatul mai greu de judecat: structura arată ca V2, rezumatul spune „conform cererii C1”, K7 iese bine. Ce desparte o schimbare bună de una care arată bine sunt verificările scrise înainte, din regulile reconstruite. „Un pas o dată” este planul nostru de pași: la pasul 1 (coșul cere prețul curent) orice etichetă schimbată este o greșeală, ușor de văzut. La proiect: dacă dosarul vostru a trecut printr-o schimbare de cerință făcută cu un asistent AI, verificați ce s-a pierdut dintre lucrurile care trebuiau să rămână la fel. La cursul 12 urmărim același lucru la scară mai mare: cum verificăm o sarcină delegată fără să o refacem. Feedback pentru proiect se poate cere oricând.
 
 **Organizare:** 2 min; planul se încheie la minutul 96; restul este rezervă. []{.pace dur=2}
 :::

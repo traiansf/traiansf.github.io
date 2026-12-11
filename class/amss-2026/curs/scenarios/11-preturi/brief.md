@@ -1,6 +1,6 @@
 # Enunț — prețurile magazinului
 
-Exemplu didactic pentru Cursul 11, revizuit la 10 decembrie 2026. Un magazin online vinde componente și periferice: tastaturi, mouse-uri, plăci video. **Catalogul** lui, un program scris acum trei ani de un coleg care nu mai lucrează în echipă, păstrează prețurile și produce eticheta fiecărui produs. Programul este în folosință și nu are documentație. Înaintea reducerilor de iarnă, care încep la 12 decembrie, proprietarul cere o schimbare.
+Exemplu didactic pentru Cursul 11, revizuit la 10 și 11 decembrie 2026. Un magazin online vinde componente și periferice: tastaturi, mouse-uri, plăci video. **Catalogul** lui, un program scris acum trei ani de un coleg care nu mai lucrează în echipă, păstrează prețurile și produce eticheta fiecărui produs. Programul este în folosință și nu are documentație. Înaintea reducerilor de iarnă, care încep la 12 decembrie, proprietarul cere o schimbare.
 
 ## Sursele
 
