@@ -482,6 +482,17 @@ break-inside: avoid;
 </div>
 <div id="garda-de-sărbători" class="slide section level1">
 <h1>Garda de sărbători</h1>
+<p>O firmă mică de găzduire web ține online magazinele, <span class="nowrap">site-urile</span> și serverele de jocuri ale clienților ei. Între 24 decembrie și 2 ianuarie nu se oprește nimic: reducerile de iarnă și jocurile primite cadou aduc cel mai mult trafic din an.</p>
+<ul>
+<li>Echipa de operațiuni supraveghează serviciile în <strong>ture de gardă</strong>, ziua și noaptea, câte două persoane, cu telefonul aproape.</li>
+<li>Când un serviciu cade, cei de gardă îl repornesc sau revin la versiunea anterioară. În producție, nu oricine are voie să facă asta.</li>
+<li>Șeful de echipă face programul la începutul lui decembrie. Apoi colegii își schimbă turele între ei: unul pleacă la bunici de Crăciun, altul vrea liber de Revelion.</li>
+<li>Pentru schimburi, echipa folosește <strong>registrul turelor</strong>: ține programul și acceptă sau refuză fiecare schimb cerut.</li>
+</ul>
+<p><strong>Ce poate merge prost dacă schimburile se fac numai prin mesaje între colegi?</strong></p>
+</div>
+<div id="registrul-turelor" class="slide section level1">
+<h1>Registrul turelor</h1>
 <p><strong>R5 (schimb):</strong> <span class="operatie">schimbă(a, t, b, u)</span> mută persoana a din tura t în u și persoana b din u în t. Schimbul este <code>acceptat</code> numai dacă a este în t, b este în u și noul program respectă <span class="nowrap">R2–R4;</span> altfel, <strong>registrul turelor</strong> întoarce <code>refuz</code>, fără modificări.</p>
 <div class="columns">
 <div class="column" style="width:61%;">

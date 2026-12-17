@@ -1,18 +1,18 @@
 # Cursul 12 — ghid de predare
 
-[Prezentarea](12-coerenta.md) are **22 de slide-uri cu copertă**, dintre care unul pentru studiu individual (transferul), și un parcurs planificat de **85 de minute din 100**. [Enunțul](scenarios/12-garda/brief.md), [referința](scenarios/12-garda/reference.md) și [modelul](scenarios/12-garda/model/schimb.py) cu [ieșirile înregistrate](scenarios/12-garda/model/rezultate.txt) fixează regulile și răspunsurile. Toate datele folosite la curs apar pe slide-uri; nu sunt necesare calculatoare sau fișe pentru studenți și nu se rulează nimic în timpul cursului. Este ultimul curs dinaintea vacanței de iarnă: exemplul sunt turele de gardă de sărbători ale unei echipe de operațiuni.
+[Prezentarea](12-coerenta.md) are **23 de slide-uri cu copertă**, dintre care unul pentru studiu individual (transferul), și un parcurs planificat de **87 de minute din 100**. [Enunțul](scenarios/12-garda/brief.md), [referința](scenarios/12-garda/reference.md) și [modelul](scenarios/12-garda/model/schimb.py) cu [ieșirile înregistrate](scenarios/12-garda/model/rezultate.txt) fixează regulile și răspunsurile. Toate datele folosite la curs apar pe slide-uri; nu sunt necesare calculatoare sau fișe pentru studenți și nu se rulează nimic în timpul cursului. Este ultimul curs dinaintea vacanței de iarnă: exemplul sunt turele de gardă de sărbători ale unei echipe de operațiuni.
 
 ## Parcurs
 
 | Minute | Activitate |
 |---|---|
-| 0–16 | Orientare, citatul, întrebarea deschisă „Ce ați verificat?” (5), garda de sărbători și scenariile S1–S3 (6), coerență, trasabilitate, supraveghere (3). |
-| 16–42 | Rezumatul primit, cu regulile alături (6), contractul și exemplele de acceptare (7), pseudocodul, urmărit pe S3 și S5 (7), tabelul de trasabilitate (6). |
-| 42–61 | Mesajul nostru de delegare (6), o corecție și locurile ei (6), ce verificăm întâi și întrebarea despre proiect (7). |
-| 61–85 | Lecția AI: cei trei evaluatori (agenți AI de revizuire) și predicția (4), A (5), B (5), C (6), decizia (4). |
-| 85–100 | Rezervă. Dacă rămâne timp: întrebarea 1 a transferului sau întrebări despre proiect, înaintea Laboratorului 6. |
+| 0–18 | Orientare, citatul, întrebarea deschisă „Ce ați verificat?” (5), povestea gărzii de sărbători, cu întrebarea „Ce poate merge prost?” (2), registrul turelor și scenariile S1–S3 (6), coerență, trasabilitate, supraveghere (3). |
+| 18–44 | Rezumatul primit, cu regulile alături (6), contractul și exemplele de acceptare (7), pseudocodul, urmărit pe S3 și S5 (7), tabelul de trasabilitate (6). |
+| 44–63 | Mesajul nostru de delegare (6), o corecție și locurile ei (6), ce verificăm întâi și întrebarea despre proiect (7). |
+| 63–87 | Lecția AI: cei trei evaluatori (agenți AI de revizuire) și predicția (4), A (5), B (5), C (6), decizia (4). |
+| 87–100 | Rezervă. Dacă rămâne timp: întrebarea 1 a transferului sau întrebări despre proiect, înaintea Laboratorului 6. |
 
-Cursul are 15 slide-uri de conținut în plan și 15 minute de rezervă, lăsate pentru discuții: aproape fiecare slide are un exercițiu. Dacă rămâneți în urmă, tăiați întâi a doua cerere de pe slide-ul cu pseudocodul (S5; o spuneți voi), apoi evaluatorul B (rezultatul lui este în tabelul deciziei). Nu tăiați nici „Mesajul nostru de delegare”, nici evaluatorul C.
+Cursul are 16 slide-uri de conținut în plan și 13 minute de rezervă, lăsate pentru discuții: aproape fiecare slide are un exercițiu. Dacă rămâneți în urmă, tăiați întâi a doua cerere de pe slide-ul cu pseudocodul (S5; o spuneți voi), apoi evaluatorul B (rezultatul lui este în tabelul deciziei). Nu tăiați nici „Mesajul nostru de delegare”, nici evaluatorul C.
 
 ## Distincțiile importante
 

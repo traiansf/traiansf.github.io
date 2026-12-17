@@ -12,7 +12,7 @@ Cineva a lucrat pentru noi și spune că a terminat. Ce verificăm înainte să 
 ::: notes
 În cursul 11 am verificat o schimbare propusă de un asistent AI, cu scenarii scrise de noi. Azi urmărim tot drumul unei sarcini delegate: regulile, mesajul prin care predăm sarcina, pachetul primit, rezumatul lui și revizuirea. Întrebarea nu este dacă avem încredere în cel care a lucrat, ci ce putem verifica și în ce ordine.
 
-**Organizare:** minutul 0 din 100; interval 0–16 (16 min), inclusiv coperta, citatul, întrebarea deschisă, problema și conceptele. 22 de slide-uri cu copertă, dintre care unul pentru studiu individual (transferul de la sfârșit); planul se încheie la minutul 85, cu 15 minute de rezervă. []{.pace at=0 of=100}
+**Organizare:** minutul 0 din 100; interval 0–18 (18 min), inclusiv coperta, citatul, întrebarea deschisă, povestea, problema și conceptele. 23 de slide-uri cu copertă, dintre care unul pentru studiu individual (transferul de la sfârșit); planul se încheie la minutul 87, cu 13 minute de rezervă. []{.pace at=0 of=100}
 :::
 
 ---
@@ -54,6 +54,25 @@ Nu căutăm un singur răspuns corect. Răspunsuri obișnuite: „am citit descr
 
 # Garda de sărbători
 
+O firmă mică de găzduire web ține online magazinele, site-urile și serverele de jocuri ale clienților ei. Între 24 decembrie și 2 ianuarie nu se oprește nimic: reducerile de iarnă și jocurile primite cadou aduc cel mai mult trafic din an.
+
+- Echipa de operațiuni supraveghează serviciile în **ture de gardă**, ziua și noaptea, câte două persoane, cu telefonul aproape.
+- Când un serviciu cade, cei de gardă îl repornesc sau revin la versiunea anterioară. În producție, nu oricine are voie să facă asta.
+- Șeful de echipă face programul la începutul lui decembrie. Apoi colegii își schimbă turele între ei: unul pleacă la bunici de Crăciun, altul vrea liber de Revelion.
+- Pentru schimburi, echipa folosește **registrul turelor**: ține programul și acceptă sau refuză fiecare schimb cerut.
+
+**Ce poate merge prost dacă schimburile se fac numai prin mesaje între colegi?**
+
+::: notes
+Exemplu didactic. Răspunsuri așteptate: o tură rămâne cu o singură persoană; noaptea, la ora 3, nimeni din tură nu are voie să repornească serviciul; cineva ajunge să lucreze o zi și noaptea care urmează; doi colegi știu programe diferite. Primele trei devin regulile R2–R4 de pe slide-ul următor; ultima este motivul pentru care există un registru.
+
+**Organizare:** 2 min: întrebare către clasă, câteva răspunsuri. []{.pace dur=2}
+:::
+
+---
+
+# Registrul turelor
+
 **R5 (schimb):** `schimbă(a, t, b, u)` mută persoana a din tura t în u și persoana b din u în t. Schimbul este `acceptat` numai dacă a este în t, b este în u și noul program respectă R2–R4; altfel, **registrul turelor** întoarce `refuz`, fără modificări.
 
 :::::: {.columns}
@@ -81,7 +100,7 @@ Nu căutăm un singur răspuns corect. Răspunsuri obișnuite: „am citit descr
 Individual, apoi discutăm: **fiecare cerere, pe programul din tabel: acceptat sau refuz, și după ce regulă?**
 
 ::: notes
-Exemplu didactic; spuneți povestea: echipa de operațiuni a unei firme de găzduire web face ture de gardă între 24 decembrie și 2 ianuarie, iar registrul turelor ține programul și acceptă sau refuză schimburile cerute de colegi. (1) `acceptat`: T1 devine Ana, Dan, iar T2, Bogdan, Carmen; Carmen este în T2 și T4, care nu sunt consecutive. (2) `refuz`, după R4: Carmen ar fi în T3 și T4. (3) `refuz`, după R3: în T3 ar rămâne Carmen și Elena, fără nimeni cu drept de intervenție; schimbul păstrează efectivul și odihna, deci numai R3 îl oprește. Sunt scenariile S1–S3 ale enunțului; le folosim toată ora. Dreptul de intervenție în producție înseamnă că persoana poate reporni un serviciu sau poate reveni la versiunea anterioară; îl acordă șeful de echipă. R1 (context), pe scurt: turele sunt numerotate, cererile se tratează secvențial, fără concedii, plăți sau notificări.
+(1) `acceptat`: T1 devine Ana, Dan, iar T2, Bogdan, Carmen; Carmen este în T2 și T4, care nu sunt consecutive. (2) `refuz`, după R4: Carmen ar fi în T3 și T4. (3) `refuz`, după R3: în T3 ar rămâne Carmen și Elena, fără nimeni cu drept de intervenție; schimbul păstrează efectivul și odihna, deci numai R3 îl oprește. Sunt scenariile S1–S3 ale enunțului; le folosim toată ora. Dreptul de intervenție în producție înseamnă că persoana poate reporni un serviciu sau poate reveni la versiunea anterioară; îl acordă șeful de echipă. R1 (context), pe scurt: turele sunt numerotate, cererile se tratează secvențial, fără concedii, plăți sau notificări.
 
 **Organizare:** 6 min: 3 individual, 3 discuție. []{.pace dur=6}
 :::
@@ -106,7 +125,7 @@ Am delegat proiectarea operației `schimbă`; primim un **pachet**, cu **rezumat
 ::: notes
 Pachetul are un contract, pseudocod, exemple de acceptare și un rezumat; pe acesta îl numim separat fiindcă îl citim întâi. Coerența se judecă față de surse, adică față de regulile convenite cu beneficiarul; un pachet poate fi coerent cu el însuși și greșit. Trasabilitatea este mijlocul: identificatori simpli (R3, S3) și un tabel în care fiecare regulă are decizia și verificarea ei. La proiect o cerem de la început: „identificatori și legături simple pentru a urmări o cerință până la decizia și verificarea ei”. Supravegherea nu înseamnă neîncredere și nici refacerea lucrului: înseamnă să alegem ce verificăm. Exemplul este de dimensiuni reduse: patru ture, cinci persoane.
 
-**Organizare:** 3 min; ajungem la minutul 16. []{.pace dur=3}
+**Organizare:** 3 min; ajungem la minutul 18. []{.pace dur=3}
 :::
 
 ---
@@ -120,7 +139,7 @@ Proiectarea operației a fost delegată unui analist, un asistent AI. Citim pach
 
 Capturi reale, obținute înaintea cursului: Claude Haiku 4.5, prin Claude Code 2.1.339, la 8 decembrie 2026, cinci sesiuni cu același mesaj de delegare, fără unelte și fără contextul proiectului. Pe slide-uri apare pachetul sesiunii 05, ales pentru discuție; selecția nu descrie comportamentul tipic al modelului AI. Toate sesiunile sunt în arhivă. La curs nu rulăm instrumente.
 
-**Organizare:** minutul 16 din 100; interval 16–42 (26 min): rezumatul 6, contractul și exemplele 7, pseudocodul 7, tabelul de trasabilitate 6. []{.pace at=16}
+**Organizare:** minutul 18 din 100; interval 18–44 (26 min): rezumatul 6, contractul și exemplele 7, pseudocodul 7, tabelul de trasabilitate 6. []{.pace at=18}
 :::
 
 ---
@@ -236,7 +255,7 @@ Tabelul de trasabilitate pune fiecare regulă lângă locurile în care ar trebu
 
 **Sursă:** `12-garda/model/schimb.py`, rulat la 8 decembrie 2026, Python 3.10.11; `rezultate.txt`.
 
-**Organizare:** 6 min; ajungem la minutul 42. []{.pace dur=6}
+**Organizare:** 6 min; ajungem la minutul 44. []{.pace dur=6}
 :::
 
 ---
@@ -248,7 +267,7 @@ Pachetul nu aplică R2 (efectiv) și R3 (intervenție). Cine le-a pierdut?
 ::: notes
 Urcăm pe drum în sens invers: de la pachet la mesajul prin care am predat sarcina. Apoi numărăm locurile în care trebuie făcută corecția și alegem ce verificăm întâi, când nu putem verifica tot.
 
-**Organizare:** minutul 42 din 100; interval 42–61 (19 min): mesajul de delegare 6, corecția 6, ce verificăm întâi 7. []{.pace at=42}
+**Organizare:** minutul 44 din 100; interval 44–63 (19 min): mesajul de delegare 6, corecția 6, ce verificăm întâi 7. []{.pace at=44}
 :::
 
 ---
@@ -310,7 +329,7 @@ Individual, apoi discutăm: **în proiectul vostru, care este regula a cărei pi
 ::: notes
 Ordinea este de la ieftin la scump: prima verificare cere două minute și regulile alături; a patra, un tabel. Niciuna nu reface proiectarea. Scenariul propriu trebuie scris înainte de a vedea pachetul: altfel alegem, fără să vrem, scenariile pe care pachetul le trece. Rularea tuturor cererilor, pe care am făcut-o noi înainte de curs, este a cincea verificare, posibilă fiindcă modelul este de dimensiuni reduse (cursul 9). La întrebarea despre proiect, cereți două sau trei răspunsuri concrete: regula, locul din dosar în care este aplicată, verificarea. Cine nu poate numi verificarea a găsit ce are de făcut la Laboratorul 6.
 
-**Organizare:** 7 min: 2 individual, 5 discuție; ajungem la minutul 61. []{.pace dur=7}
+**Organizare:** 7 min: 2 individual, 5 discuție; ajungem la minutul 63. []{.pace dur=7}
 :::
 
 ---
@@ -324,7 +343,7 @@ Lecția: ce vede evaluatorul hotărăște ce găsește. Comparăm trei contexte 
 
 Capturi reale, obținute înaintea cursului: Claude Haiku 4.5, prin Claude Code 2.1.339, la 8 decembrie 2026, fără unelte și fără contextul proiectului. Evaluatorul A este al doilea mesaj al sesiunii 05, cea care a scris pachetul; B și C sunt contexte noi, câte trei rulări. Pe slide-uri apar rulările alese pentru discuție și numărul tuturor rulărilor; selecția nu descrie comportamentul tipic al modelului AI. La curs nu rulăm instrumente.
 
-**Organizare:** minutul 61 din 100; interval 61–85 (24 min): cei trei evaluatori 4, A 5, B 5, C 6, decizia 4. []{.pace at=61}
+**Organizare:** minutul 63 din 100; interval 63–87 (24 min): cei trei evaluatori 4, A 5, B 5, C 6, decizia 4. []{.pace at=63}
 :::
 
 ---
@@ -441,7 +460,7 @@ Rândul D arată că un context nou nu ajunge, contează ce vede: cu mesajul nos
 
 **Sursă:** toate rulările, cu verdictele lor, sunt în README-ul arhivei `12-garda/captures/2026-12-08`; rândul D: `haiku45-revizuire-mesaj-01`–`03`.
 
-**Organizare:** 4 min; planul se încheie la minutul 85; restul este rezervă. []{.pace dur=4}
+**Organizare:** 4 min; planul se încheie la minutul 87; restul este rezervă. []{.pace dur=4}
 :::
 
 ---
