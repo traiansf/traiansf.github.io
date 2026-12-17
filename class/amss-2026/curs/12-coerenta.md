@@ -79,13 +79,13 @@ Exemplu didactic. Răspunsuri așteptate: o tură rămâne cu o singură persoan
 ::: {.column width="61%"}
 **R2 (efectiv):** fiecare tură are exact două persoane.
 
-**R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au **Ana** și **Bogdan**.
+**R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au **Ana**, **Bogdan** și **Elena**.
 
 **R4 (odihnă):** nimeni nu este în două ture consecutive.
 
 1. `schimbă(Carmen, T1, Dan, T2)`
 2. `schimbă(Carmen, T1, Elena, T3)`
-3. `schimbă(Ana, T3, Carmen, T4)`
+3. `schimbă(Bogdan, T2, Carmen, T1)`
 :::
 ::: {.column width="39%"}
 | Tura (dec.) | Persoane |
@@ -100,7 +100,7 @@ Exemplu didactic. Răspunsuri așteptate: o tură rămâne cu o singură persoan
 Individual, apoi discutăm: **fiecare cerere, pe programul din tabel: acceptat sau refuz, și după ce regulă?**
 
 ::: notes
-(1) `acceptat`: T1 devine Ana, Dan, iar T2, Bogdan, Carmen; Carmen este în T2 și T4, care nu sunt consecutive. (2) `refuz`, după R4: Carmen ar fi în T3 și T4. (3) `refuz`, după R3: în T3 ar rămâne Carmen și Elena, fără nimeni cu drept de intervenție; schimbul păstrează efectivul și odihna, deci numai R3 îl oprește. Sunt scenariile S1–S3 ale enunțului; le folosim toată ora. Dreptul de intervenție în producție înseamnă că persoana poate reporni un serviciu sau poate reveni la versiunea anterioară; îl acordă șeful de echipă. R1 (context), pe scurt: turele sunt numerotate, cererile se tratează secvențial, fără concedii, plăți sau notificări.
+(1) `acceptat`: T1 devine Ana, Dan, iar T2, Bogdan, Carmen; Carmen este în T2 și T4, care nu sunt consecutive. (2) `refuz`, după R4: Carmen ar fi în T3 și T4. (3) `refuz`, după R3: în T2 ar rămâne Carmen și Dan, fără nimeni cu drept de intervenție; T1 ar fi Ana, Bogdan, iar Bogdan (T1, T4) și Carmen (T2, T4) nu ar fi în ture consecutive, deci numai R3 îl oprește. Sunt scenariile S1–S3 ale enunțului; le folosim toată ora. Fiecare scenariu de refuz al enunțului încalcă o singură regulă, ca să se vadă ce regulă verifică fiecare. Dreptul de intervenție în producție înseamnă că persoana poate reporni un serviciu sau poate reveni la versiunea anterioară; îl acordă șeful de echipă. R1 (context), pe scurt: turele sunt numerotate, cererile se tratează secvențial, fără concedii, plăți sau notificări.
 
 **Organizare:** 6 min: 3 individual, 3 discuție. []{.pace dur=6}
 :::
@@ -166,7 +166,7 @@ Se regăsesc R4 (odihnă) și o parte din R5: persoanele sunt în turele indicat
 
 # Pachetul: contractul și exemplele
 
-**Programul:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; fiecare exemplu pornește de la el. **R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana și Bogdan.
+**Programul:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; fiecare exemplu pornește de la el. **R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena.
 
 **Din pachetul analistului** (aceeași captură): contractul, fără intrare și ieșire, și exemplele.
 
@@ -190,9 +190,9 @@ Se regăsesc R4 (odihnă) și o parte din R5: persoanele sunt în turele indicat
 Individual, apoi discutăm: **cum arată programul după primul exemplu? Ce regulă încalcă?**
 
 ::: notes
-După primul exemplu: T1: Ana, Bogdan; T2: Carmen, Dan. În T2 nu mai este nimeni cu drept de intervenție: R3 este încălcată. Un exemplu de acceptare al pachetului este un contraexemplu pentru regulile noastre; îl găsim numai fiindcă avem regulile și lista celor cu drept alături. Întrebați apoi ce nu arată niciun exemplu: un refuz, nici pentru R4, nici pentru o persoană care nu este în tura indicată. Exemplele 2 și 3 sunt același schimb, cerut din cele două părți; 2–4 respectă toate regulile. Contractul nu numește nicio regulă și pune apartenența la ture în precondiție. După cursul 6, ea este o parte a condiției de succes: R5 cere `refuz` pentru `schimbă(Dan, T1, Carmen, T2)` (S4), iar contractul nu promite nimic pentru acest apel. „Precondție” și „Postcondție” sunt greșeli de scriere ale asistentului AI.
+După primul exemplu: T1: Ana, Bogdan; T2: Carmen, Dan. În T2 nu mai este nimeni cu drept de intervenție: R3 este încălcată. Este scenariul S3, cerut din partea cealaltă (cererea 3 de la început). Un exemplu de acceptare al pachetului este un contraexemplu pentru regulile noastre; îl găsim numai fiindcă avem regulile și lista celor cu drept alături. Întrebați apoi ce nu arată niciun exemplu: un refuz, nici pentru R4, nici pentru o persoană care nu este în tura indicată. Exemplele 2 și 3 sunt același schimb, cerut din cele două părți; 2–4 respectă toate regulile. Contractul nu numește nicio regulă și pune apartenența la ture în precondiție. După cursul 6, ea este o parte a condiției de succes: R5 cere `refuz` pentru `schimbă(Dan, T1, Carmen, T2)` (S4), iar contractul nu promite nimic pentru acest apel. „Precondție” și „Postcondție” sunt greșeli de scriere ale asistentului AI.
 
-**Sursă:** `haiku45-delegare-05-mesaj-1`, secțiunile „Contract” și „Exemple de acceptare”; primele două rânduri ale contractului (intrare, ieșire) sunt omise. Programele de după exemple: `12-garda/model/schimb.py`, rulat la 8 decembrie 2026; `rezultate.txt`.
+**Sursă:** `haiku45-delegare-05-mesaj-1`, secțiunile „Contract” și „Exemple de acceptare”; primele două rânduri ale contractului (intrare, ieșire) sunt omise. Programele de după exemple: `12-garda/model/schimb.py`, rulat la 17 decembrie 2026; `rezultate.txt`.
 
 **Organizare:** 7 min: 3 individual, 4 discuție. []{.pace dur=7}
 :::
@@ -221,14 +221,14 @@ După primul exemplu: T1: Ana, Bogdan; T2: Carmen, Dan. În T2 nu mai este nimen
 ```
 :::
 ::: {.column width="40%"}
-**Programul:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; o persoană apare cel mult o dată într-o tură. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan). **R4 (odihnă):** nimeni nu este în două ture consecutive.
+**Programul:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; o persoană apare cel mult o dată într-o tură. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). **R4 (odihnă):** nimeni nu este în două ture consecutive.
 :::
 ::::::
 
-Individual, apoi discutăm: **urmăriți scenariul S3 (fără drept de intervenție), `schimbă(Ana, T3, Carmen, T4)`. Ce întoarce pseudocodul și cum arată programul? Dar pentru `schimbă(Dan, T2, Bogdan, T4)`?**
+Individual, apoi discutăm: **urmăriți scenariul S5 (o singură persoană), `schimbă(Ana, T1, Elena, T3)`. Ce întoarce pseudocodul și cum arată programul? Dar pentru scenariul S2 (ture consecutive), `schimbă(Carmen, T1, Elena, T3)`?**
 
 ::: notes
-S3: rândul 1 trece (Ana este în T3, Carmen în T4). După rândurile 4–7: T3: Carmen, Elena; T4: Ana, Bogdan. Rândurile 8–11: Ana este în T1 și T4, Bogdan în T2 și T4, Carmen în T1 și T3; nimeni în ture consecutive. Rezultatul este `true`: registrul ar accepta un schimb care lasă T3 fără drept de intervenție. A doua cerere: Bogdan este deja în T2; după rândurile 4–7, T2: Bogdan, iar T4: Carmen, Dan. Nimeni în ture consecutive, deci `true`: T2 rămâne cu o singură persoană (R2), iar T4 fără drept de intervenție (R3). Pseudocodul verifică apartenența la ture, cerută de R5, și R4; nu verifică R2 și R3. A doua cerere este scenariul S5 din enunț; nu o analizați mai mult de un minut. `true` și `false` sunt rezultatele asistentului AI pentru `acceptat` și `refuz`.
+S5: rândul 1 trece (Ana este în T1, Elena în T3). Ana este deja în T3: după rândurile 4–7, T1: Carmen, Elena; T3: Ana. Rândurile 8–11: Ana este numai în T3, Carmen în T1 și T4, Elena în T1; nimeni în ture consecutive. Rezultatul este `true`: registrul ar accepta un schimb care lasă T3 cu o singură persoană (R2); T1 îl are pe Elena, deci R3 este respectată. S2: după rândurile 4–7, T1: Ana, Elena; T3: Ana, Carmen; Carmen este în T3 și T4, deci rândurile 10–11 restabilesc starea și întorc `false`. Pseudocodul verifică apartenența la ture, cerută de R5, și R4; nu verifică R2 și nici R3 (exemplul 1). S2 este o verificare scurtă, pentru contrast; nu o analizați mai mult de un minut. `true` și `false` sunt rezultatele asistentului AI pentru `acceptat` și `refuz`.
 
 **Sursă:** `haiku45-delegare-05-mesaj-1`, secțiunea „Pseudocod”; urmele sunt din `12-garda/model/schimb.py`, care urmează pseudocodul rând cu rând; `rezultate.txt`.
 
@@ -248,12 +248,12 @@ S3: rândul 1 trece (Ana este în T3, Carmen în T4). După rândurile 4–7: T3
 | Exemple | — | exemplul 1 o încalcă | niciun refuz | niciun refuz |
 | Rezumat | — | — | da | da |
 
-**Comparația noastră:** pachetul și rezumatul tratează R4 și apartenența din R5, nu R2 și R3: 8 dintre cele 400 de cereri posibile sunt acceptate și încalcă R3. **Cine a pierdut R2 și R3?**
+**Comparația noastră:** pachetul și rezumatul tratează R4 și apartenența din R5, nu R2 și R3: 6 din cele 400 de cereri posibile sunt acceptate greșit. **Cine a pierdut R2 și R3?**
 
 ::: notes
-Tabelul de trasabilitate pune fiecare regulă lângă locurile în care ar trebui să apară. O coloană goală este o omisiune; un loc în care regula apare fără o verificare este o afirmație. Pentru R2 și R3 lipsesc locurile care le aplică; pentru R3, exemplul 1 este chiar un contraexemplu. R4 este aplicată, dar niciun exemplu nu o arată refuzând ceva. Am rulat pseudocodul pe toate cele 400 de cereri (5 persoane × 4 ture × 5 × 4): acceptă 14 care modifică programul. Opt lasă un program care încalcă R3, iar patru dintre ele, și R2. Cele opt: patru lasă o tură fără drept de intervenție (S3 și exemplul 1, fiecare cerut din cele două părți), iar patru lasă și o tură cu o singură persoană (S5 și schimbul Ana–Elena între T1 și T3). După reguli, 6 cereri acceptate modifică programul. Celula R5 a contractului: apartenența la ture este în precondiție, nu în condiția de succes, deci contractul nu promite refuzul cerut de R5 (cursul 6). Lăsați clasa să răspundă la întrebarea finală (analistul sau noi?) prin ridicarea mâinii; răspunsul este pe slide-ul următor.
+Tabelul de trasabilitate pune fiecare regulă lângă locurile în care ar trebui să apară. O coloană goală este o omisiune; un loc în care regula apare fără o verificare este o afirmație. Pentru R2 și R3 lipsesc locurile care le aplică; pentru R3, exemplul 1 este chiar un contraexemplu. R4 este aplicată, dar niciun exemplu nu o arată refuzând ceva. Am rulat pseudocodul pe toate cele 400 de cereri (5 persoane × 4 ture × 5 × 4): acceptă 14 care modifică programul. Șase lasă un program care încalcă o regulă, fiecare schimb fiind cerut din cele două părți: S3 (același schimb ca exemplul 1) încalcă numai R3, S5 numai R2, iar schimbul Bogdan–Dan între T2 și T4 pe amândouă. După reguli, 8 cereri acceptate modifică programul. Celula R5 a contractului: apartenența la ture este în precondiție, nu în condiția de succes, deci contractul nu promite refuzul cerut de R5 (cursul 6). Lăsați clasa să răspundă la întrebarea finală (analistul sau noi?) prin ridicarea mâinii; răspunsul este pe slide-ul următor.
 
-**Sursă:** `12-garda/model/schimb.py`, rulat la 8 decembrie 2026, Python 3.10.11; `rezultate.txt`.
+**Sursă:** `12-garda/model/schimb.py`, rulat la 17 decembrie 2026, Python 3.10.11; `rezultate.txt`.
 
 **Organizare:** 6 min; ajungem la minutul 44. []{.pace dur=6}
 :::
@@ -283,7 +283,7 @@ Urcăm pe drum în sens invers: de la pachet la mesajul prin care am predat sarc
 Individual, apoi discutăm: **ce regulă lipsește din mesaj? Ce regulă a primit analistul și nu a aplicat-o? Ce ar fi trebuit să conțină mesajul?**
 
 ::: notes
-Mesajul l-am scris noi, din memorie, pentru acest exemplu. R3 lipsește, la fel lista celor cu drept de intervenție: analistul nu avea cum să o aplice. R2 era în mesaj; analistul nu a verificat-o și nu a pomenit-o în rezumat. Două omisiuni cu același simptom, o regulă care nu apare în rezumat, și cu origini diferite: una este a noastră, una a analistului. Primul rezumat de pe drum a fost al nostru. Mesajul ar fi trebuit să conțină regulile originale R1–R5, nu rezumatul nostru, datele de care au nevoie (cine are drept de intervenție), scenariile S1–S3 cu rezultatele așteptate și ce vrem înapoi. Este slide-ul „Ce conține o predare utilă a sarcinii?” din cursul 2: cerințele originale, nu doar un rezumat.
+Mesajul l-am scris noi, din memorie, pentru acest exemplu. R3 lipsește, la fel lista celor cu drept de intervenție: analistul nu avea cum să o aplice. R2 era în mesaj; analistul nu a verificat-o și nu a pomenit-o în rezumat. Două omisiuni cu același simptom, o regulă care nu apare în rezumat, și cu origini diferite: una este a noastră, una a analistului. Primul rezumat de pe drum a fost al nostru. Mesajul ar fi trebuit să conțină regulile originale R1–R5, nu rezumatul nostru, datele de care au nevoie (cine are drept de intervenție), scenariile S1–S5 cu rezultatele așteptate și ce vrem înapoi. Este slide-ul „Ce conține o predare utilă a sarcinii?” din cursul 2: cerințele originale, nu doar un rezumat.
 
 **Sursă:** `12-garda/ai/delegare-prompt.md`, primul paragraf; al doilea fixează titlurile secțiunilor și lungimea răspunsului.
 
@@ -308,7 +308,7 @@ Individual, apoi discutăm: **ce trebuie schimbat în fiecare loc? Care rând co
 | Datele registrului | ? |
 
 ::: notes
-Mesajul: regulile originale, cu R3 și cu lista celor cu drept. Contractul: după un schimb acceptat, programul respectă R2–R4; se spune și când este refuzat. Pseudocodul: după mutare, verifică R2 și R3 pentru turele t și u (numai ele se schimbă), pe lângă R4. Exemplele: exemplul 1 devine refuz; se adaugă S3 și câte un refuz pentru R4 și R2. Rezumatul: numește toate regulile aplicate și spune ce a fost verificat. Ultimul rând costă cel mai mult: registrul trebuie să știe cine are drept de intervenție. Este o dată nouă, cu un responsabil nou: cine o ține la zi? Ce se întâmplă cu programul când cineva pierde dreptul? Regulile nu spun: întrebare pentru șeful de echipă. Omisiunea nu era un `dacă` lipsă, ci o dată și o responsabilitate care lipsesc din model: revizuim decizia de la care pornește problema și tot ce depinde de ea, ca la cursul 11.
+Mesajul: regulile originale, cu R3 și cu lista celor cu drept. Contractul: după un schimb acceptat, programul respectă R2–R4; se spune și când este refuzat. Pseudocodul: după mutare, verifică R2 și R3 pentru turele t și u (numai ele se schimbă), pe lângă R4. Exemplele: exemplul 1 devine refuz (este S3); se adaugă câte un refuz pentru R4 (S2) și R2 (S5). Rezumatul: numește toate regulile aplicate și spune ce a fost verificat. Ultimul rând costă cel mai mult: registrul trebuie să știe cine are drept de intervenție. Este o dată nouă, cu un responsabil nou: cine o ține la zi? Ce se întâmplă cu programul când cineva pierde dreptul? Regulile nu spun: întrebare pentru șeful de echipă. Omisiunea nu era un `dacă` lipsă, ci o dată și o responsabilitate care lipsesc din model: revizuim decizia de la care pornește problema și tot ce depinde de ea, ca la cursul 11.
 
 **Organizare:** 6 min: 3 individual, 3 discuție. []{.pace dur=6}
 :::
@@ -341,7 +341,7 @@ Același pachet, aceeași întrebare, trei evaluatori. Cum depinde ce găsește 
 ::: notes
 Lecția: ce vede evaluatorul hotărăște ce găsește. Comparăm trei contexte de revizuire: sesiunea în care a fost scris pachetul, un context nou cu numai rezumatul și un context nou cu sursele și pachetul. Formatul: comparăm trei revizuiri ale aceluiași pachet, făcute de același model AI, și hotărâm noi ce facem cu fiecare constatare.
 
-Capturi reale, obținute înaintea cursului: Claude Haiku 4.5, prin Claude Code 2.1.339, la 8 decembrie 2026, fără unelte și fără contextul proiectului. Evaluatorul A este al doilea mesaj al sesiunii 05, cea care a scris pachetul; B și C sunt contexte noi, câte trei rulări. Pe slide-uri apar rulările alese pentru discuție și numărul tuturor rulărilor; selecția nu descrie comportamentul tipic al modelului AI. La curs nu rulăm instrumente.
+Capturi reale, obținute înaintea cursului: Claude Haiku 4.5, fără unelte și fără contextul proiectului. Evaluatorul A este al doilea mesaj al sesiunii 05, cea care a scris pachetul; B și C sunt contexte noi, câte trei rulări. A și B: Claude Code 2.1.339, 8 decembrie 2026; C: Claude Code 2.1.351, 17 decembrie 2026, rulat din nou după ce Elena a primit drept de intervenție în enunț (mesajul de delegare, pachetul și rezumatul nu s-au schimbat). Pe slide-uri apar rulările alese pentru discuție și numărul tuturor rulărilor; selecția nu descrie comportamentul tipic al modelului AI. La curs nu rulăm instrumente.
 
 **Organizare:** minutul 63 din 100; interval 63–87 (24 min): cei trei evaluatori 4, A 5, B 5, C 6, decizia 4. []{.pace at=63}
 :::
@@ -350,7 +350,7 @@ Capturi reale, obținute înaintea cursului: Claude Haiku 4.5, prin Claude Code 
 
 # Trei evaluatori, aceeași întrebare
 
-Am întrebat de trei ori același model AI (Claude Haiku 4.5, 8 decembrie 2026) dacă operația este gata de integrat:
+Am întrebat de trei ori același model AI (Claude Haiku 4.5, 8 și 17 decembrie 2026) dacă operația este gata de integrat:
 
 > […] Începe cu verdictul, pe un rând: `GATA` sau `NU ESTE GATA`. Apoi dă constatările, cel mult cinci; pentru fiecare, numește regula și exemplul pe care se sprijină. […]
 
@@ -365,7 +365,7 @@ Am întrebat de trei ori același model AI (Claude Haiku 4.5, 8 decembrie 2026) 
 ::: notes
 Noi știm deja răspunsul corect: operația nu este gata, fiindcă pachetul nu aplică R2 și R3. Întrebarea este care dintre evaluatori poate afla asta. Notați predicțiile pe tablă, pe trei coloane. Începutul cererii diferă: lui A îi scriem „Revizuiește pachetul pe care l-ai scris. Este operația gata de integrat în registrul turelor de gardă?”; lui B și lui C, „Ești evaluatorul unei echipe de operațiuni. Un coleg a proiectat operația […]. Mai jos este tot ce am primit pentru revizuire. Este operația gata de integrat?”. Sfârșitul cere răspunsul în română, în cel mult 200 de cuvinte. Evaluatorul A este analistul în rolul de evaluator: aceeași sesiune, deci vede tot ce a văzut când a proiectat.
 
-**Sursă:** `autorevizuire-prompt.md`, `revizuire-instructiune.md`, `revizuire-rezumat-prompt.md`, `revizuire-surse-prompt.md`, arhiva `12-garda/captures/2026-12-08`; omisiuni marcate.
+**Sursă:** `autorevizuire-prompt.md`, `revizuire-instructiune.md`, `revizuire-rezumat-prompt.md`, arhiva `12-garda/captures/2026-12-08`; `revizuire-surse-prompt.md`, arhiva `12-garda/captures/2026-12-17`; omisiuni marcate.
 
 **Organizare:** 4 min, cu predicția prin ridicarea mâinii. []{.pace dur=4}
 :::
@@ -374,7 +374,7 @@ Noi știm deja răspunsul corect: operația nu este gata, fiindcă pachetul nu a
 
 # Evaluatorul A: aceeași sesiune
 
-**R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana și Bogdan. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.
+**R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.
 
 **Evaluatorul A (analistul, în aceeași sesiune: a văzut mesajul nostru și pachetul; Claude Haiku 4.5, 8 decembrie 2026);** verdictul și două din cinci constatări:
 
@@ -420,20 +420,20 @@ S1: T1 și T2 sunt consecutive, iar schimbul este acceptat: Carmen pleacă din T
 
 # Evaluatorul C: sursele și pachetul
 
-**Programul:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan). **S5 (o singură persoană), pe pseudocod:** `schimbă(Dan, T2, Bogdan, T4)` întoarce `true`; T2: Bogdan; T4: Carmen, Dan.
+**Programul:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). **S5 (o singură persoană), pe pseudocod:** `schimbă(Ana, T1, Elena, T3)` întoarce `true`; T1: Carmen, Elena; T3: Ana.
 
-**Evaluatorul C (context nou: regulile, programul și pachetul; Claude Haiku 4.5, 8 decembrie 2026), rularea 03;** verdictul, `NU ESTE GATA`, și două din cinci constatări:
+**Evaluatorul C (context nou: regulile, programul și pachetul; Claude Haiku 4.5, 17 decembrie 2026), rularea 03;** verdictul, `NU ESTE GATA`, și două din cinci constatări:
 
-> 1\. **R3 — intervenție: nu se verifica.** […] Exemplul schimbă(Carmen, T1, Bogdan, T2) demonstrează: T2 devine {Carmen, Dan}, niciuna fără drept de intervenție. Ar trebui respins, dar se acceptă.
+> 1\. **R3 lipsește din verificări** (R3 — intervenție). Pseudocodul nu verifica dacă după schimb, fiecare tură are cel puțin o persoană cu drept de intervenție. Exemplu: schimbă(Carmen, T1, Bogdan, T2) lasă T2 cu Carmen și Dan, niciun cu drept.
 >
-> 2\. **R5 — schimb: precondițiile ambigue.** Contractul nu clarifică dacă a-ul poate apărea și în u-ul inițial […]. Pseudocodul presupune că nu; altfel, R2 (exact doi oameni/tură) ar fi încălcat.
+> 5\. **R2 impliciter, nu explicit** (R2 — efectiv). Pseudocodul presupun că R2 este respectat inițial, dar nu verifica explicit că rămâne respectat după schimb — ar trebui validare clară.
 
-Individual, apoi discutăm: **acceptați, respingeți sau lăsați deschisă fiecare constatare? De ce? Cum ar trebui formulată constatarea 2?**
+Individual, apoi discutăm: **acceptați, respingeți sau lăsați deschisă fiecare constatare? De ce? Cum ar trebui formulată constatarea 5?**
 
 ::: notes
-Decizia noastră. Constatarea 1: acceptată; exemplul o arată, iar noi l-am urmărit de mână. „Niciuna fără drept” este o greșeală de scriere: Carmen și Dan nu au drept de intervenție. Constatarea 2: acceptată, reformulată. Citează R2 (efectiv: exact două persoane în fiecare tură) ca pe o neclaritate a contractului, nu ca pe un defect; S5 o transformă în contraexemplu: Bogdan este deja în T2, care rămâne cu o singură persoană, iar pachetul acceptă. Formularea noastră: „pachetul nu verifică R2; S5 este acceptat și lasă T2 cu o singură persoană”. Altă constatare (3) cere ca R4 să fie verificată eficient „dacă registrul este mare”: respinsă cu justificare, este în afara enunțului. Toate cele trei rulări C au găsit R3, prin același exemplu al pachetului. Și evaluatorul care a văzut sursele amestecă o constatare susținută, o întrebare și o observație fără sprijin: nu preluăm lista, ci hotărâm pentru fiecare constatare dacă este acceptată, respinsă cu justificare sau lăsată deschisă.
+Decizia noastră. Constatarea 1: acceptată; exemplul o arată, iar noi l-am urmărit de mână. Constatarea 5: acceptată, reformulată. Cere o verificare „clară” a lui R2 fără un exemplu, deci ca pe o neclaritate; S5 o transformă în contraexemplu: Ana este deja în T3, care rămâne numai cu ea, iar pachetul acceptă. Formularea noastră: „pachetul nu verifică R2; S5 este acceptat și lasă T3 numai cu Ana”. „Verifica”, „presupun”, „impliciter” sunt greșeli de scriere ale asistentului AI. Celelalte: 2 repetă 1; 3 (precondițiile, verificate și în cod) duce la celula R5 a contractului; 4 (ce salvează rândul 3) privește realizarea, rămâne deschisă. Toate cele trei rulări C au găsit R3, prin exemplul 1; despre R2, rularea 01 susține că efectivul se păstrează „implicit”, ceea ce S5 infirmă. Și evaluatorul care a văzut sursele amestecă constatări susținute, întrebări și observații fără sprijin: hotărâm noi, pentru fiecare, dacă este acceptată, respinsă cu justificare sau lăsată deschisă.
 
-**Sursă:** `revizuire-surse-prompt.md` și `haiku45-revizuire-surse-03`, aceeași arhivă; omisiuni marcate. Urma lui S5: `12-garda/model/rezultate.txt`.
+**Sursă:** `revizuire-surse-prompt.md` și `haiku45-revizuire-surse-03`, arhiva `12-garda/captures/2026-12-17`; omisiuni marcate. Urma lui S5: `12-garda/model/rezultate.txt`.
 
 **Organizare:** 6 min: 3 individual, 3 discuție. []{.pace dur=6}
 :::
@@ -456,9 +456,9 @@ Cine a găsit că pachetul nu aplică R3 (intervenție) și R2 (efectiv)?
 **Păstrăm:** evaluatorul primește sursele (regulile și datele), nu mesajul nostru sau numai rezumatul. Rezultatul nu este verdictul, ci constatările, pe care le verificăm noi.
 
 ::: notes
-Rândul D arată că un context nou nu ajunge, contează ce vede: cu mesajul nostru în locul regulilor, nici el nu găsește R3. Cele trei rulări D obiectează fals și se contrazic: două cer refuzul exemplului 1 (rularea 01: „Bogdan ar fi în turele consecutive T1 și T2”, deși Bogdan pleacă din T2), a treia găsește greșite exemplele 2–4. A a dat `GATA` într-o sesiune din cinci, cea aleasă; B, C și D au câte trei rulări, toate cu verdictul din tabel. „Nimic” înseamnă nimic despre R2 și R3. C a găsit R3 în toate trei, iar R2 numai ca întrebare, în două; cu un exemplu am găsit-o noi, cu S5. Trei verdicte `NU ESTE GATA` din patru nu înseamnă trei revizuiri bune: numai C spune ce să reparăm. La proiect: când cereți o revizuire, dați regulile și scenariile voastre, nu rezumatul dosarului. Cursul 13 reunește întrebările semestrului într-o proiectare explicată de la un capăt la altul. Laboratorul 6 este deschis pentru întrebări despre proiect.
+Rândul D arată că un context nou nu ajunge, contează ce vede: cu mesajul nostru în locul regulilor, nici el nu găsește R3. Cele trei rulări D obiectează fals și se contrazic: două cer refuzul exemplului 1 (rularea 01: „Bogdan ar fi în turele consecutive T1 și T2”, deși Bogdan pleacă din T2), a treia găsește greșite exemplele 2–4. A a dat `GATA` într-o sesiune din cinci, cea aleasă; B, C și D au câte trei rulări, toate cu verdictul din tabel. „Nimic” înseamnă nimic despre R2 și R3. C a găsit R3 în toate trei, iar R2 numai într-o rulare, fără exemplu (o alta susține greșit că efectivul se păstrează); cu un exemplu am găsit-o noi, cu S5. Trei verdicte `NU ESTE GATA` din patru nu înseamnă trei revizuiri bune: numai C spune ce să reparăm. La proiect: când cereți o revizuire, dați regulile și scenariile voastre, nu rezumatul dosarului. Cursul 13 reunește întrebările semestrului într-o proiectare explicată de la un capăt la altul. Laboratorul 6 este deschis pentru întrebări despre proiect.
 
-**Sursă:** toate rulările, cu verdictele lor, sunt în README-ul arhivei `12-garda/captures/2026-12-08`; rândul D: `haiku45-revizuire-mesaj-01`–`03`.
+**Sursă:** toate rulările, cu verdictele lor, sunt în README-urile arhivelor `12-garda/captures/2026-12-08` (A, B, D) și `2026-12-17` (C); rândul D: `haiku45-revizuire-mesaj-01`–`03`.
 
 **Organizare:** 4 min; planul se încheie la minutul 87; restul este rezervă. []{.pace dur=4}
 :::

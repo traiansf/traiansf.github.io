@@ -8,7 +8,7 @@
 
 ## Programul
 
-Drept de intervenție au Ana și Bogdan.
+Drept de intervenție au Ana, Bogdan și Elena.
 
 | Tura | Când | Persoane |
 |---|---|---|

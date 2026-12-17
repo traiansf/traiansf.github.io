@@ -12,7 +12,7 @@ Exemplu didactic pentru Cursul 12, versiunea 8 decembrie 2026. Între 24 decembr
 
 ## Programul
 
-Exemplele folosesc primele patru ture. Drept de intervenție au **Ana** și **Bogdan**.
+Exemplele folosesc primele patru ture. Drept de intervenție au **Ana**, **Bogdan** și **Elena**.
 
 | Tura | Când | Persoane |
 |---|---|---|
@@ -23,15 +23,15 @@ Exemplele folosesc primele patru ture. Drept de intervenție au **Ana** și **Bo
 
 ## Scenarii
 
-Scenariile sunt independente; fiecare pornește de la programul de mai sus.
+Scenariile sunt independente; fiecare pornește de la programul de mai sus. Fiecare scenariu de refuz încalcă o singură regulă.
 
 | Scenariu | Cerere | Rezultat așteptat |
 |---|---|---|
 | S1 — schimb acceptat | `schimbă(Carmen, T1, Dan, T2)` | `acceptat`; T1: Ana, Dan; T2: Bogdan, Carmen |
 | S2 — ture consecutive | `schimbă(Carmen, T1, Elena, T3)` | `refuz`: Carmen ar fi în T3 și T4 (R4) |
-| S3 — fără drept de intervenție | `schimbă(Ana, T3, Carmen, T4)` | `refuz`: în T3 ar rămâne Carmen și Elena (R3) |
+| S3 — fără drept de intervenție | `schimbă(Bogdan, T2, Carmen, T1)` | `refuz`: în T2 ar rămâne Carmen și Dan (R3) |
 | S4 — altă tură | `schimbă(Dan, T1, Carmen, T2)` | `refuz`: Dan nu este în T1 (R5) |
-| S5 — o singură persoană | `schimbă(Dan, T2, Bogdan, T4)` | `refuz`: Bogdan este deja în T2, care ar rămâne cu o singură persoană (R2); în T4 ar rămâne Carmen și Dan (R3) |
+| S5 — o singură persoană | `schimbă(Ana, T1, Elena, T3)` | `refuz`: Ana este deja în T3, care ar rămâne cu o singură persoană (R2) |
 
 ## Mesajul de delegare
 

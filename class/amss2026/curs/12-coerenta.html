@@ -497,12 +497,12 @@ break-inside: avoid;
 <div class="columns">
 <div class="column" style="width:61%;">
 <p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane.</p>
-<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au <strong>Ana</strong> și <strong>Bogdan</strong>.</p>
+<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au <strong>Ana</strong>, <strong>Bogdan</strong> și <strong>Elena</strong>.</p>
 <p><strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
 <ol style="list-style-type: decimal">
 <li><span class="operatie">schimbă(Carmen, T1, Dan, T2)</span></li>
 <li><span class="operatie">schimbă(Carmen, T1, Elena, T3)</span></li>
-<li><span class="operatie">schimbă(Ana, T3, Carmen, T4)</span></li>
+<li><span class="operatie">schimbă(Bogdan, T2, Carmen, T1)</span></li>
 </ol>
 </div><div class="column" style="width:39%;">
 <div class="table-wrap">
@@ -568,7 +568,7 @@ break-inside: avoid;
 </div>
 <div id="pachetul-contractul-și-exemplele" class="slide section level1">
 <h1>Pachetul: contractul și exemplele</h1>
-<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; fiecare exemplu pornește de la el. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana și Bogdan.</p>
+<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; fiecare exemplu pornește de la el. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena.</p>
 <p><strong>Din pachetul analistului</strong> (aceeași captură): contractul, fără intrare și ieșire, și exemplele.</p>
 <div class="columns">
 <div class="column" style="width:47%;">
@@ -630,10 +630,10 @@ break-inside: avoid;
 11.         returnează false
 12. returnează true</code></pre>
 </div><div class="column" style="width:40%;">
-<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; o persoană apare cel mult o dată <span class="nowrap">într-o</span> tură. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
+<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; o persoană apare cel mult o dată <span class="nowrap">într-o</span> tură. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
 </div>
 </div>
-<p>Individual, apoi discutăm: <strong>urmăriți scenariul S3 (fără drept de intervenție), <span class="operatie">schimbă(Ana, T3, Carmen, T4)</span>. Ce întoarce pseudocodul și cum arată programul? Dar pentru <span class="operatie">schimbă(Dan, T2, Bogdan, T4)</span>?</strong></p>
+<p>Individual, apoi discutăm: <strong>urmăriți scenariul S5 (o singură persoană), <span class="operatie">schimbă(Ana, T1, Elena, T3)</span>. Ce întoarce pseudocodul și cum arată programul? Dar pentru scenariul S2 (ture consecutive), <span class="operatie">schimbă(Carmen, T1, Elena, T3)</span>?</strong></p>
 </div>
 <div id="tabelul-de-trasabilitate" class="slide section level1">
 <h1>Tabelul de trasabilitate</h1>
@@ -688,7 +688,7 @@ break-inside: avoid;
 </tbody>
 </table>
 </div>
-<p><strong>Comparația noastră:</strong> pachetul și rezumatul tratează R4 și apartenența din R5, nu R2 și R3: 8 dintre cele 400 de cereri posibile sunt acceptate și încalcă R3. <strong>Cine a pierdut R2 și R3?</strong></p>
+<p><strong>Comparația noastră:</strong> pachetul și rezumatul tratează R4 și apartenența din R5, nu R2 și R3: 6 din cele 400 de cereri posibile sunt acceptate greșit. <strong>Cine a pierdut R2 și R3?</strong></p>
 </div>
 <div id="unde-s-a-pierdut-regula" class="slide section level1 transition">
 <h1 class="transition">Unde <span class="nowrap">s-a</span> pierdut regula?</h1>
@@ -761,7 +761,7 @@ break-inside: avoid;
 </div>
 <div id="trei-evaluatori-aceeași-întrebare" class="slide section level1">
 <h1>Trei evaluatori, aceeași întrebare</h1>
-<p>Am întrebat de trei ori același model AI (Claude Haiku 4.5, 8 decembrie 2026) dacă operația este gata de integrat:</p>
+<p>Am întrebat de trei ori același model AI (Claude Haiku 4.5, 8 și 17 decembrie 2026) dacă operația este gata de integrat:</p>
 <blockquote>
 <p>[…] Începe cu verdictul, pe un rând: <code>GATA</code> sau <code>NU ESTE GATA</code>. Apoi dă constatările, cel mult cinci; pentru fiecare, numește regula și exemplul pe care se sprijină. […]</p>
 </blockquote>
@@ -797,7 +797,7 @@ break-inside: avoid;
 </div>
 <div id="evaluatorul-a-aceeași-sesiune" class="slide section level1">
 <h1>Evaluatorul A: aceeași sesiune</h1>
-<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana și Bogdan. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.</p>
+<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.</p>
 <p><strong>Evaluatorul A (analistul, în aceeași sesiune: a văzut mesajul nostru și pachetul; Claude Haiku 4.5, 8 decembrie 2026);</strong> verdictul și două din cinci constatări:</p>
 <blockquote>
 <p>GATA</p>
@@ -818,13 +818,13 @@ break-inside: avoid;
 </div>
 <div id="evaluatorul-c-sursele-și-pachetul" class="slide section level1">
 <h1>Evaluatorul C: sursele și pachetul</h1>
-<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan). <strong>S5 (o singură persoană), pe pseudocod:</strong> <span class="operatie">schimbă(Dan, T2, Bogdan, T4)</span> întoarce <code>true</code>; T2: Bogdan; T4: Carmen, Dan.</p>
-<p><strong>Evaluatorul C (context nou: regulile, programul și pachetul; Claude Haiku 4.5, 8 decembrie 2026), rularea 03;</strong> verdictul, <code>NU ESTE GATA</code>, și două din cinci constatări:</p>
+<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>S5 (o singură persoană), pe pseudocod:</strong> <span class="operatie">schimbă(Ana, T1, Elena, T3)</span> întoarce <code>true</code>; T1: Carmen, Elena; T3: Ana.</p>
+<p><strong>Evaluatorul C (context nou: regulile, programul și pachetul; Claude Haiku 4.5, 17 decembrie 2026), rularea 03;</strong> verdictul, <code>NU ESTE GATA</code>, și două din cinci constatări:</p>
 <blockquote>
-<p>1. <strong>R3 — intervenție: nu se verifica.</strong> […] Exemplul schimbă(Carmen, T1, Bogdan, T2) demonstrează: T2 devine {Carmen, Dan}, niciuna fără drept de intervenție. Ar trebui respins, dar se acceptă.</p>
-<p>2. <strong>R5 — schimb: precondițiile ambigue.</strong> Contractul nu clarifică dacă <span class="nowrap">a-ul</span> poate apărea și în <span class="nowrap">u-ul</span> inițial […]. Pseudocodul presupune că nu; altfel, R2 (exact doi oameni/tură) ar fi încălcat.</p>
+<p>1. <strong>R3 lipsește din verificări</strong> (R3 — intervenție). Pseudocodul nu verifica dacă după schimb, fiecare tură are cel puțin o persoană cu drept de intervenție. Exemplu: schimbă(Carmen, T1, Bogdan, T2) lasă T2 cu Carmen și Dan, niciun cu drept.</p>
+<p>5. <strong>R2 impliciter, nu explicit</strong> (R2 — efectiv). Pseudocodul presupun că R2 este respectat inițial, dar nu verifica explicit că rămâne respectat după schimb — ar trebui validare clară.</p>
 </blockquote>
-<p>Individual, apoi discutăm: <strong>acceptați, respingeți sau lăsați deschisă fiecare constatare? De ce? Cum ar trebui formulată constatarea 2?</strong></p>
+<p>Individual, apoi discutăm: <strong>acceptați, respingeți sau lăsați deschisă fiecare constatare? De ce? Cum ar trebui formulată constatarea 5?</strong></p>
 </div>
 <div id="decizia-noastră" class="slide section level1">
 <h1>Decizia noastră</h1>

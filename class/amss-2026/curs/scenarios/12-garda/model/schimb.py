@@ -11,7 +11,7 @@ un mesaj de delegare din care lipsea R3 (intervenție).
 from itertools import product
 
 PERSOANE = ['Ana', 'Bogdan', 'Carmen', 'Dan', 'Elena']
-CU_DREPT = {'Ana', 'Bogdan'}
+CU_DREPT = {'Ana', 'Bogdan', 'Elena'}
 TURE = ['T1', 'T2', 'T3', 'T4']
 PROGRAM = {'T1': {'Ana', 'Carmen'}, 'T2': {'Bogdan', 'Dan'},
            'T3': {'Ana', 'Elena'}, 'T4': {'Bogdan', 'Carmen'}}
@@ -84,9 +84,9 @@ if __name__ == '__main__':
     print('=== Scenariile enunțului')
     arata('S1 (schimb acceptat)', 'Carmen', 'T1', 'Dan', 'T2')
     arata('S2 (ture consecutive)', 'Carmen', 'T1', 'Elena', 'T3')
-    arata('S3 (fără drept de intervenție)', 'Ana', 'T3', 'Carmen', 'T4')
+    arata('S3 (fără drept de intervenție)', 'Bogdan', 'T2', 'Carmen', 'T1')
     arata('S4 (altă tură)', 'Dan', 'T1', 'Carmen', 'T2')
-    arata('S5 (o singură persoană)', 'Dan', 'T2', 'Bogdan', 'T4')
+    arata('S5 (o singură persoană)', 'Ana', 'T1', 'Elena', 'T3')
     print()
     print('=== Exemplele de acceptare ale pachetului (toate „Acceptat” în pachet)')
     arata('exemplul 1', 'Carmen', 'T1', 'Bogdan', 'T2')

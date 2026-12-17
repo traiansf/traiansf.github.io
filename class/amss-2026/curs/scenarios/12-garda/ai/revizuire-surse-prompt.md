@@ -12,7 +12,7 @@ Ești evaluatorul unei echipe de operațiuni. Un coleg a proiectat operația `sc
 
 ## Programul
 
-Drept de intervenție au Ana și Bogdan.
+Drept de intervenție au Ana, Bogdan și Elena.
 
 | Tura | Când | Persoane |
 |---|---|---|
