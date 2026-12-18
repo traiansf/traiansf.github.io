@@ -62,11 +62,11 @@ Exemple de întrebări:
 
 | Criteriu | Puncte |
 |---|---:|
-| Formularea problemei și cerințe | 1 |
-| Modelarea domeniului | 1 |
-| Contracte și invarianți | 1 |
-| Stare și comportament | 1 |
-| Responsabilități, coeziune și cuplare | 1 |
-| **Total dosar de proiectare** | **5** |
+| Formularea problemei și cerințe | 1,2 |
+| Modelarea domeniului | 1,2 |
+| Contracte și invarianți | 1,2 |
+| Stare și comportament | 1,2 |
+| Responsabilități, coeziune și cuplare | 1,2 |
+| **Total dosar de proiectare** | **6** |
 
 Profesorul definitivează punctajul pe aceste criterii, ținând cont de clarificările din interviu. Interviul nu are punctaj separat; evaluarea individuală se face prin examenul grilă.

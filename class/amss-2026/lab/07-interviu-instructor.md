@@ -16,4 +16,4 @@ Pentru aproximativ 7–11 echipe într-o grupă, alocați circa 8 minute fiecăr
 
 ## Definitivarea evaluării
 
-Definitivați punctajul echipei pentru dosar pe cele cinci criterii ale dosarului, câte un punct fiecare, pe baza dosarului și a clarificărilor. Notați pe scurt justificările și materialele pe care vă sprijiniți. Interviul nu are punctaj separat; examenul grilă rămâne componenta evaluată individual.
+Definitivați punctajul echipei pentru dosar pe cele cinci criterii ale dosarului, câte 1,2 puncte fiecare (6 puncte în total), pe baza dosarului și a clarificărilor. Notați pe scurt justificările și materialele pe care vă sprijiniți. Interviul nu are punctaj separat; examenul grilă rămâne componenta evaluată individual.

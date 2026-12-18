@@ -91,17 +91,19 @@ Fiecare laborator aplică cele două cursuri care îl precedă. Laboratorul 1 tr
 
 | Componentă | Puncte |
 |---|---:|
-| Dosar de proiectare al echipei | 5 |
+| Dosar de proiectare al echipei | 6 |
 | Examen grilă individual | 3 |
-| Prezență | 1 |
 | Din oficiu | 1 |
+| Bonus pentru prezență | până la 1 |
+
+Nota finală nu depășește 10.
 
 **Restanță / mărire:** 9&nbsp;puncte pentru examenul grilă + 1&nbsp;punct din oficiu.
 
 Feedback pentru proiect la cerere, pe parcursul semestrului. Punctajul pentru dosar se definitivează printr-un interviu de echipă la ultimul laborator.
 
 ::: notes
-Dosarul evaluează cerințele, modelul domeniului, responsabilitățile, contractele și invarianții, starea și comportamentul. Argumentele, alternativele și validarea susțin aceste criterii. Examenul verifică raționamentul pe scenarii, nu memorarea notațiilor. La restanță/mărire: 9 puncte examen + 1 din oficiu, fără reportarea dosarului sau prezenței.
+Dosarul evaluează cerințele, modelul domeniului, responsabilitățile, contractele și invarianții, starea și comportamentul. Argumentele, alternativele și validarea susțin aceste criterii. Examenul verifică raționamentul pe scenarii, nu memorarea notațiilor. La restanță/mărire: 9 puncte examen + 1 din oficiu, fără reportarea dosarului sau a bonusului pentru prezență.
 
 **Organizare:** discuții scurte cu echipele în laboratoare; exercițiile formative nu primesc note separate. Rubrica detaliată este pe pagina proiectului.
 :::
@@ -110,7 +112,7 @@ Dosarul evaluează cerințele, modelul domeniului, responsabilitățile, contrac
 
 # Prezența și pregătirea pentru examinare
 
-**Punctajul pentru prezență:** întâlniri la care ați participat ÷ întâlniri de curs și laborator desfășurate pentru grupa voastră.
+**Bonusul pentru prezență:** întâlniri la care ați participat ÷ întâlniri de curs și laborator desfășurate pentru grupa voastră.
 
 Fiecare întâlnire, de curs sau de laborator, are aceeași pondere; în mod normal sunt 14&nbsp;cursuri și 7&nbsp;laboratoare, plus Laboratorul&nbsp;0 pentru grupele în care s-a ținut.
 
@@ -121,7 +123,7 @@ Fiecare întâlnire, de curs sau de laborator, are aceeași pondere; în mod nor
 - Comparați soluții de proiectare în raport cu constrângerile date.
 
 ::: notes
-Prezența se calculează din ședințele efectiv ținute: cursurile comune și laboratoarele grupei studentului. Anulările nu reduc punctajul; Laboratorul 0 contează numai unde s-a ținut, iar Cursul 14 este inclus. Punctajul rămâne între 0 și 1. Dosarul are o notă de echipă; examenul este individual.
+Prezența se calculează din ședințele efectiv ținute: cursurile comune și laboratoarele grupei studentului. Anulările nu reduc punctajul; Laboratorul 0 contează numai unde s-a ținut, iar Cursul 14 este inclus. Bonusul rămâne între 0 și 1 și se adaugă la celelalte puncte; nota finală nu depășește 10. Dosarul are o notă de echipă; examenul este individual.
 :::
 
 ---

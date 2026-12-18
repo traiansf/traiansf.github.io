@@ -6,7 +6,7 @@ lang: ro-RO
 
 # Proiectul de echipă
 
-Proiectul urmărește **analiza unei probleme și construirea unei soluții de proiectare justificate**. Echipa dezvoltă o specificație și o soluție de proiectare comune, cu contribuțiile membrilor identificabile. Dosarul de proiectare al echipei valorează **5&nbsp;puncte**, iar înțelegerea individuală se evaluează printr-un **examen grilă de 3&nbsp;puncte**. Prezența și punctul din oficiu completează nota până la 10.
+Proiectul urmărește **analiza unei probleme și construirea unei soluții de proiectare justificate**. Echipa dezvoltă o specificație și o soluție de proiectare comune, cu contribuțiile membrilor identificabile. Dosarul de proiectare al echipei valorează **6&nbsp;puncte**, iar înțelegerea individuală se evaluează printr-un **examen grilă de 3&nbsp;puncte**. Punctul din oficiu completează nota până la 10. Prezența aduce un **bonus** de cel mult un punct; nota finală nu depășește 10.
 
 La finalul cursului, ar trebui să puteți, fără AI, să analizați o problemă (mică) necunoscută, să propuneți o soluție de proiectare, să explicați alternative și să urmăriți consecințele unei schimbări, folosind text, schițe sau pseudocod. AI vă poate ajuta să explorați și să produceți mai repede; voi răspundeți pentru cerințele, deciziile și rezultatele pe care le acceptați.
 
@@ -45,7 +45,7 @@ Când treceți de la o etapă la alta, notați ce este stabilit, ce rămâne inc
 
 **Nu sunt obligatorii nici aplicația funcțională, nici ciclul TDD (dezvoltare ghidată de teste).** Puteți folosi modele executabile, simulări, teste sau prototipuri pentru a investiga o întrebare de proiectare. Explicați ce ați verificat, ce ați obținut și care sunt limitele verificării. Dacă implementați un prototip, porniți de la specificația și proiectarea revizuite și urmați apoi succesiunea implementare → teste → revizuire.
 
-## Dosarul de proiectare al echipei&nbsp;— 5&nbsp;puncte
+## Dosarul de proiectare al echipei&nbsp;— 6&nbsp;puncte
 
 Păstrați dosarul în **repository-ul public de pe GitHub sau GitLab anunțat pe Teams**. Dosarul are o sinteză ușor de parcurs și legături către modelele și verificările care susțin afirmațiile sale. Ca reper, **sinteza are aproximativ două pagini**; detaliile pot rămâne în fișierele către care trimite sinteza.
 
@@ -54,12 +54,12 @@ Păstrați dosarul în **repository-ul public de pe GitHub sau GitLab anunțat p
 <!-- table-class: rubric -->
 | Criteriu | Puncte | Ce trebuie să putem verifica |
 |-----------------|-----:|--------------------------------------------|
-| **Formularea problemei și cerințe** | 1 | Beneficiari, obiective și limite clare; cerințe verificabile; ipoteze și întrebări deschise explicite; exemple de acceptare și efectul schimbării unei cerințe. |
-| **Modelarea domeniului** | 1 | Concepte, identități, relații și reguli coerente cu problema; exemple care verifică distincțiile importante; justificarea alegerilor față de alternative. |
-| **Contracte și invarianți** | 1 | Obligații și garanții ale operațiilor importante; reguli care trebuie să rămână adevărate; verificări și contraexemple legate de cerințe. |
-| **Stare și comportament** | 1 | Comportamente și tranziții permise, condiții și efecte; scenarii normale și excepționale care verifică modelul; concordanță cu regulile domeniului. |
-| **Responsabilități, coeziune și cuplare** | 1 | Cine răspunde de fiecare decizie sau comportament important; justificarea grupării responsabilităților, a dependențelor și a interfețelor, prin alternative și prin consecințele unei schimbări. |
-| **Total dosar de proiectare** | **5** | Dosarul se evaluează o singură dată pentru echipă. |
+| **Formularea problemei și cerințe** | 1,2 | Beneficiari, obiective și limite clare; cerințe verificabile; ipoteze și întrebări deschise explicite; exemple de acceptare și efectul schimbării unei cerințe. |
+| **Modelarea domeniului** | 1,2 | Concepte, identități, relații și reguli coerente cu problema; exemple care verifică distincțiile importante; justificarea alegerilor față de alternative. |
+| **Contracte și invarianți** | 1,2 | Obligații și garanții ale operațiilor importante; reguli care trebuie să rămână adevărate; verificări și contraexemple legate de cerințe. |
+| **Stare și comportament** | 1,2 | Comportamente și tranziții permise, condiții și efecte; scenarii normale și excepționale care verifică modelul; concordanță cu regulile domeniului. |
+| **Responsabilități, coeziune și cuplare** | 1,2 | Cine răspunde de fiecare decizie sau comportament important; justificarea grupării responsabilităților, a dependențelor și a interfețelor, prin alternative și prin consecințele unei schimbări. |
+| **Total dosar de proiectare** | **6** | Dosarul se evaluează o singură dată pentru echipă. |
 
 Validarea și rezultatele ei, compararea alternativelor și analiza schimbării se evaluează în cadrul celor cinci criterii. Explicați ce arată fiecare verificare și care sunt limitele ei; aceste aspecte fac parte din calitatea fiecărei decizii de analiză sau proiectare.
 
@@ -101,18 +101,18 @@ Pregătiți-vă să identificați o ipoteză nejustificată, să comparați vari
 
 | Componentă | Puncte | Nivel de evaluare |
 |---|---:|---|
-| Dosar de proiectare | 5 | Echipă |
+| Dosar de proiectare | 6 | Echipă |
 | Examen grilă | 3 | Individual |
-| Prezență | 1 | Individual |
 | Din oficiu | 1 | Individual |
 | **Total** | **10** | |
+| Bonus pentru prezență | până la 1 | Individual |
 
-Pentru dosar se acordă un punctaj de echipă; examenul grilă și prezența se contabilizează individual.
+Pentru dosar se acordă un punctaj de echipă; examenul grilă și bonusul pentru prezență se contabilizează individual. **Nota finală = dosar + examen grilă + punctul din oficiu + bonusul pentru prezență, cel mult 10.**
 
-Punctul de prezență se acordă proporțional cu participarea la **cursuri și laboratoare**, fiecare întâlnire având aceeași pondere:
+Bonusul pentru prezență se acordă proporțional cu participarea la **cursuri și laboratoare**, fiecare întâlnire având aceeași pondere:
 
-**Punctaj prezență = numărul întâlnirilor la care ați participat / numărul total al întâlnirilor desfășurate și contabilizate.**
+**Bonus pentru prezență = numărul întâlnirilor la care ați participat / numărul total al întâlnirilor desfășurate și contabilizate.**
 
 Pentru 14&nbsp;cursuri și 7&nbsp;laboratoare, numitorul este 21. Cursul&nbsp;14, cu examenul și reflecția, se contabilizează ca oricare alt curs. Laboratorul&nbsp;0 se contabilizează pentru grupele în care s-a ținut, iar pentru ele numitorul este 22. Întâlnirile anulate nu intră în numitor; acesta reflectă întâlnirile efectiv desfășurate și contabilizate pentru grupa voastră.
 
-La restanță sau la mărire, nota se calculează astfel: **9&nbsp;puncte pentru examenul grilă + 1&nbsp;punct din oficiu = 10**. Examenul urmărește aceleași competențe de analiză și proiectare. Punctajele pentru dosarul de proiectare și pentru prezență nu se reportează în această notă.
+La restanță sau la mărire, nota se calculează astfel: **9&nbsp;puncte pentru examenul grilă + 1&nbsp;punct din oficiu = 10**. Examenul urmărește aceleași competențe de analiză și proiectare. Punctajul pentru dosarul de proiectare și bonusul pentru prezență nu se reportează în această notă.

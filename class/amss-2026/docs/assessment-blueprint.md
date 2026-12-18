@@ -1,6 +1,6 @@
 # AMSS 2026/2027 — Assessment blueprint
 
-Instructor working document. The confirmed allocation is **5 points for the team design dossier + 3 points for an individual scenario-based multiple-choice examination + 1 point for attendance + 1 automatic point**. There is no scheduled checkpoint, separately graded individual decision note, or mandatory per-student oral defense. Teams may request feedback throughout the semester. The instructor pre-reads each dossier and finalizes its five-point team score in a Lab 7 interview about unclear points, using the published dossier criteria; the interview carries no separate score.
+Instructor working document. The confirmed allocation is **6 points for the team design dossier + 3 points for an individual scenario-based multiple-choice examination + 1 automatic point**, plus an **attendance bonus of at most 1 point**, with the final grade capped at 10 (instructor's decision of 18 December 2026; formerly 5 points for the dossier and 1 point for attendance). There is no scheduled checkpoint, separately graded individual decision note, or mandatory per-student oral defense. Teams may request feedback throughout the semester. The instructor pre-reads each dossier and finalizes its six-point team score in a Lab 7 interview about unclear points, using the published dossier criteria; the interview carries no separate score.
 
 The confirmed resit allocation, which also applies to grade-improvement attempts (restanță / mărire), is **9 points for a scenario-based multiple-choice examination + 1 automatic point**. Dossier and attendance scores do not carry over. The resit must sample the breadth of the course individually, including reasoning about design alternatives, validation, and change.
 
@@ -40,8 +40,8 @@ Use prose, small tables, sketches, or familiar pseudocode. Supply any representa
 
 Let C be correct answers and N the number of scored questions. With the proposed equal-weight, correct-count scoring:
 
-- **Regular exam component = 3 × C / N.** The regular final grade combines this component with the dossier (up to 5), attendance (up to 1), and the automatic point.
-- **Resit exam component = 9 × C / N; resit final grade = 9 × C / N + 1.** Add neither the dossier nor attendance.
+- **Regular exam component = 3 × C / N.** The regular final grade combines this component with the dossier (up to 6), the automatic point and the attendance bonus (up to 1), capped at 10.
+- **Resit exam component = 9 × C / N; resit final grade = 9 × C / N + 1.** Add neither the dossier nor the attendance bonus.
 
 An incorrect or unanswered item would earn no credit; **no negative marking is proposed**. The point allocations above are confirmed, while equal weighting, treatment of wrong answers, and rounding are scoring proposals to finalize. Do not round each item separately; announce the final rounding rule with the examination instructions.
 
@@ -49,20 +49,20 @@ Keep attendance and the automatic point separate. Do not introduce an examinatio
 
 The question-count denominator is the number of scored items on the student's form, not the examination's point allocation. With the proposed counts, it is 24 for the regular examination and 36 for the resit.
 
-## Team dossier alignment — proposed five-point rubric
+## Team dossier alignment — six-point rubric
 
-Assess the shared dossier once per team. Give **one point to each of the five priorities**. Validation, alternatives, and change reasoning supply evidence within the relevant criterion rather than creating a sixth point.
+Assess the shared dossier once per team. Give **1.2 points to each of the five priorities**. Validation, alternatives, and change reasoning supply evidence within the relevant criterion rather than creating a sixth criterion.
 
 | Criterion | Points | Inspectable evidence |
 |---|---:|---|
-| Problem framing and requirements | 1 | Clear goal and boundary; agreed rules distinguished from assumptions/questions; acceptance examples that test the intended outcomes; a changed requirement identified explicitly. |
-| Domain modeling | 1 | Concepts, identities, relationships, and rules fit the problem; examples justify important distinctions; the model can represent the claimed scenarios. |
-| Contracts and invariants | 1 | Important operations have precise obligations and success/rejection outcomes; persistent rules are stated; checks or counterexamples support the claimed guarantees and expose their limits. |
-| State and behavior | 1 | Legal transitions, guards, interactions, and relevant exceptional behavior agree with the requirements; traces or model analysis support the interpretation; intended terminal states are distinguished from blocked progress. |
-| Responsibilities, cohesion, and coupling | 1 | Rule enforcement and behavior have clear owners; dependencies and boundaries are justified; an alternative and a change-impact analysis explain the selected allocation. |
-| **Total** | **5** | Evidence may support several criteria, but each criterion scores its own learning outcome. |
+| Problem framing and requirements | 1.2 | Clear goal and boundary; agreed rules distinguished from assumptions/questions; acceptance examples that test the intended outcomes; a changed requirement identified explicitly. |
+| Domain modeling | 1.2 | Concepts, identities, relationships, and rules fit the problem; examples justify important distinctions; the model can represent the claimed scenarios. |
+| Contracts and invariants | 1.2 | Important operations have precise obligations and success/rejection outcomes; persistent rules are stated; checks or counterexamples support the claimed guarantees and expose their limits. |
+| State and behavior | 1.2 | Legal transitions, guards, interactions, and relevant exceptional behavior agree with the requirements; traces or model analysis support the interpretation; intended terminal states are distinguished from blocked progress. |
+| Responsibilities, cohesion, and coupling | 1.2 | Rule enforcement and behavior have clear owners; dependencies and boundaries are justified; an alternative and a change-impact analysis explain the selected allocation. |
+| **Total** | **6** | Evidence may support several criteria, but each criterion scores its own learning outcome. |
 
-Suggested marking anchors within a criterion: **1** for a coherent, justified account supported by relevant evidence; **0.5** for a useful account with a material gap or inconsistency; **0** when the required understanding is absent or contradicted. Intermediate scores may distinguish partial achievement; calibrate anchors on a few dossiers before marking the cohort.
+Suggested marking anchors within a criterion: **1.2** for a coherent, justified account supported by relevant evidence; **0.6** for a useful account with a material gap or inconsistency; **0** when the required understanding is absent or contradicted. Intermediate scores may distinguish partial achievement; calibrate anchors on a few dossiers before marking the cohort.
 
 A concise team synthesis should link to the supporting artifacts and review evidence. Evaluate substantive reasoning, not document volume, diagram counts, discovered-defect quotas, or use of named patterns. A working application is not required; scenarios, models, and focused prototypes can support validation. Handoffs and separately contextualized review should show which claims humans checked and why they accepted, rejected, or deferred them.
 

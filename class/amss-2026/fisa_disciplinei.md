@@ -159,13 +159,13 @@ Disciplina dezvoltă capacitatea de a analiza o problemă necunoscută, de a for
 | Tip activitate | 9.1. Criterii de evaluare | 9.2. Metode de evaluare | 9.3. Pondere din nota finală |
 |---|---|---|---:|
 | 9.4. Curs | Aplicarea principiilor de analiză și proiectare în scenarii scurte: interpretarea cerințelor, modelarea domeniului, responsabilități și dependențe, contracte și invarianți, stare și comportament, interpretarea rezultatelor validării. | Examen grilă individual, bazat pe scenarii, fără AI | 30% |
-| 9.4. Curs | Participarea la cursuri și laboratoare | Prezență, proporțional cu întâlnirile desfășurate | 10% |
+| 9.4. Curs | Participarea la cursuri și laboratoare | Prezență, proporțional cu întâlnirile desfășurate | bonus de cel mult 10%; nota finală nu depășește 10 |
 | 9.4. Curs | Punct din oficiu | — | 10% |
 | 9.5.1. Seminar | — | — | — |
 | 9.5.2. Laborator | Exerciții formative, fără notare separată; prezența se contabilizează la 9.4 | — | — |
-| 9.5.3. Proiect | Dosarul de proiectare al echipei, pe cinci criterii egale: formularea problemei și cerințe; modelarea domeniului; contracte și invarianți; stare și comportament; responsabilități, coeziune și cuplare. Contribuțiile membrilor trebuie să fie identificabile. | Evaluarea dosarului din repository-ul public, finalizată printr-un interviu de susținere cu echipa | 50% |
+| 9.5.3. Proiect | Dosarul de proiectare al echipei, pe cinci criterii egale: formularea problemei și cerințe; modelarea domeniului; contracte și invarianți; stare și comportament; responsabilități, coeziune și cuplare. Contribuțiile membrilor trebuie să fie identificabile. | Evaluarea dosarului din repository-ul public, finalizată printr-un interviu de susținere cu echipa | 60% |
 
-La restanță și la mărire, nota este formată din examenul grilă (90%) și punctul din oficiu (10%); punctajele pentru dosar și prezență nu se reportează.
+La restanță și la mărire, nota este formată din examenul grilă (90%) și punctul din oficiu (10%); punctajul pentru dosar și bonusul pentru prezență nu se reportează.
 
 **Standard minim de performanță:**
 
