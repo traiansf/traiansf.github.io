@@ -1,6 +1,6 @@
 # Enunț — garda de sărbători
 
-Exemplu didactic pentru Cursul 12, versiunea 8 decembrie 2026. Între 24 decembrie și 2 ianuarie, serviciile unei firme mici de găzduire web sunt supravegheate de echipa de operațiuni, în **ture de gardă** (on-call). **Registrul turelor**, componenta pe care o proiectăm, ține programul și acceptă sau refuză schimburile de ture cerute de colegi. Proiectarea operației de schimb a fost delegată unui asistent AI; primim un pachet, cu rezumatul lui.
+Exemplu didactic pentru Cursul 12, versiunea 17 decembrie 2026. Între 24 decembrie și 2 ianuarie, serviciile unei firme mici de găzduire web sunt monitorizate de echipa de operațiuni, în **ture de gardă** (on-call). **Registrul turelor**, componenta pe care o proiectăm, ține programul și acceptă sau refuză schimburile de ture cerute de colegi. Proiectarea operației de schimb a fost delegată unui asistent AI; primim un pachet, cu rezumatul lui.
 
 ## Reguli convenite cu șeful de echipă
 
@@ -23,7 +23,7 @@ Exemplele folosesc primele patru ture. Drept de intervenție au **Ana**, **Bogda
 
 ## Scenarii
 
-Scenariile sunt independente; fiecare pornește de la programul de mai sus. Fiecare scenariu de refuz încalcă o singură regulă.
+Scenariile sunt independente; fiecare pornește de la programul de mai sus. În program, o persoană apare cel mult o dată într-o tură. Fiecare scenariu de refuz încalcă o singură regulă.
 
 | Scenariu | Cerere | Rezultat așteptat |
 |---|---|---|
@@ -35,7 +35,7 @@ Scenariile sunt independente; fiecare pornește de la programul de mai sus. Fiec
 
 ## Mesajul de delegare
 
-Mesajul nostru către analist (asistentul AI care proiectează operația): predarea sarcinii. L-am scris noi, din memorie, pentru acest exemplu: regulile sunt rezumate, iar R3 lipsește. Este primul paragraf al promptului [`ai/delegare-prompt.md`](ai/delegare-prompt.md); al doilea paragraf fixează numai forma răspunsului.
+Mesajul nostru către analist (asistentul AI care proiectează operația): predarea sarcinii. L-am scris noi, din memorie, pentru acest exemplu: regulile sunt rezumate, R3 lipsește, iar din R5 lipsește `refuz` când a nu este în t sau b nu este în u. Este primul paragraf al promptului [`ai/delegare-prompt.md`](ai/delegare-prompt.md); al doilea paragraf fixează numai forma răspunsului.
 
 > Proiectează operația `schimbă(a, t, b, u)` a registrului turelor de gardă: persoana a, din tura t, face schimb cu persoana b, din tura u. Regulile programului: fiecare tură are exact două persoane; nimeni nu este în două ture consecutive (T1 și T2 sunt consecutive, la fel T2 și T3 și așa mai departe). Un schimb care ar încălca regulile este refuzat, fără modificări. Programul de azi: T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. Vreau contractul operației, pseudocodul, exemple de acceptare și un rezumat de cel mult patru propoziții.
 
@@ -82,4 +82,4 @@ Captură reală, redată integral și neschimbată: răspunsul asistentului AI (
 
 ## Întrebările discuției
 
-Ce afirmație a rezumatului verificăm întâi și de ce? Ce reguli convenite nu se regăsesc în rezumat? Unde s-a pierdut fiecare: în rezumat, în pachet sau în mesajul nostru? Ce verificare o arată? Ce trebuie corectat și în câte locuri? Ce primește un evaluator (agent AI de revizuire) ca să poată găsi omisiunea?
+Ce afirmație a rezumatului verificăm întâi și de ce? Ce reguli convenite nu se regăsesc în rezumat? Unde s-a pierdut fiecare: în rezumat, în pachet sau în mesajul nostru? Ce verificare arată pierderea? Ce trebuie corectat și în câte locuri? Ce primește un evaluator (agent AI de revizuire) ca să poată găsi omisiunea?

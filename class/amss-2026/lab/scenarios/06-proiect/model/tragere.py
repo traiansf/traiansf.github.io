@@ -1,4 +1,4 @@
-"""Mini-dosarul „Secret Santa al echipei” (Laboratorul 6): ce trageri respectă cerințele.
+"""Minidosarul „Secret Santa pe Discord” (Laboratorul 6): ce trageri respectă cerințele.
 
 Utilizare: python tragere.py > rezultate.txt
 Nu are dependențe; ieșirea este aceeași la fiecare rulare (generatorul de numere
@@ -13,7 +13,7 @@ import itertools
 import random
 
 CEI_CINCI = ['Irina', 'Matei', 'Oana', 'Radu', 'Sara']
-CEI_TREI = ['Irina', 'Matei', 'Oana']
+CEI_TREI = ['Irina', 'Oana', 'Sara']
 EXCLUDERE = [('Irina', 'Oana')]
 # perechile de anul trecut, cum și le amintesc participanții: cine cui a dăruit
 ANUL_TRECUT = [('Irina', 'Matei'), ('Matei', 'Oana'), ('Oana', 'Radu'),
@@ -84,7 +84,7 @@ print(f'trageri: 1000; încălcări ale lui R3 sau R4: {incalcari}')
 print(f'amestecări pentru o tragere: în medie {sum(amestecari) / 1000:.1f}, cel mult {max(amestecari)}')
 
 print()
-print('=== S1 (trei participanți, o excludere): D1 cu Irina, Matei, Oana și excluderea (Irina, Oana)')
+print('=== S1 (trei participanți, o excludere): D1 cu Irina, Oana, Sara și excluderea (Irina, Oana)')
 for cine in CEI_TREI:
     permise = [cui for cui in CEI_TREI if respecta({cine: cui}, EXCLUDERE)]
     print(f'{cine} poate dărui: {", ".join(permise)}')
@@ -95,18 +95,18 @@ else:
     print('D1:', arata(tragere))
 
 print()
-print('=== S2 (organizatorul): ce conține foaia de calcul după D3')
+print('=== S2 (organizatoarea): ce conține foaia de calcul după D3')
 tragere, _ = d1(CEI_CINCI, EXCLUDERE, random.Random(2026))
-print('foaia organizatorului:', arata(tragere))
-print('organizatorul poate citi toate cele', len(tragere), 'perechi')
+print('foaia organizatoarei:', arata(tragere))
+print('organizatoarea poate citi toate cele', len(tragere), 'perechi')
 
 print()
 print('=== C1 (anul trecut): nimeni nu are același destinatar ca anul trecut')
 print('anul trecut, din amintirile participanților:',
       ', '.join(f'{cine} → {cui}' for cine, cui in ANUL_TRECUT))
-numara('C1 ca regulă proprie (este interzis numai destinatarul de anul trecut), fără excluderi',
+numara('C1 ca o condiție proprie (este interzis numai destinatarul de anul trecut), fără excluderi',
        CEI_CINCI, (), ANUL_TRECUT, 'R2, R3 și C1')
-valide = numara('C1 ca regulă proprie, cu excluderea (Irina, Oana)',
+valide = numara('C1 ca o condiție proprie, cu excluderea (Irina, Oana)',
                 CEI_CINCI, EXCLUDERE, ANUL_TRECUT, 'R2–R4 și C1')
 print('   de exemplu:', arata(valide[0]))
 numara('modificare locală: perechile de anul trecut ca excluderi R4, fără excluderea (Irina, Oana)',

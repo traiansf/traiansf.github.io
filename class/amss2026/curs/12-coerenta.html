@@ -491,20 +491,17 @@ break-inside: avoid;
 </ul>
 <p><strong>Ce poate merge prost dacă schimburile se fac numai prin mesaje între colegi?</strong></p>
 </div>
-<div id="registrul-turelor" class="slide section level1">
-<h1>Registrul turelor</h1>
-<p><strong>R5 (schimb):</strong> <span class="operatie">schimbă(a, t, b, u)</span> mută persoana a din tura t în u și persoana b din u în t. Schimbul este <code>acceptat</code> numai dacă a este în t, b este în u și noul program respectă <span class="nowrap">R2–R4;</span> altfel, <strong>registrul turelor</strong> întoarce <code>refuz</code>, fără modificări.</p>
+<div id="trei-cereri-de-schimb" class="slide section level1">
+<h1>Trei cereri de schimb</h1>
 <div class="columns">
-<div class="column" style="width:61%;">
+<div class="column" style="width:57%;">
 <p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane.</p>
-<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au <strong>Ana</strong>, <strong>Bogdan</strong> și <strong>Elena</strong>.</p>
+<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena.</p>
 <p><strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
-<ol style="list-style-type: decimal">
-<li><span class="operatie">schimbă(Carmen, T1, Dan, T2)</span></li>
-<li><span class="operatie">schimbă(Carmen, T1, Elena, T3)</span></li>
-<li><span class="operatie">schimbă(Bogdan, T2, Carmen, T1)</span></li>
-</ol>
-</div><div class="column" style="width:39%;">
+<p><strong>S1:</strong> <span class="operatie">schimbă(Carmen, T1, Dan, T2)</span><br />
+<strong>S2:</strong> <span class="operatie">schimbă(Carmen, T1, Elena, T3)</span><br />
+<strong>S3:</strong> <span class="operatie">schimbă(Bogdan, T2, Carmen, T1)</span></p>
+</div><div class="column" style="width:41%;">
 <div class="table-wrap">
 <table>
 <thead>
@@ -535,22 +532,23 @@ break-inside: avoid;
 </div>
 </div>
 </div>
-<p>Individual, apoi discutăm: <strong>fiecare cerere, pe programul din tabel: acceptat sau refuz, și după ce regulă?</strong></p>
+<p><strong>R5 (schimb):</strong> <span class="operatie">schimbă(a, t, b, u)</span> mută persoana a din tura t în u și persoana b din u în t. Schimbul este <code>acceptat</code> numai dacă a este în t, b este în u și noul program respectă <span class="nowrap">R2–R4;</span> altfel, registrul întoarce <code>refuz</code>, fără modificări.</p>
+<p>Individual, apoi discutăm: <strong>cererile pornesc toate de la programul din tabel. <code>acceptat</code> sau <code>refuz</code>? Ce regulă <span class="nowrap">s-ar</span> încălca?</strong></p>
 </div>
 <div id="coerență-trasabilitate-supraveghere" class="slide section level1">
 <h1>Coerență, trasabilitate, supraveghere</h1>
-<p>Am delegat proiectarea operației <span class="operatie">schimbă</span>; primim un <strong>pachet</strong>, cu <strong>rezumatul</strong> lui.</p>
+<p>Am delegat proiectarea operației <span class="operatie">schimbă</span> unui <strong>analist</strong> (un asistent AI). Primim un <strong>pachet</strong>: contract, pseudocod, exemple de acceptare și un <strong>rezumat</strong>, pe care îl citim întâi.</p>
 <ul>
-<li><strong>Coerență:</strong> regulile, proiectarea, verificările și rezumatul spun același lucru.</li>
-<li><strong>Trasabilitate:</strong> de la fiecare regulă există un drum până la decizia care o aplică și până la verificarea care o arată.</li>
+<li><strong>Coerență:</strong> proiectarea, verificările și rezumatul spun același lucru ca <strong>sursele</strong>: regulile și datele.</li>
+<li><strong>Trasabilitate:</strong> fiecare regulă are un drum la decizia care o aplică și la verificarea care arată că este respectată.</li>
 <li><strong>Supraveghere:</strong> verificăm o sarcină delegată fără să o refacem.</li>
 </ul>
 <p>Întrebările de azi:</p>
 <ul>
-<li>Ce afirmă rezumatul și ce se poate verifica din ce afirmă?</li>
-<li>Ce regulă <span class="nowrap">s-a</span> pierdut pe drum, unde <span class="nowrap">s-a</span> pierdut și cât costă?</li>
+<li>Ce afirmă rezumatul și ce putem verifica numai din el?</li>
+<li>Ce regulă <span class="nowrap">s-a</span> pierdut pe drum, unde <span class="nowrap">s-a</span> pierdut și cât costă corecția?</li>
 <li>Ce verificăm întâi, când nu putem verifica tot?</li>
-<li>Ce trebuie să vadă un evaluator (agent AI de revizuire) ca să găsească omisiunea?</li>
+<li>Ce trebuie să vadă un evaluator (agent AI de revizuire) ca să găsească regula pierdută?</li>
 </ul>
 </div>
 <div id="am-delegat-proiectarea" class="slide section level1 transition">
@@ -559,17 +557,17 @@ break-inside: avoid;
 </div>
 <div id="rezumatul-primit" class="slide section level1">
 <h1>Rezumatul primit</h1>
-<p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție. <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive. <strong>R5 (schimb):</strong> schimbul este acceptat numai dacă a este în t, b este în u, iar programul de după schimb respectă <span class="nowrap">R2–R4;</span> altfel rezultatul este <code>refuz</code>, fără modificări.</p>
+<p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție. <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive. <strong>R5 (schimb):</strong> schimbul este <code>acceptat</code> numai dacă a este în t, b este în u, iar programul de după schimb respectă <span class="nowrap">R2–R4;</span> altfel rezultatul este <code>refuz</code>, fără modificări.</p>
 <p><strong>Rezumatul analistului</strong> (asistentul AI căruia <span class="nowrap">i-am</span> delegat proiectarea; Claude Haiku 4.5, 8 decembrie 2026), integral:</p>
 <blockquote>
 <p>Operația schimbă(a, t, b, u) interschimbă pozițiile persoanelor a și b din turele t și u. Schimbul se acceptă dacă ambele persoane sunt în turele specificate și rezultatul nu încalcă regula turilor consecutive. Regula interzice orice persoană să fie în două turi consecutive (T_i și T_{i+1}). În caz de încălcare, schimbul se respinge și programul rămâne nemodificat.</p>
 </blockquote>
-<p>Individual, apoi discutăm: <strong>ce reguli regăsiți în rezumat? Ce lipsește? Ați integra operația pe baza rezumatului? Ce ați căuta întâi în pachet?</strong></p>
+<p>Individual, apoi discutăm: <strong>ce reguli regăsiți în rezumat și ce reguli lipsesc? Dacă o regulă lipsește din rezumat, înseamnă că pachetul nu o aplică? Ce ați căuta întâi în pachet?</strong></p>
 </div>
 <div id="pachetul-contractul-și-exemplele" class="slide section level1">
 <h1>Pachetul: contractul și exemplele</h1>
-<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; fiecare exemplu pornește de la el. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena.</p>
-<p><strong>Din pachetul analistului</strong> (aceeași captură): contractul, fără intrare și ieșire, și exemplele.</p>
+<p><strong>Turele:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> fiecare tură are exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
+<p><strong>Analistul AI</strong>, contractul (fără rândurile „Intrare” și „Ieșire”) și exemplele:</p>
 <div class="columns">
 <div class="column" style="width:47%;">
 <blockquote>
@@ -610,13 +608,13 @@ break-inside: avoid;
 </div>
 </div>
 </div>
-<p>Individual, apoi discutăm: <strong>cum arată programul după primul exemplu? Ce regulă încalcă?</strong></p>
+<p>Individual, apoi discutăm: <strong>ce exemplu încalcă regulile? Ce fel de exemplu lipsește? În contract, când este acceptat un schimb?</strong></p>
 </div>
 <div id="pachetul-pseudocodul" class="slide section level1">
 <h1>Pachetul: pseudocodul</h1>
 <div class="columns">
 <div class="column" style="width:59%;">
-<p><strong>Pseudocodul</strong> (analistul AI, aceeași captură), integral:</p>
+<p><strong>Pseudocodul analistului AI</strong>, integral:</p>
 <pre class="text" tabindex="0"><code>1. dacă a nu e în tura[t] sau b nu e în tura[u]:
 2.     returnează false
 3. salvează starea curentă
@@ -630,65 +628,61 @@ break-inside: avoid;
 11.         returnează false
 12. returnează true</code></pre>
 </div><div class="column" style="width:40%;">
-<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen; o persoană apare cel mult o dată <span class="nowrap">într-o</span> tură. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
+<p><strong>Programul turelor:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. O persoană apare cel mult o dată <span class="nowrap">într-o</span> tură. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
 </div>
 </div>
-<p>Individual, apoi discutăm: <strong>urmăriți scenariul S5 (o singură persoană), <span class="operatie">schimbă(Ana, T1, Elena, T3)</span>. Ce întoarce pseudocodul și cum arată programul? Dar pentru scenariul S2 (ture consecutive), <span class="operatie">schimbă(Carmen, T1, Elena, T3)</span>?</strong></p>
+<p><strong>Din fiecare tură iese o persoană și intră una. Mai trebuie verificată R2 (efectiv)?</strong></p>
+<div class="deck-pause"></div>
+<p>Individual, apoi discutăm: <strong>ce întoarce <span class="operatie">schimbă(Ana, T1, Elena, T3)</span>? Dar S2 (ture consecutive), <span class="operatie">schimbă(Carmen, T1, Elena, T3)</span>? Ce ture rezultă?</strong></p>
 </div>
 <div id="tabelul-de-trasabilitate" class="slide section level1">
 <h1>Tabelul de trasabilitate</h1>
-<p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție. <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive. <strong>R5 (schimb)</strong> adaugă: dacă a nu este în t sau b nu este în u, registrul întoarce <code>refuz</code>, fără modificări.</p>
+<p>O regulă neaplicată este o <strong>omisiune</strong>; una pomenită, dar neverificată, rămâne o <strong>afirmație</strong>.</p>
 <div class="table-wrap">
 <table>
 <colgroup>
-<col width="15%" />
-<col width="16%" />
-<col width="26%" />
+<col width="49%" />
 <col width="19%" />
-<col width="22%" />
+<col width="17%" />
+<col width="13%" />
 </colgroup>
 <thead>
 <tr>
-<th align="left">Unde</th>
-<th align="left">R2 (efectiv)</th>
-<th align="left">R3 (intervenție)</th>
-<th align="left">R4 (odihnă)</th>
-<th align="left">R5 (schimb)</th>
+<th align="left">Regula</th>
+<th align="left">Decizia</th>
+<th align="left">Verificarea</th>
+<th align="left">Rezumat</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">Contract</td>
+<td align="left">R2 (efectiv): fiecare tură are exact două persoane.</td>
 <td align="left">—</td>
 <td align="left">—</td>
 <td align="left">—</td>
-<td align="left">ca precondiție</td>
 </tr>
 <tr>
-<td align="left">Pseudocod</td>
-<td align="left">—</td>
-<td align="left">—</td>
-<td align="left">rândurile <span class="nowrap">8–11</span></td>
-<td align="left">rândurile <span class="nowrap">1–3,</span> 10</td>
-</tr>
-<tr>
-<td align="left">Exemple</td>
+<td align="left">R3 (intervenție): în fiecare tură, cel puțin o persoană are drept de intervenție.</td>
 <td align="left">—</td>
 <td align="left">exemplul 1 o încalcă</td>
-<td align="left">niciun refuz</td>
-<td align="left">niciun refuz</td>
+<td align="left">—</td>
 </tr>
 <tr>
-<td align="left">Rezumat</td>
-<td align="left">—</td>
-<td align="left">—</td>
+<td align="left">R4 (odihnă): nimeni nu este în două ture consecutive.</td>
+<td align="left">pseudocod <span class="nowrap">8–11</span></td>
+<td align="left">niciun refuz</td>
 <td align="left">da</td>
+</tr>
+<tr>
+<td align="left">R5 (schimb): dacă a nu este în t sau b nu este în u, registrul întoarce <code>refuz</code>.</td>
+<td align="left">pseudocod <span class="nowrap">1–2;</span> precondiție</td>
+<td align="left">niciun refuz</td>
 <td align="left">da</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>Comparația noastră:</strong> pachetul și rezumatul tratează R4 și apartenența din R5, nu R2 și R3: 6 din cele 400 de cereri posibile sunt acceptate greșit. <strong>Cine a pierdut R2 și R3?</strong></p>
+<p><strong>Care reguli sunt omisiuni și care rămân afirmații? Este pachetul coerent cu regulile?</strong></p>
 </div>
 <div id="unde-s-a-pierdut-regula" class="slide section level1 transition">
 <h1 class="transition">Unde <span class="nowrap">s-a</span> pierdut regula?</h1>
@@ -696,48 +690,66 @@ break-inside: avoid;
 </div>
 <div id="mesajul-nostru-de-delegare" class="slide section level1">
 <h1>Mesajul nostru de delegare</h1>
-<p><strong>Ce <span class="nowrap">i-am</span> scris analistului</strong> (predarea sarcinii); urmau numai cerințe despre forma răspunsului:</p>
+<p><strong>Ce <span class="nowrap">i-am</span> scris analistului AI</strong> (predarea sarcinii); un al doilea paragraf fixa forma răspunsului:</p>
 <blockquote>
 <p>Proiectează operația <span class="operatie">schimbă(a, t, b, u)</span> a registrului turelor de gardă: persoana a, din tura t, face schimb cu persoana b, din tura u. Regulile programului: fiecare tură are exact două persoane; nimeni nu este în două ture consecutive (T1 și T2 sunt consecutive, la fel T2 și T3 și așa mai departe). Un schimb care ar încălca regulile este refuzat, fără modificări. Programul de azi: T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. Vreau contractul operației, pseudocodul, exemple de acceptare și un rezumat de cel mult patru propoziții.</p>
 </blockquote>
-<p><strong>Regulile convenite:</strong> R2 (efectiv): fiecare tură are exact două persoane. R3 (intervenție): în fiecare tură, cel puțin o persoană are drept de intervenție. R4 (odihnă): nimeni nu este în două ture consecutive.</p>
-<p>Individual, apoi discutăm: <strong>ce regulă lipsește din mesaj? Ce regulă a primit analistul și nu a <span class="nowrap">aplicat-o?</span> Ce ar fi trebuit să conțină mesajul?</strong></p>
+<p><strong>Regulile convenite:</strong> R2 (efectiv): fiecare tură are exact două persoane. R3 (intervenție): în fiecare tură, cel puțin o persoană are drept de intervenție. R4 (odihnă): nimeni nu este în două ture consecutive. R5 (schimb): dacă a nu este în t sau b nu este în u, registrul întoarce <code>refuz</code>, fără modificări.</p>
+<p>Individual, apoi discutăm: <strong>este fiecare regulă în mesaj? Dacă este, o aplică pachetul? Ce ar fi trebuit să conțină mesajul?</strong></p>
+</div>
+<div id="drumul-sarcinii" class="slide section level1">
+<h1>Drumul sarcinii</h1>
+<img role="img" src="data:image/svg+xml;base64,PHN2ZyBpZD0ibXktc3ZnIiB3aWR0aD0iMTAwJSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgY2xhc3M9ImZsb3djaGFydCIgc3R5bGU9Im1heC13aWR0aDogMTAyNS44NHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiB3aGl0ZTsiIHZpZXdCb3g9IjQgNCAxMDI1Ljg0Mzc1IDI2OSIgcm9sZT0iZ3JhcGhpY3MtZG9jdW1lbnQgZG9jdW1lbnQiIGFyaWEtcm9sZWRlc2NyaXB0aW9uPSJmbG93Y2hhcnQtdjIiIGFyaWEtZGVzY3JpYmVkYnk9ImNoYXJ0LWRlc2MtbXktc3ZnIiBhcmlhLWxhYmVsbGVkYnk9ImNoYXJ0LXRpdGxlLW15LXN2ZyI+PHRpdGxlIGlkPSJjaGFydC10aXRsZS1teS1zdmciPkRydW11bCBzYXJjaW5paSBkZWxlZ2F0ZTwvdGl0bGU+PGRlc2MgaWQ9ImNoYXJ0LWRlc2MtbXktc3ZnIj5EaW4gc3Vyc2VsZSBSMeKAk1I1IMiZaSBkYXRlIGFtIHNjcmlzLCBkaW4gbWVtb3JpZSwgbWVzYWp1bCBkZSBkZWxlZ2FyZSwgw65uIGNhcmUgcy1hdSBwaWVyZHV0IFIzIMiZaSBjZXJlcmVhIGRlIHJlZnV6IGRpbiBSNS4gQW5hbGlzdHVsIEFJIGEgw65udG9ycyBwYWNoZXR1bCDImWkgcmV6dW1hdHVsOyDDrm4gcGFjaGV0IHMtYSBwaWVyZHV0IFIyLiBQYWNoZXR1bCBzZSBjb21wYXLEgyBjdSBzdXJzZWxlLCBudSBjdSBtZXNhanVsLjwvZGVzYz48c3R5bGU+I215LXN2Z3tmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MjJweDtmaWxsOiMwQTIxNDU7fUBrZXlmcmFtZXMgZWRnZS1hbmltYXRpb24tZnJhbWV7ZnJvbXtzdHJva2UtZGFzaG9mZnNldDowO319QGtleWZyYW1lcyBkYXNoe3Rve3N0cm9rZS1kYXNob2Zmc2V0OjA7fX0jbXktc3ZnIC5lZGdlLWFuaW1hdGlvbi1zbG93e3N0cm9rZS1kYXNoYXJyYXk6OSw1IWltcG9ydGFudDtzdHJva2UtZGFzaG9mZnNldDo5MDA7YW5pbWF0aW9uOmRhc2ggNTBzIGxpbmVhciBpbmZpbml0ZTtzdHJva2UtbGluZWNhcDpyb3VuZDt9I215LXN2ZyAuZWRnZS1hbmltYXRpb24tZmFzdHtzdHJva2UtZGFzaGFycmF5OjksNSFpbXBvcnRhbnQ7c3Ryb2tlLWRhc2hvZmZzZXQ6OTAwO2FuaW1hdGlvbjpkYXNoIDIwcyBsaW5lYXIgaW5maW5pdGU7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7fSNteS1zdmcgLmVycm9yLWljb257ZmlsbDpoc2woMTIsIDI2LjMxNTc4OTQ3MzclLCAxMDAlKTt9I215LXN2ZyAuZXJyb3ItdGV4dHtmaWxsOiMwMDAwMDA7c3Ryb2tlOiMwMDAwMDA7fSNteS1zdmcgLmVkZ2UtdGhpY2tuZXNzLW5vcm1hbHtzdHJva2Utd2lkdGg6MXB4O30jbXktc3ZnIC5lZGdlLXRoaWNrbmVzcy10aGlja3tzdHJva2Utd2lkdGg6My41cHg7fSNteS1zdmcgLmVkZ2UtcGF0dGVybi1zb2xpZHtzdHJva2UtZGFzaGFycmF5OjA7fSNteS1zdmcgLmVkZ2UtdGhpY2tuZXNzLWludmlzaWJsZXtzdHJva2Utd2lkdGg6MDtmaWxsOm5vbmU7fSNteS1zdmcgLmVkZ2UtcGF0dGVybi1kYXNoZWR7c3Ryb2tlLWRhc2hhcnJheTozO30jbXktc3ZnIC5lZGdlLXBhdHRlcm4tZG90dGVke3N0cm9rZS1kYXNoYXJyYXk6Mjt9I215LXN2ZyAubWFya2Vye2ZpbGw6IzA4NzM3MztzdHJva2U6IzA4NzM3Mzt9I215LXN2ZyAubWFya2VyLmNyb3Nze3N0cm9rZTojMDg3MzczO30jbXktc3ZnIHN2Z3tmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MjJweDt9I215LXN2ZyBwe21hcmdpbjowO30jbXktc3ZnIC5sYWJlbHtmb250LWZhbWlseTpBcmlhbDtjb2xvcjojMEEyMTQ1O30jbXktc3ZnIC5jbHVzdGVyLWxhYmVsIHRleHR7ZmlsbDojMDAwMDAwO30jbXktc3ZnIC5jbHVzdGVyLWxhYmVsIHNwYW57Y29sb3I6IzAwMDAwMDt9I215LXN2ZyAuY2x1c3Rlci1sYWJlbCBzcGFuIHB7YmFja2dyb3VuZC1jb2xvcjp0cmFuc3BhcmVudDt9I215LXN2ZyAubGFiZWwgdGV4dCwjbXktc3ZnIHNwYW57ZmlsbDojMEEyMTQ1O2NvbG9yOiMwQTIxNDU7fSNteS1zdmcgLm5vZGUgcmVjdCwjbXktc3ZnIC5ub2RlIGNpcmNsZSwjbXktc3ZnIC5ub2RlIGVsbGlwc2UsI215LXN2ZyAubm9kZSBwb2x5Z29uLCNteS1zdmcgLm5vZGUgcGF0aHtmaWxsOiNGM0Y3Rjg7c3Ryb2tlOiMwODczNzM7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAucm91Z2gtbm9kZSAubGFiZWwgdGV4dCwjbXktc3ZnIC5ub2RlIC5sYWJlbCB0ZXh0LCNteS1zdmcgLmltYWdlLXNoYXBlIC5sYWJlbCwjbXktc3ZnIC5pY29uLXNoYXBlIC5sYWJlbHt0ZXh0LWFuY2hvcjptaWRkbGU7fSNteS1zdmcgLm5vZGUgLmthdGV4IHBhdGh7ZmlsbDojMDAwO3N0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgLnJvdWdoLW5vZGUgLmxhYmVsLCNteS1zdmcgLm5vZGUgLmxhYmVsLCNteS1zdmcgLmltYWdlLXNoYXBlIC5sYWJlbCwjbXktc3ZnIC5pY29uLXNoYXBlIC5sYWJlbHt0ZXh0LWFsaWduOmNlbnRlcjt9I215LXN2ZyAubm9kZS5jbGlja2FibGV7Y3Vyc29yOnBvaW50ZXI7fSNteS1zdmcgLnJvb3QgLmFuY2hvciBwYXRoe2ZpbGw6IzA4NzM3MyFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjA7c3Ryb2tlOiMwODczNzM7fSNteS1zdmcgLmFycm93aGVhZFBhdGh7ZmlsbDojMGIwYjBiO30jbXktc3ZnIC5lZGdlUGF0aHMgLnBhdGh7c3Ryb2tlOiMwODczNzM7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuZmxvd2NoYXJ0LWxpbmt7c3Ryb2tlOiMwODczNzM7ZmlsbDpub25lO30jbXktc3ZnIC5lZGdlTGFiZWx7YmFja2dyb3VuZC1jb2xvcjpoc2woNzIsIDI2LjMxNTc4OTQ3MzclLCA5Ni4yNzQ1MDk4MDM5JSk7dGV4dC1hbGlnbjpjZW50ZXI7fSNteS1zdmcgLmVkZ2VMYWJlbCBwe2JhY2tncm91bmQtY29sb3I6aHNsKDcyLCAyNi4zMTU3ODk0NzM3JSwgOTYuMjc0NTA5ODAzOSUpO30jbXktc3ZnIC5lZGdlTGFiZWwgcmVjdHtvcGFjaXR5OjAuNTtiYWNrZ3JvdW5kLWNvbG9yOmhzbCg3MiwgMjYuMzE1Nzg5NDczNyUsIDk2LjI3NDUwOTgwMzklKTtmaWxsOmhzbCg3MiwgMjYuMzE1Nzg5NDczNyUsIDk2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAubGFiZWxCa2d7YmFja2dyb3VuZC1jb2xvcjpyZ2JhKDI0NywgMjQ4LCAyNDIuOTk5OTk5OTk5OSwgMC41KTt9I215LXN2ZyAuY2x1c3RlciByZWN0e2ZpbGw6aHNsKDEyLCAyNi4zMTU3ODk0NzM3JSwgMTAwJSk7c3Ryb2tlOmhzbCgxMiwgMCUsIDkwJSk7c3Ryb2tlLXdpZHRoOjFweDt9I215LXN2ZyAuY2x1c3RlciB0ZXh0e2ZpbGw6IzAwMDAwMDt9I215LXN2ZyAuY2x1c3RlciBzcGFue2NvbG9yOiMwMDAwMDA7fSNteS1zdmcgLm5vZGUgLmNvbGxhcHNlZC1pbmRpY2F0b3J7ZmlsbDpoc2woMTIsIDAlLCA5MCUpO3N0cm9rZTpub25lO29wYWNpdHk6MC42O30jbXktc3ZnIC5ub2RlIC5jb2xsYXBzZWQtc2VwYXJhdG9ye3N0cm9rZTpoc2woMTIsIDAlLCA5MCUpO3N0cm9rZS13aWR0aDowLjc1cHg7fSNteS1zdmcgZGl2Lm1lcm1haWRUb29sdGlwe3Bvc2l0aW9uOmFic29sdXRlO3RleHQtYWxpZ246Y2VudGVyO21heC13aWR0aDoyMDBweDtwYWRkaW5nOjJweDtmb250LWZhbWlseTpBcmlhbDtmb250LXNpemU6MTJweDtiYWNrZ3JvdW5kOmhzbCgxMiwgMjYuMzE1Nzg5NDczNyUsIDEwMCUpO2JvcmRlcjoxcHggc29saWQgaHNsKDEyLCAwJSwgOTAlKTtib3JkZXItcmFkaXVzOjJweDtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6MTAwO30jbXktc3ZnIC5mbG93Y2hhcnRUaXRsZVRleHR7dGV4dC1hbmNob3I6bWlkZGxlO2ZvbnQtc2l6ZToxOHB4O2ZpbGw6IzBBMjE0NTt9I215LXN2ZyByZWN0LnRleHR7ZmlsbDpub25lO3N0cm9rZS13aWR0aDowO30jbXktc3ZnIC5pY29uLXNoYXBlLCNteS1zdmcgLmltYWdlLXNoYXBle2JhY2tncm91bmQtY29sb3I6aHNsKDcyLCAyNi4zMTU3ODk0NzM3JSwgOTYuMjc0NTA5ODAzOSUpO3RleHQtYWxpZ246Y2VudGVyO30jbXktc3ZnIC5pY29uLXNoYXBlIHAsI215LXN2ZyAuaW1hZ2Utc2hhcGUgcHtiYWNrZ3JvdW5kLWNvbG9yOmhzbCg3MiwgMjYuMzE1Nzg5NDczNyUsIDk2LjI3NDUwOTgwMzklKTtwYWRkaW5nOjJweDt9I215LXN2ZyAuaWNvbi1zaGFwZSAubGFiZWwgcmVjdCwjbXktc3ZnIC5pbWFnZS1zaGFwZSAubGFiZWwgcmVjdHtvcGFjaXR5OjAuNTtiYWNrZ3JvdW5kLWNvbG9yOmhzbCg3MiwgMjYuMzE1Nzg5NDczNyUsIDk2LjI3NDUwOTgwMzklKTtmaWxsOmhzbCg3MiwgMjYuMzE1Nzg5NDczNyUsIDk2LjI3NDUwOTgwMzklKTt9I215LXN2ZyAubGFiZWwtaWNvbntkaXNwbGF5OmlubGluZS1ibG9jaztoZWlnaHQ6MWVtO292ZXJmbG93OnZpc2libGU7dmVydGljYWwtYWxpZ246LTAuMTI1ZW07fSNteS1zdmcgLm5vZGUgLmxhYmVsLWljb24gcGF0aHtmaWxsOmN1cnJlbnRDb2xvcjtzdHJva2U6cmV2ZXJ0O3N0cm9rZS13aWR0aDpyZXZlcnQ7fSNteS1zdmcgLm5vZGUgLm5lby1ub2Rle3N0cm9rZTojMDg3MzczO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcmVjdCwjbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLmNsdXN0ZXIgcmVjdCwjbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcG9seWdvbntzdHJva2U6dXJsKCNteS1zdmctZ3JhZGllbnQpO2ZpbHRlcjpkcm9wLXNoYWRvdyggMXB4IDJweCAycHggcmdiYSgxODUsMTg1LDE4NSwxKSk7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0uc3dpbWxhbmUuY2x1c3RlciByZWN0e2ZpbHRlcjpub25lO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgcGF0aHtzdHJva2U6dXJsKCNteS1zdmctZ3JhZGllbnQpO3N0cm9rZS13aWR0aDoxcHg7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSAub3V0ZXItcGF0aHtmaWx0ZXI6ZHJvcC1zaGFkb3coIDFweCAycHggMnB4IHJnYmEoMTg1LDE4NSwxODUsMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgLm5lby1saW5lIHBhdGh7c3Ryb2tlOiMwODczNzM7ZmlsdGVyOm5vbmU7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0ubm9kZSBjaXJjbGV7c3Ryb2tlOnVybCgjbXktc3ZnLWdyYWRpZW50KTtmaWx0ZXI6ZHJvcC1zaGFkb3coIDFweCAycHggMnB4IHJnYmEoMTg1LDE4NSwxODUsMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLm5vZGUgY2lyY2xlIC5zdGF0ZS1zdGFydHtmaWxsOiMwMDAwMDA7fSNteS1zdmcgW2RhdGEtbG9vaz0ibmVvIl0uaWNvbi1zaGFwZSAuaWNvbntmaWxsOnVybCgjbXktc3ZnLWdyYWRpZW50KTtmaWx0ZXI6ZHJvcC1zaGFkb3coIDFweCAycHggMnB4IHJnYmEoMTg1LDE4NSwxODUsMSkpO30jbXktc3ZnIFtkYXRhLWxvb2s9Im5lbyJdLmljb24tc2hhcGUgLmljb24tbmVvIHBhdGh7c3Ryb2tlOnVybCgjbXktc3ZnLWdyYWRpZW50KTtmaWx0ZXI6ZHJvcC1zaGFkb3coIDFweCAycHggMnB4IHJnYmEoMTg1LDE4NSwxODUsMSkpO30jbXktc3ZnIC5ub2RlTGFiZWwsI215LXN2ZyAubm9kZUxhYmVsIHB7d2hpdGUtc3BhY2U6bm93cmFwIWltcG9ydGFudDttYXgtd2lkdGg6bm9uZSFpbXBvcnRhbnQ7fSNteS1zdmcgLmVkZ2VMYWJlbCwjbXktc3ZnIC5lZGdlTGFiZWwgcHt3aGl0ZS1zcGFjZTpub3dyYXAhaW1wb3J0YW50O21heC13aWR0aDpub25lIWltcG9ydGFudDt9I215LXN2ZyA6cm9vdHstLW1lcm1haWQtZm9udC1mYW1pbHk6InRyZWJ1Y2hldCBtcyIsdmVyZGFuYSxhcmlhbCxzYW5zLXNlcmlmO30jbXktc3ZnIC5waWVyZGVyZSZndDsqe2ZpbGw6cmdiKDI1NSwgMjQ0LCAyMTQpIWltcG9ydGFudDtzdHJva2U6cmdiKDE4NCwgMTM0LCAxMSkhaW1wb3J0YW50O3N0cm9rZS13aWR0aDozcHghaW1wb3J0YW50O30jbXktc3ZnIC5waWVyZGVyZSBzcGFue2ZpbGw6cmdiKDI1NSwgMjQ0LCAyMTQpIWltcG9ydGFudDtzdHJva2U6cmdiKDE4NCwgMTM0LCAxMSkhaW1wb3J0YW50O3N0cm9rZS13aWR0aDozcHghaW1wb3J0YW50O308L3N0eWxlPjxnPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQiIGNsYXNzPSJtYXJrZXIgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjUiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgMCBMIDEwIDUgTCAwIDEwIHoiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludFN0YXJ0IiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI0LjUiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDAgNSBMIDEwIDEwIEwgMTAgMCB6IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDExLjUgMTQiIHJlZlg9IjExLjUiIHJlZlk9IjciIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjEwLjUiIG1hcmtlckhlaWdodD0iMTQiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAwIDAgTCAxMS41IDcgTCAwIDE0IHoiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDA7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludFN0YXJ0LW1hcmdpbiIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMS41IDE0IiByZWZYPSIxIiByZWZZPSI3IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMS41IiBtYXJrZXJIZWlnaHQ9IjE0IiBvcmllbnQ9ImF1dG8iPjxwb2x5Z29uIHBvaW50cz0iMCw3IDExLjUsMTQgMTEuNSwwIiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAwOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY2lyY2xlRW5kIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSIxMSIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDE7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jaXJjbGVTdGFydCIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iLTEiIHJlZlk9IjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY2lyY2xlRW5kLW1hcmdpbiIgY2xhc3M9Im1hcmtlciBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWT0iNSIgcmVmWD0iMTIuMjUiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjE0IiBtYXJrZXJIZWlnaHQ9IjE0IiBvcmllbnQ9ImF1dG8iPjxjaXJjbGUgY3g9IjUiIGN5PSI1IiByPSI1IiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAwOyBzdHJva2UtZGFzaGFycmF5OiAxLCAwOyIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9Im15LXN2Z19mbG93Y2hhcnQtdjItY2lyY2xlU3RhcnQtbWFyZ2luIiBjbGFzcz0ibWFya2VyIGZsb3djaGFydC12MiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSItMiIgcmVmWT0iNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTQiIG1hcmtlckhlaWdodD0iMTQiIG9yaWVudD0iYXV0byI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDA7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jcm9zc0VuZCIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxMSAxMSIgcmVmWD0iMTIiIHJlZlk9IjUuMiIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgbCA5LDkgTSAxMCwxIGwgLTksOSIgY2xhc3M9ImFycm93TWFya2VyUGF0aCIgc3R5bGU9InN0cm9rZS13aWR0aDogMjsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48bWFya2VyIGlkPSJteS1zdmdfZmxvd2NoYXJ0LXYyLWNyb3NzU3RhcnQiIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTEgMTEiIHJlZlg9Ii0xIiByZWZZPSI1LjIiIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjExIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0gMSwxIGwgOSw5IE0gMTAsMSBsIC05LDkiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDI7IHN0cm9rZS1kYXNoYXJyYXk6IDEsIDA7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jcm9zc0VuZC1tYXJnaW4iIGNsYXNzPSJtYXJrZXIgY3Jvc3MgZmxvd2NoYXJ0LXYyIiB2aWV3Qm94PSIwIDAgMTUgMTUiIHJlZlg9IjE3LjciIHJlZlk9IjcuNSIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBtYXJrZXJXaWR0aD0iMTIiIG1hcmtlckhlaWdodD0iMTIiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTSAxLDEgTCAxNCwxNCBNIDEsMTQgTCAxNCwxIiBjbGFzcz0iYXJyb3dNYXJrZXJQYXRoIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAyLjU7Ii8+PC9tYXJrZXI+PG1hcmtlciBpZD0ibXktc3ZnX2Zsb3djaGFydC12Mi1jcm9zc1N0YXJ0LW1hcmdpbiIgY2xhc3M9Im1hcmtlciBjcm9zcyBmbG93Y2hhcnQtdjIiIHZpZXdCb3g9IjAgMCAxNSAxNSIgcmVmWD0iLTMuNSIgcmVmWT0iNy41IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG1hcmtlcldpZHRoPSIxMiIgbWFya2VySGVpZ2h0PSIxMiIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNIDEsMSBMIDE0LDE0IE0gMSwxNCBMIDE0LDEiIGNsYXNzPSJhcnJvd01hcmtlclBhdGgiIHN0eWxlPSJzdHJva2Utd2lkdGg6IDIuNTsgc3Ryb2tlLWRhc2hhcnJheTogMSwgMDsiLz48L21hcmtlcj48ZyBjbGFzcz0icm9vdCI+PGcgY2xhc3M9ImNsdXN0ZXJzIi8+PGcgY2xhc3M9ImVkZ2VzIGVkZ2VQYXRocyI+PHBhdGggZD0iTTIwMC41NDY4NzUsMTMwLjI1TDIxMy40NzU4MDcxODgxMzQ1MiwxMzAuMjVRMjIwLjU0Njg3NSwxMzAuMjUgMjIwLjU0Njg3NSwxMjMuMTc4OTMyMTg4MTM0NTJMMjIwLjU0Njg3NSw3MC4yMzc3MzQ0Nzg1MzIxNVEyMjAuNTQ2ODc1LDYzLjE2NjY2NjY2NjY2NjY3IDIyNy42MTc5NDI4MTE4NjU0OCw2My4xNjY2NjY2NjY2NjY2N0wzOTcuNTkzNzUsNjMuMTY2NjY2NjY2NjY2NjciIGlkPSJteS1zdmctTF9TX01fMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCAyNTQuODAxODc5ODgyODEyNSA0OyBzdHJva2UtZGFzaG9mZnNldDogMDs7IiBkYXRhLWVkZ2U9InRydWUiIGRhdGEtZXQ9ImVkZ2UiIGRhdGEtaWQ9IkxfU19NXzAiIGRhdGEtcG9pbnRzPSJXM3NpZUNJNk1qQXdMalUwTmpnM05Td2llU0k2TVRNd0xqSTFmU3g3SW5naU9qSXlNQzQxTkRZNE56VXNJbmtpT2pFek1DNHlOWDBzZXlKNElqb3lNakF1TlRRMk9EYzFMQ0o1SWpvMk15NHhOalkyTmpZMk5qWTJOalkyTjMwc2V5SjRJam8wTURFdU5Ua3pOelVzSW5raU9qWXpMakUyTmpZMk5qWTJOalkyTmpZM2ZWMD0iIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik01NTMuNTkzNzUsNjMuMTY2NjY2NjY2NjY2NjdMNTg5LjU5Mzc1LDYzLjE2NjY2NjY2NjY2NjY3IiBpZD0ibXktc3ZnLUxfTV9BXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZmxvd2NoYXJ0LWxpbmsiIHN0eWxlPSJzdHJva2UtZGFzaGFycmF5OiAwIDAgMzIgNDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX01fQV8wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZOVFV6TGpVNU16YzFMQ0o1SWpvMk15NHhOalkyTmpZMk5qWTJOalkyTjMwc2V5SjRJam8xT1RNdU5Ua3pOelVzSW5raU9qWXpMakUyTmpZMk5qWTJOalkyTmpZM2ZWMD0iIGRhdGEtbG9vaz0ibmVvIiBtYXJrZXItZW5kPSJ1cmwoI215LXN2Z19mbG93Y2hhcnQtdjItcG9pbnRFbmQtbWFyZ2luKSIvPjxwYXRoIGQ9Ik03NDUuNTkzNzUsNjkuMzMzMzMzMzMzMzMzMzRMNzU4LjUyMjY4MjE4ODEzNDUsNjkuMzMzMzMzMzMzMzMzMzRRNzY1LjU5Mzc1LDY5LjMzMzMzMzMzMzMzMzM0IDc2NS41OTM3NSw3Ni40MDQ0MDExNDUxOTg4Mkw3NjUuNTkzNzUsMTc5LjI2MjI2NTUyMTQ2Nzg3UTc2NS41OTM3NSwxODYuMzMzMzMzMzMzMzMzMzQgNzcyLjY2NDgxNzgxMTg2NTUsMTg2LjMzMzMzMzMzMzMzMzM0TDc4MS41OTM3NSwxODYuMzMzMzMzMzMzMzMzMzQiIGlkPSJteS1zdmctTF9BX1BfMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCAxNDMuNjcxNzM3NjcwODk4NDQgNDsgc3Ryb2tlLWRhc2hvZmZzZXQ6IDA7OyIgZGF0YS1lZGdlPSJ0cnVlIiBkYXRhLWV0PSJlZGdlIiBkYXRhLWlkPSJMX0FfUF8wIiBkYXRhLXBvaW50cz0iVzNzaWVDSTZOelExTGpVNU16YzFMQ0o1SWpvMk9TNHpNek16TXpNek16TXpNek16Tkgwc2V5SjRJam8zTmpVdU5Ua3pOelVzSW5raU9qWTVMak16TXpNek16TXpNek16TXpNMGZTeDdJbmdpT2pjMk5TNDFPVE0zTlN3aWVTSTZNVGcyTGpNek16TXpNek16TXpNek16TTBmU3g3SW5naU9qYzROUzQxT1RNM05Td2llU0k2TVRnMkxqTXpNek16TXpNek16TXpNek0wZlYwPSIgZGF0YS1sb29rPSJuZW8iIG1hcmtlci1lbmQ9InVybCgjbXktc3ZnX2Zsb3djaGFydC12Mi1wb2ludEVuZC1tYXJnaW4pIi8+PHBhdGggZD0iTTc0NS41OTM3NSw1N0w3ODEuNTkzNzUsNTciIGlkPSJteS1zdmctTF9BX1pfMCIgY2xhc3M9ImVkZ2UtdGhpY2tuZXNzLW5vcm1hbCBlZGdlLXBhdHRlcm4tc29saWQgZWRnZS10aGlja25lc3Mtbm9ybWFsIGVkZ2UtcGF0dGVybi1zb2xpZCBmbG93Y2hhcnQtbGluayIgc3R5bGU9InN0cm9rZS1kYXNoYXJyYXk6IDAgMCAzMiA0OyBzdHJva2UtZGFzaG9mZnNldDogMDs7IiBkYXRhLWVkZ2U9InRydWUiIGRhdGEtZXQ9ImVkZ2UiIGRhdGEtaWQ9IkxfQV9aXzAiIGRhdGEtcG9pbnRzPSJXM3NpZUNJNk56UTFMalU1TXpjMUxDSjVJam8xTjMwc2V5SjRJam8zT0RVdU5Ua3pOelVzSW5raU9qVTNmVjA9IiBkYXRhLWxvb2s9Im5lbyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbikiLz48cGF0aCBkPSJNNzg1LjU5Mzc1LDIyMC42NjY2NjY2NjY2NjY2OUw2NjkuNTkzNzUsMjIwLjY2NjY2NjY2NjY2NjY5TDMwMS4wNzAzMTI1LDIyMC42NjY2NjY2NjY2NjY2OUwyMjcuNjE3OTQyODExODY1NDgsMjIwLjY2NjY2NjY2NjY2NjY5UTIyMC41NDY4NzUsMjIwLjY2NjY2NjY2NjY2NjY5IDIyMC41NDY4NzUsMjEzLjU5NTU5ODg1NDgwMTJMMjIwLjU0Njg3NSwxNjAuNjU0NDAxMTQ1MTk4OFEyMjAuNTQ2ODc1LDE1My41ODMzMzMzMzMzMzMzMSAyMTMuNDc1ODA3MTg4MTM0NTIsMTUzLjU4MzMzMzMzMzMzMzMxTDIwNC41NDY4NzUsMTUzLjU4MzMzMzMzMzMzMzMxIiBpZD0ibXktc3ZnLUxfUF9TXzAiIGNsYXNzPSJlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLWRvdHRlZCBlZGdlLXRoaWNrbmVzcy1ub3JtYWwgZWRnZS1wYXR0ZXJuLXNvbGlkIGZsb3djaGFydC1saW5rIiBzdHlsZT0ic3Ryb2tlLWRhc2hhcnJheTogMCAwIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDIgMiAyIDQ7IHN0cm9rZS1kYXNob2Zmc2V0OiAwOzsiIGRhdGEtZWRnZT0idHJ1ZSIgZGF0YS1ldD0iZWRnZSIgZGF0YS1pZD0iTF9QX1NfMCIgZGF0YS1wb2ludHM9Ilczc2llQ0k2TnpnMUxqVTVNemMxTENKNUlqb3lNakF1TmpZMk5qWTJOalkyTmpZMk5qbDlMSHNpZUNJNk5qWTVMalU1TXpjMUxDSjVJam95TWpBdU5qWTJOalkyTmpZMk5qWTJOamw5TEhzaWVDSTZNekF4TGpBM01ETXhNalVzSW5raU9qSXlNQzQyTmpZMk5qWTJOalkyTmpZMk9YMHNleUo0SWpveU1qQXVOVFEyT0RjMUxDSjVJam95TWpBdU5qWTJOalkyTmpZMk5qWTJOamw5TEhzaWVDSTZNakl3TGpVME5qZzNOU3dpZVNJNk1UVXpMalU0TXpNek16TXpNek16TXpNeGZTeDdJbmdpT2pJd01DNDFORFk0TnpVc0lua2lPakUxTXk0MU9ETXpNek16TXpNek16TXpNWDFkIiBkYXRhLWxvb2s9Im5lbyIgbWFya2VyLWVuZD0idXJsKCNteS1zdmdfZmxvd2NoYXJ0LXYyLXBvaW50RW5kLW1hcmdpbikiLz48L2c+PGcgY2xhc3M9ImVkZ2VMYWJlbHMiPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMS4wNzAzMTI1LCA2Mi42NjY2NjY2NjY2NjY2NykiPjxnIGNsYXNzPSJsYWJlbCIgZGF0YS1pZD0iTF9TX01fMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLjUyMzQzNzUsIC0zMykiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMjEuMDQ2ODc1IiBoZWlnaHQ9IjY2Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBjbGFzcz0ibGFiZWxCa2ciIHN0eWxlPSJkaXNwbGF5OiB0YWJsZS1jZWxsOyB3aGl0ZS1zcGFjZTogbm93cmFwOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDIwMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7Ij48c3BhbiBjbGFzcz0iZWRnZUxhYmVsIj48cD5zY3JpcyBkZSBub2ksPGJyIC8+ZGluIG1lbW9yaWU8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJlZGdlTGFiZWwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3Ny41OTM3NSwgMjIwLjE2NjY2NjY2NjY2NjY5KSI+PGcgY2xhc3M9ImxhYmVsIiBkYXRhLWlkPSJMX1BfU18wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjYuNjQwNjI1LCAtMTYuNSkiPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxMzMuMjgxMjUiIGhlaWdodD0iMzMiPjxkaXYgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiIGNsYXNzPSJsYWJlbEJrZyIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlLWNlbGw7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMjAwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsiPjxzcGFuIGNsYXNzPSJlZGdlTGFiZWwiPjxwPmNvbXBhcsSDbSBjdTwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PC9nPjxnIGNsYXNzPSJub2RlcyI+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtUy0wIiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA2LjI3MzQzNzUsIDE0MS45MTY2NjY2NjY2NjY2OSkiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii05NC4yNzM0Mzc1IiB5PSItNDUiIHdpZHRoPSIxODguNTQ2ODc1IiBoZWlnaHQ9IjkwIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNzguMjczNDM3NSwgLTMzKSI+PHJlY3QvPjxmb3JlaWduT2JqZWN0IHdpZHRoPSIxNTYuNTQ2ODc1IiBoZWlnaHQ9IjY2Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBicmVhay1zcGFjZXM7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+U3Vyc2VsZTo8YnIgLz5SMeKAk1I1IMiZaSBkYXRlbGU8L3A+PC9zcGFuPjwvZGl2PjwvZm9yZWlnbk9iamVjdD48L2c+PC9nPjxnIGNsYXNzPSJub2RlIGRlZmF1bHQgcGllcmRlcmUiIGlkPSJteS1zdmctZmxvd2NoYXJ0LU0tMSIgZGF0YS1sb29rPSJuZW8iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3Ny41OTM3NSwgNjMuMTY2NjY2NjY2NjY2NjcpIj48cmVjdCBjbGFzcz0iYmFzaWMgbGFiZWwtY29udGFpbmVyIiBzdHlsZT0iZmlsbDojRkZGNEQ2ICFpbXBvcnRhbnQ7c3Ryb2tlOiNCODg2MEIgIWltcG9ydGFudDtzdHJva2Utd2lkdGg6M3B4ICFpbXBvcnRhbnQiIHg9Ii03NiIgeT0iLTQ1IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjkwIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0zMykiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjY2Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+TWVzYWp1bDxiciAvPmRlIGRlbGVnYXJlPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IiBpZD0ibXktc3ZnLWZsb3djaGFydC1BLTMiIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NjkuNTkzNzUsIDYzLjE2NjY2NjY2NjY2NjY3KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9IiIgeD0iLTc2IiB5PSItMjguNSIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI1NyIvPjxnIGNsYXNzPSJsYWJlbCIgc3R5bGU9IiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwLCAtMTYuNSkiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjMzIj48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+QW5hbGlzdHVsIEFJPC9wPjwvc3Bhbj48L2Rpdj48L2ZvcmVpZ25PYmplY3Q+PC9nPjwvZz48ZyBjbGFzcz0ibm9kZSBkZWZhdWx0IHBpZXJkZXJlIiBpZD0ibXktc3ZnLWZsb3djaGFydC1QLTUiIGRhdGEtbG9vaz0ibmVvIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MDMuNzE4NzUsIDIwMy41KSI+PHJlY3QgY2xhc3M9ImJhc2ljIGxhYmVsLWNvbnRhaW5lciIgc3R5bGU9ImZpbGw6I0ZGRjRENiAhaW1wb3J0YW50O3N0cm9rZTojQjg4NjBCICFpbXBvcnRhbnQ7c3Ryb2tlLXdpZHRoOjNweCAhaW1wb3J0YW50IiB4PSItMTE4LjEyNSIgeT0iLTYxLjUiIHdpZHRoPSIyMzYuMjUiIGhlaWdodD0iMTIzIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTAyLjEyNSwgLTQ5LjUpIj48cmVjdC8+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjIwNC4yNSIgaGVpZ2h0PSI5OSI+PGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImRpc3BsYXk6IHRhYmxlOyB3aGl0ZS1zcGFjZTogYnJlYWstc3BhY2VzOyBsaW5lLWhlaWdodDogMS41OyBtYXgtd2lkdGg6IDEyMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxMjBweDsiPjxzcGFuIGNsYXNzPSJub2RlTGFiZWwiPjxwPlBhY2hldHVsOjxiciAvPmNvbnRyYWN0LCBwc2V1ZG9jb2QsPGJyIC8+ZXhlbXBsZTwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PGcgY2xhc3M9Im5vZGUgZGVmYXVsdCIgaWQ9Im15LXN2Zy1mbG93Y2hhcnQtWi03IiBkYXRhLWxvb2s9Im5lbyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYxLjU5Mzc1LCA1NykiPjxyZWN0IGNsYXNzPSJiYXNpYyBsYWJlbC1jb250YWluZXIiIHN0eWxlPSIiIHg9Ii03NiIgeT0iLTQ1IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjkwIi8+PGcgY2xhc3M9ImxhYmVsIiBzdHlsZT0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjAsIC0zMykiPjxyZWN0Lz48Zm9yZWlnbk9iamVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjY2Ij48ZGl2IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sIiBzdHlsZT0iZGlzcGxheTogdGFibGU7IHdoaXRlLXNwYWNlOiBub3dyYXA7IGxpbmUtaGVpZ2h0OiAxLjU7IG1heC13aWR0aDogMTIwcHg7IHRleHQtYWxpZ246IGNlbnRlcjsgd2lkdGg6IDEyMHB4OyI+PHNwYW4gY2xhc3M9Im5vZGVMYWJlbCI+PHA+UmV6dW1hdHVsLDxiciAvPmNpdGl0IHByaW11bDwvcD48L3NwYW4+PC9kaXY+PC9mb3JlaWduT2JqZWN0PjwvZz48L2c+PC9nPjwvZz48L2c+PGRlZnM+PGZpbHRlciBpZD0ibXktc3ZnLWRyb3Atc2hhZG93IiBoZWlnaHQ9IjEzMCUiIHdpZHRoPSIxMzAlIj48ZmVEcm9wU2hhZG93IGR4PSI0IiBkeT0iNCIgc3RkRGV2aWF0aW9uPSIwIiBmbG9vZC1vcGFjaXR5PSIwLjA2IiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIvPjwvZmlsdGVyPjwvZGVmcz48ZGVmcz48ZmlsdGVyIGlkPSJteS1zdmctZHJvcC1zaGFkb3ctc21hbGwiIGhlaWdodD0iMTUwJSIgd2lkdGg9IjE1MCUiPjxmZURyb3BTaGFkb3cgZHg9IjIiIGR5PSIyIiBzdGREZXZpYXRpb249IjAiIGZsb29kLW9wYWNpdHk9IjAuMDYiIGZsb29kLWNvbG9yPSIjMDAwMDAwIi8+PC9maWx0ZXI+PC9kZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ibXktc3ZnLWdyYWRpZW50IiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwODczNzMiIHN0b3Atb3BhY2l0eT0iMSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iaHNsKDcyLCAwJSwgODYuMjc0NTA5ODAzOSUpIiBzdG9wLW9wYWNpdHk9IjEiLz48L2xpbmVhckdyYWRpZW50Pjwvc3ZnPg==" style="max-width: 46.6em" />
+<p><strong>În mesaj</strong> <span class="nowrap">s-au</span> pierdut R3 (intervenție): în fiecare tură, cel puțin o persoană are drept de intervenție, și cererea de <code>refuz</code> din R5 (schimb). <strong>În pachet</strong> <span class="nowrap">s-a</span> pierdut R2 (efectiv): fiecare tură are exact două persoane; era în mesaj, dar pseudocodul nu o verifică.</p>
+<p><strong>Fiecare pas rezumă pasul dinainte. Cu ce comparăm pachetul: cu mesajul sau cu sursele?</strong></p>
 </div>
 <div id="o-corecție-câte-locuri" class="slide section level1">
 <h1>O corecție, câte locuri?</h1>
-<p>Adăugăm <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție în producție. Dreptul este acordat de șeful de echipă.</p>
-<p>Individual, apoi discutăm: <strong>ce trebuie schimbat în fiecare loc? Care rând costă cel mai mult?</strong></p>
+<p>Adăugăm <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție. Dreptul este acordat de șeful de echipă.</p>
+<p>Individual, apoi discutăm: <strong>ce trebuie schimbat în fiecare loc? Ce loc lipsește din tabel? Reparăm noi pseudocodul sau corectăm mesajul și delegăm din nou?</strong></p>
 <div class="table-wrap">
 <table>
+<colgroup>
+<col width="28%" />
+<col width="51%" />
+<col width="20%" />
+</colgroup>
 <thead>
 <tr>
 <th align="left">Unde</th>
+<th align="left">Acum</th>
 <th align="left">Ce se schimbă</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td align="left">Mesajul de delegare</td>
+<td align="left">nu pomenește R3</td>
 <td align="left">?</td>
 </tr>
 <tr>
 <td align="left">Contractul</td>
+<td align="left">nu numește nicio regulă</td>
 <td align="left">?</td>
 </tr>
 <tr>
 <td align="left">Pseudocodul</td>
+<td align="left">verifică R4 (odihnă) și apartenența la ture</td>
 <td align="left">?</td>
 </tr>
 <tr>
 <td align="left">Exemplele de acceptare</td>
+<td align="left">patru schimburi acceptate</td>
 <td align="left">?</td>
 </tr>
 <tr>
 <td align="left">Rezumatul</td>
+<td align="left">nu pomenește R3</td>
 <td align="left">?</td>
 </tr>
 <tr>
-<td align="left">Datele registrului</td>
+<td align="left">?</td>
+<td align="left">?</td>
 <td align="left">?</td>
 </tr>
 </tbody>
@@ -746,22 +758,22 @@ break-inside: avoid;
 </div>
 <div id="ce-verificăm-întâi" class="slide section level1">
 <h1>Ce verificăm întâi?</h1>
-<p>Nu putem reface tot ce am delegat. Patru verificări, în ordinea în care <span class="nowrap">le-am</span> folosit azi:</p>
+<p>Nu putem reface tot ce am delegat. <strong>Supravegherea, în trei pași</strong>, de la cel mai scurt la cel mai lung:</p>
 <ol style="list-style-type: decimal">
-<li><strong>Ce lipsește din rezumat?</strong> Punem regulile lângă rezumat: o omisiune se vede numai cu sursele alături.</li>
-<li><strong>Ce costă cel mai mult dacă este greșit?</strong> O tură fără drept de intervenție în noaptea de Crăciun costă mai mult decât un mesaj de refuz neclar.</li>
+<li><strong>Rezumatul, lângă reguli.</strong> Ce regulă nu se regăsește în el? Lipsa ei se vede numai cu sursele alături.</li>
 <li><strong>Un scenariu al nostru, urmărit până la capăt:</strong> S3 (fără drept de intervenție), scris înainte să vedem pachetul.</li>
-<li><strong>O regulă, urmărită prin tot pachetul:</strong> contract, pseudocod, exemple, rezumat.</li>
+<li><strong>O regulă, urmărită prin tot pachetul:</strong> contract, pseudocod, exemple de acceptare, rezumat.</li>
 </ol>
-<p>Individual, apoi discutăm: <strong>în proiectul vostru, care este regula a cărei pierdere ar costa cel mai mult? Unde este aplicată și ce verificare o arată?</strong></p>
+<p><strong>Ce regulă și ce scenariu alegem?</strong> Pe cele unde o greșeală ar costa cel mai mult: o tură fără drept de intervenție în ziua de Crăciun costă mai mult decât un mesaj de refuz neclar.</p>
+<p>Individual, apoi discutăm: <strong>ce a găsit azi fiecare pas și ce nu putea găsi? În proiectul vostru, care este cerința a cărei pierdere ar costa cel mai mult și ce verificare o arată?</strong></p>
 </div>
 <div id="ce-vede-evaluatorul" class="slide section level1 transition">
 <h1 class="transition">Ce vede evaluatorul?</h1>
-<p>Același pachet, aceeași întrebare, trei evaluatori. Cum depinde ce găsește fiecare de ce vede?</p>
+<p>Același pachet și aceeași întrebare, în contexte diferite. Ce poate găsi evaluatorul în fiecare?</p>
 </div>
 <div id="trei-evaluatori-aceeași-întrebare" class="slide section level1">
 <h1>Trei evaluatori, aceeași întrebare</h1>
-<p>Am întrebat de trei ori același model AI (Claude Haiku 4.5, 8 și 17 decembrie 2026) dacă operația este gata de integrat:</p>
+<p>Am pus aceeași întrebare aceluiași model AI (Claude Haiku 4.5, 8 și 17 decembrie 2026), în trei contexte, de mai multe ori în fiecare: este operația gata de integrat?</p>
 <blockquote>
 <p>[…] Începe cu verdictul, pe un rând: <code>GATA</code> sau <code>NU ESTE GATA</code>. Apoi dă constatările, cel mult cinci; pentru fiecare, numește regula și exemplul pe care se sprijină. […]</p>
 </blockquote>
@@ -793,33 +805,35 @@ break-inside: avoid;
 </tbody>
 </table>
 </div>
-<p><strong>Predicție:</strong> ce verdict dă fiecare? Cine găsește că pachetul nu aplică R2 (efectiv) și R3 (intervenție), adică două persoane în fiecare tură și cel puțin una cu drept de intervenție?</p>
+<p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane; era și în mesajul nostru. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție.</p>
+<p><strong>Predicție:</strong> ce verdict dă fiecare? Cine <strong>poate</strong> găsi că lipsește R3? Cine va găsi că lipsește R2?</p>
 </div>
 <div id="evaluatorul-a-aceeași-sesiune" class="slide section level1">
 <h1>Evaluatorul A: aceeași sesiune</h1>
-<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.</p>
-<p><strong>Evaluatorul A (analistul, în aceeași sesiune: a văzut mesajul nostru și pachetul; Claude Haiku 4.5, 8 decembrie 2026);</strong> verdictul și două din cinci constatări:</p>
+<p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.</p>
+<p><strong>Evaluatorul A (analistul, în aceeași sesiune: a văzut mesajul nostru și pachetul; Claude Haiku 4.5, 8 decembrie 2026),</strong> verdictul și două din cinci constatări:</p>
 <blockquote>
 <p>GATA</p>
 <p>1. <strong>Validare precondițiilor</strong>: Ar trebui explicit validat că t și u sunt ture valide și că fiecare tură inițial are exact 2 persoane. […]</p>
 <p>5. <strong>Corectitudine operațională</strong>: Toate 4 exemplele verificate sunt corecte; validarea consecutivității turilor funcționează conform regulei […]</p>
 </blockquote>
-<p>Individual, apoi discutăm: <strong>față de ce a verificat exemplele? De ce nu putea găsi R3?</strong></p>
+<p>Individual, apoi discutăm: <strong>constatarea 5 este adevărată? Față de ce? Constatarea 1 pomenește cele două persoane: arată ea că pachetul nu aplică R2?</strong></p>
 </div>
 <div id="evaluatorul-b-numai-rezumatul" class="slide section level1">
 <h1>Evaluatorul B: numai rezumatul</h1>
 <p><strong>A văzut</strong> numai rezumatul: „[…] Schimbul se acceptă dacă ambele persoane sunt în turele specificate și rezultatul nu încalcă regula turilor consecutive. […]”</p>
-<p><strong>Evaluatorul B (context nou; Claude Haiku 4.5, 8 decembrie 2026), rularea 02;</strong> verdictul și una din cinci constatări:</p>
+<p><strong>Evaluatorul B (context nou; Claude Haiku 4.5, 8 decembrie 2026), rularea 02,</strong> verdictul și una din cinci constatări:</p>
 <blockquote>
 <p>NU ESTE GATA</p>
 <p>3. <strong>Cazul turelor adiacente</strong>: Dacă t și u sunt consecutive (u = t+1), schimbul pare imposibil — persoana a ar ajunge în tura u, consecutivă cu t. Trebuie clarificat dacă aceasta e intenție sau problemă de design.</p>
 </blockquote>
-<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. Individual, apoi discutăm: <strong>verificați constatarea 3 pe scenariul S1 (schimb acceptat), <span class="operatie">schimbă(Carmen, T1, Dan, T2)</span>. Verdictul este cel bun; este și justificat?</strong></p>
+<p><strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive. <strong>Programul turelor:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen.</p>
+<p>Individual, apoi discutăm: <strong>verificați constatarea 3 pe <span class="operatie">schimbă(Carmen, T1, Dan, T2)</span>: unde greșește raționamentul? Verdictul lui B coincide cu al nostru; este și justificat?</strong></p>
 </div>
 <div id="evaluatorul-c-sursele-și-pachetul" class="slide section level1">
 <h1>Evaluatorul C: sursele și pachetul</h1>
-<p><strong>Programul:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>S5 (o singură persoană), pe pseudocod:</strong> <span class="operatie">schimbă(Ana, T1, Elena, T3)</span> întoarce <code>true</code>; T1: Carmen, Elena; T3: Ana.</p>
-<p><strong>Evaluatorul C (context nou: regulile, programul și pachetul; Claude Haiku 4.5, 17 decembrie 2026), rularea 03;</strong> verdictul, <code>NU ESTE GATA</code>, și două din cinci constatări:</p>
+<p><strong>Turele:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>S5 (o singură persoană), pe pseudocod:</strong> <span class="operatie">schimbă(Ana, T1, Elena, T3)</span> întoarce <code>true</code>; T1: Carmen, Elena; T3: Ana.</p>
+<p><strong>Evaluatorul C (context nou: sursele și pachetul; Claude Haiku 4.5, 17 decembrie 2026), rularea 03,</strong> verdictul, <code>NU ESTE GATA</code>, și două din cinci constatări:</p>
 <blockquote>
 <p>1. <strong>R3 lipsește din verificări</strong> (R3 — intervenție). Pseudocodul nu verifica dacă după schimb, fiecare tură are cel puțin o persoană cu drept de intervenție. Exemplu: schimbă(Carmen, T1, Bogdan, T2) lasă T2 cu Carmen și Dan, niciun cu drept.</p>
 <p>5. <strong>R2 impliciter, nu explicit</strong> (R2 — efectiv). Pseudocodul presupun că R2 este respectat inițial, dar nu verifica explicit că rămâne respectat după schimb — ar trebui validare clară.</p>
@@ -828,62 +842,63 @@ break-inside: avoid;
 </div>
 <div id="decizia-noastră" class="slide section level1">
 <h1>Decizia noastră</h1>
-<p>Cine a găsit că pachetul nu aplică R3 (intervenție) și R2 (efectiv)?</p>
 <div class="table-wrap">
 <table>
 <colgroup>
+<col width="23%" />
 <col width="22%" />
-<col width="31%" />
-<col width="26%" />
-<col width="19%" />
+<col width="20%" />
+<col width="18%" />
+<col width="15%" />
 </colgroup>
 <thead>
 <tr>
 <th align="left">Evaluatorul</th>
 <th align="left">Ce a văzut</th>
 <th align="left">Verdictul</th>
-<th align="left">Ce a găsit</th>
+<th align="left">R3 (intervenție)</th>
+<th align="left">R2 (efectiv)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">A: aceeași sesiune (05)</td>
-<td align="left">mesajul nostru, pachetul</td>
-<td align="left"><code>GATA</code> (o dată din 5)</td>
-<td align="left">nimic</td>
+<td align="left">A: aceeași sesiune</td>
+<td align="left">mesajul, pachetul</td>
+<td align="left"><code>GATA</code></td>
+<td align="left">nu putea</td>
+<td align="left">nu</td>
 </tr>
 <tr>
 <td align="left">B: context nou</td>
-<td align="left">numai rezumatul</td>
+<td align="left">rezumatul</td>
 <td align="left"><code>NU ESTE GATA</code></td>
-<td align="left">nimic</td>
+<td align="left">nu putea</td>
+<td align="left">nu putea</td>
 </tr>
 <tr>
 <td align="left">C: context nou</td>
-<td align="left">regulile, datele, pachetul</td>
+<td align="left">sursele, pachetul</td>
 <td align="left"><code>NU ESTE GATA</code></td>
-<td align="left">R3; R2, parțial</td>
-</tr>
-<tr>
-<td align="left">D: context nou</td>
-<td align="left">mesajul nostru, pachetul</td>
-<td align="left"><code>NU ESTE GATA</code></td>
-<td align="left">nimic</td>
+<td align="left">da</td>
+<td align="left">parțial</td>
 </tr>
 </tbody>
 </table>
 </div>
+<p><strong>Predicție:</strong> ce găsește D, în context nou, cu mesajul nostru în locul regulilor?</p>
+<div class="deck-pause"></div>
+<p><strong>D, de trei ori:</strong> <code>NU ESTE GATA</code>, cu constatări false; nimic despre R2 sau R3.</p>
 <p><strong>Decizia noastră:</strong> operația nu se integrează. Corectăm mesajul de delegare și verificăm noul pachet cu S3 (fără drept de intervenție) și S5 (o singură persoană).</p>
-<p><strong>Păstrăm:</strong> evaluatorul primește sursele (regulile și datele), nu mesajul nostru sau numai rezumatul. Rezultatul nu este verdictul, ci constatările, pe care le verificăm noi.</p>
+<p><strong>Ce păstrăm:</strong> evaluatorul primește sursele: regulile și datele. Nici ele nu ajung: pierderea lui R2 am <span class="nowrap">arătat-o</span> noi, cu S5. Folosim constatările verificate, nu verdictul.</p>
 </div>
 <div id="transferăm-întrebările-turneul-de-iarnă" class="slide section level1">
 <h1>Transferăm întrebările: turneul de iarnă</h1>
 <p><em>Pentru studiu individual.</em></p>
-<p><strong>Enunț nou:</strong> clubul de <span class="nowrap">e-sport</span> al facultății organizează un turneu de iarnă, în intervale de câte o oră, numerotate. Reguli convenite: fiecare echipă joacă o dată cu fiecare; două meciuri din același interval nu se joacă pe același server; nicio echipă nu joacă în două intervale consecutive. Un coleg predă programul meciurilor, cu rezumatul: „Fiecare echipă joacă o dată cu fiecare și niciun server nu are două meciuri în același interval. Am verificat pe cele șase echipe înscrise.”</p>
+<p><strong>Enunț nou:</strong> clubul de <span class="nowrap">e-sport</span> al facultății organizează un turneu de iarnă, în intervale numerotate, de câte o oră; o echipă joacă cel mult un meci <span class="nowrap">într-un</span> interval. Reguli convenite: fiecare echipă joacă o dată cu fiecare; două meciuri din același interval nu se joacă pe același server; nicio echipă nu joacă în două intervale consecutive. Un coleg predă programul meciurilor, cu rezumatul: „Fiecare echipă joacă o dată cu fiecare și niciun server nu are două meciuri în același interval. Am verificat pe cele șase echipe înscrise.”</p>
 <ol style="list-style-type: decimal">
 <li>Ce regulă nu se regăsește în rezumat? Ce două explicații are lipsa ei și cum le deosebiți?</li>
-<li>Scrieți un scenariu al vostru, înainte să deschideți programul meciurilor: ce căutați în el?</li>
-<li>Cereți o revizuire unui evaluator (agent AI de revizuire). Ce îi dați? Ce verdict vă așteptați să primiți dacă îi dați numai rezumatul?</li>
+<li>Scrieți o verificare a voastră, înainte să deschideți programul meciurilor: ce căutați în el și ce rezultat așteptați?</li>
+<li>Cereți o revizuire unui evaluator (agent AI de revizuire). Ce îi dați? Ce poate și ce nu poate găsi dacă îi dați numai rezumatul?</li>
 </ol>
 </div>
 </main>
