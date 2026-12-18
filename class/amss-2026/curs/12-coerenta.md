@@ -57,7 +57,7 @@ Nu căutăm un singur răspuns corect. Răspunsuri obișnuite: „am citit descr
 O firmă mică de găzduire web ține online magazinele, site-urile și serverele de jocuri ale clienților ei. Între 24 decembrie și 2 ianuarie nu se oprește nimic: reducerile de iarnă și jocurile primite cadou aduc cel mai mult trafic din an.
 
 - Echipa de operațiuni supraveghează serviciile în **ture de gardă**, ziua și noaptea, câte două persoane, cu telefonul aproape.
-- Când un serviciu cade, cei de gardă îl repornesc sau revin la versiunea anterioară. În producție, nu oricine are voie să facă asta.
+- Când un serviciu cade, cei de gardă îl repornesc sau revin la versiunea anterioară. În producție, asta cere **drept de intervenție**, pe care îl au numai câțiva colegi: o tură fără niciunul dintre ei nu poate repara nimic.
 - Șeful de echipă face programul la începutul lui decembrie. Apoi colegii își schimbă turele între ei: unul pleacă la bunici de Crăciun, altul vrea liber de Revelion.
 - Pentru schimburi, echipa folosește **registrul turelor**: ține programul și acceptă sau refuză fiecare schimb cerut.
 
@@ -77,7 +77,7 @@ Exemplu didactic. Răspunsuri așteptate: o tură rămâne cu o singură persoan
 ::: {.column width="57%"}
 **R2 (efectiv):** fiecare tură are exact două persoane.
 
-**R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena.
+**R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au **Ana**, **Bogdan** și **Elena**.
 
 **R4 (odihnă):** nimeni nu este în două ture consecutive.
 
@@ -88,10 +88,10 @@ Exemplu didactic. Răspunsuri așteptate: o tură rămâne cu o singură persoan
 ::: {.column width="41%"}
 | Tura (dec.) | Persoane |
 |:-----------------|:--------------|
-| T1: 24, zi | Ana, Carmen |
-| T2: 24, noapte | Bogdan, Dan |
-| T3: 25, zi | Ana, Elena |
-| T4: 25, noapte | Bogdan, Carmen |
+| T1: 24, zi | **Ana**, Carmen |
+| T2: 24, noapte | **Bogdan**, Dan |
+| T3: 25, zi | **Ana**, **Elena** |
+| T4: 25, noapte | **Bogdan**, Carmen |
 :::
 ::::::
 
@@ -112,7 +112,7 @@ S1: `acceptat`; T1 devine Ana, Dan, iar T2, Bogdan, Carmen; Carmen este în T2 �
 Am delegat proiectarea operației `schimbă` unui **analist** (un asistent AI). Primim un **pachet**: contract, pseudocod, exemple de acceptare și un **rezumat**, pe care îl citim întâi.
 
 - **Coerență:** proiectarea, verificările și rezumatul spun același lucru ca **sursele**: regulile și datele.
-- **Trasabilitate:** fiecare regulă are un drum la decizia care o aplică și la verificarea care arată că este respectată.
+- **Trasabilitate:** pentru fiecare regulă știm ce **decizie** o aplică și ce **verificare** arată că este respectată. De exemplu, R4 (odihnă): un pas din pseudocod refuză turele consecutive; scenariul S2 (ture consecutive) o verifică.
 - **Supraveghere:** verificăm o sarcină delegată fără să o refacem.
 
 Întrebările de azi:
@@ -166,7 +166,7 @@ Se regăsesc R4 (odihnă) și o parte din R5: persoanele sunt în turele indicat
 
 # Pachetul: contractul și exemplele
 
-**Turele:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. **R2 (efectiv), R3 (intervenție):** fiecare tură are exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). **R4 (odihnă):** nimeni nu este în două ture consecutive.
+**Turele:** T1: **Ana**, Carmen; T2: **Bogdan**, Dan; T3: **Ana**, **Elena**; T4: **Bogdan**, Carmen. **R2 (efectiv), R3 (intervenție):** fiecare tură are exact două persoane, cel puțin una cu drept de intervenție (**Ana**, **Bogdan**, **Elena**). **R4 (odihnă):** nimeni nu este în două ture consecutive.
 
 **Analistul AI**, contractul (fără rândurile „Intrare” și „Ieșire”) și exemplele:
 
@@ -221,7 +221,7 @@ După primul exemplu: T1: Ana, Bogdan; T2: Carmen, Dan. În T2 nu mai este nimen
 ```
 :::
 ::: {.column width="40%"}
-**Programul turelor:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. O persoană apare cel mult o dată într-o tură. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). **R4 (odihnă):** nimeni nu este în două ture consecutive.
+**Programul turelor:** T1: **Ana**, Carmen; T2: **Bogdan**, Dan; T3: **Ana**, **Elena**; T4: **Bogdan**, Carmen. O persoană apare cel mult o dată într-o tură. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (**Ana**, **Bogdan**, **Elena**). **R4 (odihnă):** nimeni nu este în două ture consecutive.
 :::
 ::::::
 
@@ -229,10 +229,10 @@ După primul exemplu: T1: Ana, Bogdan; T2: Carmen, Dan. În T2 nu mai este nimen
 
 . . .
 
-Individual, apoi discutăm: **ce întoarce `schimbă(Ana, T1, Elena, T3)`? Dar S2 (ture consecutive), `schimbă(Carmen, T1, Elena, T3)`? Ce ture rezultă?**
+Individual, apoi discutăm: **ce întoarce S2 (ture consecutive), `schimbă(Carmen, T1, Elena, T3)`? Dar `schimbă(Ana, T1, Elena, T3)`? Ce ture rezultă?**
 
 ::: notes
-Înaintea pauzei cereți o părere, prin ridicarea mâinii: schimbul pare simetric, deci mulți vor spune că nu mai este nevoie. Prima cerere arată că este (scenariul S5 din enunț): rândul 1 trece, fiindcă Ana este în T1 și Elena în T3, dar Ana este deja și în T3. După rândurile 4–7, T1: Carmen, Elena; T3: Ana. Rândurile 8–11: Ana este numai în T3, Carmen în T1 și T4, Elena în T1; nimeni în ture consecutive, deci rezultatul este `true`: T3 rămâne cu o singură persoană (R2); T1 o are pe Elena, deci R3 este respectată. S2: după rândurile 4–7, T1: Ana, Elena; T3: Ana, Carmen; Carmen este în T3 și T4, deci rândurile 10–11 restabilesc starea și întorc `false`. S2 este o verificare scurtă, pentru contrast; nu o analizați mai mult de un minut. Pseudocodul verifică apartenența la ture, cerută de R5, și R4; nu verifică R2 și nici R3 (exemplul 1, adică S3). `true` și `false` sunt rezultatele asistentului AI pentru `acceptat` și `refuz`.
+Înaintea pauzei cereți o părere, prin ridicarea mâinii: schimbul pare simetric, deci mulți vor spune că nu mai este nevoie. S2, întâi: după rândurile 4–7, T1: Ana, Elena; T3: Ana, Carmen; Carmen este în T3 și T4, deci rândurile 10–11 restabilesc starea și întorc `false`, refuzul corect. Pseudocodul pare să funcționeze; S2 este o verificare scurtă, nu o analizați mai mult de un minut. A doua cerere arată că R2 trebuie verificată (scenariul S5 din enunț): rândul 1 trece, fiindcă Ana este în T1 și Elena în T3, dar Ana este deja și în T3. După rândurile 4–7, T1: Carmen, Elena; T3: Ana. Rândurile 8–11: Ana este numai în T3, Carmen în T1 și T4, Elena în T1; nimeni în ture consecutive, deci rezultatul este `true`: T3 rămâne cu o singură persoană (R2); T1 o are pe Elena, deci R3 este respectată. Pseudocodul verifică apartenența la ture, cerută de R5, și R4; nu verifică R2 și nici R3 (exemplul 1, adică S3). `true` și `false` sunt rezultatele asistentului AI pentru `acceptat` și `refuz`.
 
 **Sursă:** `haiku45-delegare-05-mesaj-1`, secțiunea „Pseudocod”; urmele sunt din `12-garda/model/schimb.py`, care urmează pseudocodul rând cu rând; `rezultate.txt`.
 
@@ -423,7 +423,7 @@ Noi știm deja că operația nu este gata: pachetul nu aplică R2 și R3. Răspu
 
 # Evaluatorul A: aceeași sesiune
 
-**R2 (efectiv):** fiecare tură are exact două persoane. **R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.
+**R2 (efectiv):** fiecare tură are exact două persoane. **R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție; îl au **Ana**, **Bogdan** și **Elena**. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.
 
 **Evaluatorul A (analistul, în aceeași sesiune: a văzut mesajul nostru și pachetul; Claude Haiku 4.5, 8 decembrie 2026),** verdictul și două din cinci constatări:
 
@@ -457,7 +457,7 @@ Celelalte patru sesiuni și-au revizuit fiecare propriul pachet, cu verdictul `N
 >
 > 3\. **Cazul turelor adiacente**: Dacă t și u sunt consecutive (u = t+1), schimbul pare imposibil — persoana a ar ajunge în tura u, consecutivă cu t. Trebuie clarificat dacă aceasta e intenție sau problemă de design.
 
-**R4 (odihnă):** nimeni nu este în două ture consecutive. **Programul turelor:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen.
+**R4 (odihnă):** nimeni nu este în două ture consecutive. **Programul turelor:** T1: **Ana**, Carmen; T2: **Bogdan**, Dan; T3: **Ana**, **Elena**; T4: **Bogdan**, Carmen.
 
 Individual, apoi discutăm: **verificați constatarea 3 pe `schimbă(Carmen, T1, Dan, T2)`: unde greșește raționamentul? Verdictul lui B coincide cu al nostru; este și justificat?**
 
@@ -477,7 +477,7 @@ Toate cele trei rulări B au dat `NU ESTE GATA`, cu întrebări despre ce nu spu
 
 # Evaluatorul C: sursele și pachetul
 
-**Turele:** T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). **S5 (o singură persoană), pe pseudocod:** `schimbă(Ana, T1, Elena, T3)` întoarce `true`; T1: Carmen, Elena; T3: Ana.
+**Turele:** T1: **Ana**, Carmen; T2: **Bogdan**, Dan; T3: **Ana**, **Elena**; T4: **Bogdan**, Carmen. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (**Ana**, **Bogdan**, **Elena**). **S5 (o singură persoană), pe pseudocod:** `schimbă(Ana, T1, Elena, T3)` întoarce `true`; T1: Carmen, **Elena**; T3: **Ana**.
 
 **Evaluatorul C (context nou: sursele și pachetul; Claude Haiku 4.5, 17 decembrie 2026), rularea 03,** verdictul, `NU ESTE GATA`, și două din cinci constatări:
 

@@ -485,7 +485,7 @@ break-inside: avoid;
 <p>O firmă mică de găzduire web ține online magazinele, <span class="nowrap">site-urile</span> și serverele de jocuri ale clienților ei. Între 24 decembrie și 2 ianuarie nu se oprește nimic: reducerile de iarnă și jocurile primite cadou aduc cel mai mult trafic din an.</p>
 <ul>
 <li>Echipa de operațiuni supraveghează serviciile în <strong>ture de gardă</strong>, ziua și noaptea, câte două persoane, cu telefonul aproape.</li>
-<li>Când un serviciu cade, cei de gardă îl repornesc sau revin la versiunea anterioară. În producție, nu oricine are voie să facă asta.</li>
+<li>Când un serviciu cade, cei de gardă îl repornesc sau revin la versiunea anterioară. În producție, asta cere <strong>drept de intervenție</strong>, pe care îl au numai câțiva colegi: o tură fără niciunul dintre ei nu poate repara nimic.</li>
 <li>Șeful de echipă face programul la începutul lui decembrie. Apoi colegii își schimbă turele între ei: unul pleacă la bunici de Crăciun, altul vrea liber de Revelion.</li>
 <li>Pentru schimburi, echipa folosește <strong>registrul turelor</strong>: ține programul și acceptă sau refuză fiecare schimb cerut.</li>
 </ul>
@@ -496,7 +496,7 @@ break-inside: avoid;
 <div class="columns">
 <div class="column" style="width:57%;">
 <p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane.</p>
-<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena.</p>
+<p><strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au <strong>Ana</strong>, <strong>Bogdan</strong> și <strong>Elena</strong>.</p>
 <p><strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
 <p><strong>S1:</strong> <span class="operatie">schimbă(Carmen, T1, Dan, T2)</span><br />
 <strong>S2:</strong> <span class="operatie">schimbă(Carmen, T1, Elena, T3)</span><br />
@@ -513,19 +513,19 @@ break-inside: avoid;
 <tbody>
 <tr>
 <td align="left">T1: 24, zi</td>
-<td align="left">Ana, Carmen</td>
+<td align="left"><strong>Ana</strong>, Carmen</td>
 </tr>
 <tr>
 <td align="left">T2: 24, noapte</td>
-<td align="left">Bogdan, Dan</td>
+<td align="left"><strong>Bogdan</strong>, Dan</td>
 </tr>
 <tr>
 <td align="left">T3: 25, zi</td>
-<td align="left">Ana, Elena</td>
+<td align="left"><strong>Ana</strong>, <strong>Elena</strong></td>
 </tr>
 <tr>
 <td align="left">T4: 25, noapte</td>
-<td align="left">Bogdan, Carmen</td>
+<td align="left"><strong>Bogdan</strong>, Carmen</td>
 </tr>
 </tbody>
 </table>
@@ -540,7 +540,7 @@ break-inside: avoid;
 <p>Am delegat proiectarea operației <span class="operatie">schimbă</span> unui <strong>analist</strong> (un asistent AI). Primim un <strong>pachet</strong>: contract, pseudocod, exemple de acceptare și un <strong>rezumat</strong>, pe care îl citim întâi.</p>
 <ul>
 <li><strong>Coerență:</strong> proiectarea, verificările și rezumatul spun același lucru ca <strong>sursele</strong>: regulile și datele.</li>
-<li><strong>Trasabilitate:</strong> fiecare regulă are un drum la decizia care o aplică și la verificarea care arată că este respectată.</li>
+<li><strong>Trasabilitate:</strong> pentru fiecare regulă știm ce <strong>decizie</strong> o aplică și ce <strong>verificare</strong> arată că este respectată. De exemplu, R4 (odihnă): un pas din pseudocod refuză turele consecutive; scenariul S2 (ture consecutive) o verifică.</li>
 <li><strong>Supraveghere:</strong> verificăm o sarcină delegată fără să o refacem.</li>
 </ul>
 <p>Întrebările de azi:</p>
@@ -566,7 +566,7 @@ break-inside: avoid;
 </div>
 <div id="pachetul-contractul-și-exemplele" class="slide section level1">
 <h1>Pachetul: contractul și exemplele</h1>
-<p><strong>Turele:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> fiecare tură are exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
+<p><strong>Turele:</strong> T1: <strong>Ana</strong>, Carmen; T2: <strong>Bogdan</strong>, Dan; T3: <strong>Ana</strong>, <strong>Elena</strong>; T4: <strong>Bogdan</strong>, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> fiecare tură are exact două persoane, cel puțin una cu drept de intervenție (<strong>Ana</strong>, <strong>Bogdan</strong>, <strong>Elena</strong>). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
 <p><strong>Analistul AI</strong>, contractul (fără rândurile „Intrare” și „Ieșire”) și exemplele:</p>
 <div class="columns">
 <div class="column" style="width:47%;">
@@ -628,12 +628,12 @@ break-inside: avoid;
 11.         returnează false
 12. returnează true</code></pre>
 </div><div class="column" style="width:40%;">
-<p><strong>Programul turelor:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. O persoană apare cel mult o dată <span class="nowrap">într-o</span> tură. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
+<p><strong>Programul turelor:</strong> T1: <strong>Ana</strong>, Carmen; T2: <strong>Bogdan</strong>, Dan; T3: <strong>Ana</strong>, <strong>Elena</strong>; T4: <strong>Bogdan</strong>, Carmen. O persoană apare cel mult o dată <span class="nowrap">într-o</span> tură. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (<strong>Ana</strong>, <strong>Bogdan</strong>, <strong>Elena</strong>). <strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive.</p>
 </div>
 </div>
 <p><strong>Din fiecare tură iese o persoană și intră una. Mai trebuie verificată R2 (efectiv)?</strong></p>
 <div class="deck-pause"></div>
-<p>Individual, apoi discutăm: <strong>ce întoarce <span class="operatie">schimbă(Ana, T1, Elena, T3)</span>? Dar S2 (ture consecutive), <span class="operatie">schimbă(Carmen, T1, Elena, T3)</span>? Ce ture rezultă?</strong></p>
+<p>Individual, apoi discutăm: <strong>ce întoarce S2 (ture consecutive), <span class="operatie">schimbă(Carmen, T1, Elena, T3)</span>? Dar <span class="operatie">schimbă(Ana, T1, Elena, T3)</span>? Ce ture rezultă?</strong></p>
 </div>
 <div id="tabelul-de-trasabilitate" class="slide section level1">
 <h1>Tabelul de trasabilitate</h1>
@@ -810,7 +810,7 @@ break-inside: avoid;
 </div>
 <div id="evaluatorul-a-aceeași-sesiune" class="slide section level1">
 <h1>Evaluatorul A: aceeași sesiune</h1>
-<p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au Ana, Bogdan și Elena. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.</p>
+<p><strong>R2 (efectiv):</strong> fiecare tură are exact două persoane. <strong>R3 (intervenție):</strong> în fiecare tură, cel puțin o persoană are drept de intervenție; îl au <strong>Ana</strong>, <strong>Bogdan</strong> și <strong>Elena</strong>. După exemplul 1 al pachetului, în T2 sunt Carmen și Dan.</p>
 <p><strong>Evaluatorul A (analistul, în aceeași sesiune: a văzut mesajul nostru și pachetul; Claude Haiku 4.5, 8 decembrie 2026),</strong> verdictul și două din cinci constatări:</p>
 <blockquote>
 <p>GATA</p>
@@ -827,12 +827,12 @@ break-inside: avoid;
 <p>NU ESTE GATA</p>
 <p>3. <strong>Cazul turelor adiacente</strong>: Dacă t și u sunt consecutive (u = t+1), schimbul pare imposibil — persoana a ar ajunge în tura u, consecutivă cu t. Trebuie clarificat dacă aceasta e intenție sau problemă de design.</p>
 </blockquote>
-<p><strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive. <strong>Programul turelor:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen.</p>
+<p><strong>R4 (odihnă):</strong> nimeni nu este în două ture consecutive. <strong>Programul turelor:</strong> T1: <strong>Ana</strong>, Carmen; T2: <strong>Bogdan</strong>, Dan; T3: <strong>Ana</strong>, <strong>Elena</strong>; T4: <strong>Bogdan</strong>, Carmen.</p>
 <p>Individual, apoi discutăm: <strong>verificați constatarea 3 pe <span class="operatie">schimbă(Carmen, T1, Dan, T2)</span>: unde greșește raționamentul? Verdictul lui B coincide cu al nostru; este și justificat?</strong></p>
 </div>
 <div id="evaluatorul-c-sursele-și-pachetul" class="slide section level1">
 <h1>Evaluatorul C: sursele și pachetul</h1>
-<p><strong>Turele:</strong> T1: Ana, Carmen; T2: Bogdan, Dan; T3: Ana, Elena; T4: Bogdan, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (Ana, Bogdan, Elena). <strong>S5 (o singură persoană), pe pseudocod:</strong> <span class="operatie">schimbă(Ana, T1, Elena, T3)</span> întoarce <code>true</code>; T1: Carmen, Elena; T3: Ana.</p>
+<p><strong>Turele:</strong> T1: <strong>Ana</strong>, Carmen; T2: <strong>Bogdan</strong>, Dan; T3: <strong>Ana</strong>, <strong>Elena</strong>; T4: <strong>Bogdan</strong>, Carmen. <strong>R2 (efectiv), R3 (intervenție):</strong> în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (<strong>Ana</strong>, <strong>Bogdan</strong>, <strong>Elena</strong>). <strong>S5 (o singură persoană), pe pseudocod:</strong> <span class="operatie">schimbă(Ana, T1, Elena, T3)</span> întoarce <code>true</code>; T1: Carmen, <strong>Elena</strong>; T3: <strong>Ana</strong>.</p>
 <p><strong>Evaluatorul C (context nou: sursele și pachetul; Claude Haiku 4.5, 17 decembrie 2026), rularea 03,</strong> verdictul, <code>NU ESTE GATA</code>, și două din cinci constatări:</p>
 <blockquote>
 <p>1. <strong>R3 lipsește din verificări</strong> (R3 — intervenție). Pseudocodul nu verifica dacă după schimb, fiecare tură are cel puțin o persoană cu drept de intervenție. Exemplu: schimbă(Carmen, T1, Bogdan, T2) lasă T2 cu Carmen și Dan, niciun cu drept.</p>

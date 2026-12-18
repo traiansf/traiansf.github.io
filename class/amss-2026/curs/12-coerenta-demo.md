@@ -7,7 +7,7 @@
 | Minute | Activitate |
 |---|---|
 | 0–18 | Orientare, citatul, întrebarea deschisă „Ce ați verificat?” (5), garda de sărbători: ce reguli ar trebui să aibă registrul (2), regulile noastre și cererile S1–S3 (6), coerență, trasabilitate, supraveghere (3). |
-| 18–44 | Rezumatul primit, cu regulile alături (6), contractul și exemplele de acceptare (7), pseudocodul: o părere, apoi S5 și S3 (7), tabelul de trasabilitate (6). |
+| 18–44 | Rezumatul primit, cu regulile alături (6), contractul și exemplele de acceptare (7), pseudocodul: o părere, apoi S2 și S5 (7), tabelul de trasabilitate (6). |
 | 44–64 | Mesajul nostru de delegare (5), drumul sarcinii, desenat: unde s-a pierdut fiecare regulă și cu ce comparăm pachetul (2), o corecție și locurile ei (6), ce verificăm întâi și întrebarea despre proiect (7). |
 | 64–89 | Lecția AI: cei trei evaluatori (agenți AI de revizuire) și predicția (4), A (5), B (5), C (6), decizia, cu predicția pentru D (5). |
 | 89–100 | Rezervă. Dacă rămâne timp: întrebarea 1 a transferului sau întrebări despre proiect, înaintea Laboratorului 6. |
