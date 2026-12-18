@@ -221,7 +221,7 @@ După primul exemplu: T1: Ana, Bogdan; T2: Carmen, Dan. În T2 nu mai este nimen
 ```
 :::
 ::: {.column width="40%"}
-**Programul turelor:** T1: **Ana**, Carmen; T2: **Bogdan**, Dan; T3: **Ana**, **Elena**; T4: **Bogdan**, Carmen. O persoană apare cel mult o dată într-o tură. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (**Ana**, **Bogdan**, **Elena**). **R4 (odihnă):** nimeni nu este în două ture consecutive.
+**Programul turelor:** T1: **Ana**, Carmen; T2: **Bogdan**, Dan; T3: **Ana**, **Elena**; T4: **Bogdan**, Carmen. **R2 (efectiv), R3 (intervenție):** în fiecare tură sunt exact două persoane, cel puțin una cu drept de intervenție (**Ana**, **Bogdan**, **Elena**). **R4 (odihnă):** nimeni nu este în două ture consecutive.
 :::
 ::::::
 
@@ -232,7 +232,7 @@ După primul exemplu: T1: Ana, Bogdan; T2: Carmen, Dan. În T2 nu mai este nimen
 Individual, apoi discutăm: **ce întoarce S2 (ture consecutive), `schimbă(Carmen, T1, Elena, T3)`? Dar `schimbă(Ana, T1, Elena, T3)`? Ce ture rezultă?**
 
 ::: notes
-Înaintea pauzei cereți o părere, prin ridicarea mâinii: schimbul pare simetric, deci mulți vor spune că nu mai este nevoie. S2, întâi: după rândurile 4–7, T1: Ana, Elena; T3: Ana, Carmen; Carmen este în T3 și T4, deci rândurile 10–11 restabilesc starea și întorc `false`, refuzul corect. Pseudocodul pare să funcționeze; S2 este o verificare scurtă, nu o analizați mai mult de un minut. A doua cerere arată că R2 trebuie verificată (scenariul S5 din enunț): rândul 1 trece, fiindcă Ana este în T1 și Elena în T3, dar Ana este deja și în T3. După rândurile 4–7, T1: Carmen, Elena; T3: Ana. Rândurile 8–11: Ana este numai în T3, Carmen în T1 și T4, Elena în T1; nimeni în ture consecutive, deci rezultatul este `true`: T3 rămâne cu o singură persoană (R2); T1 o are pe Elena, deci R3 este respectată. Pseudocodul verifică apartenența la ture, cerută de R5, și R4; nu verifică R2 și nici R3 (exemplul 1, adică S3). `true` și `false` sunt rezultatele asistentului AI pentru `acceptat` și `refuz`.
+Înaintea pauzei cereți o părere, prin ridicarea mâinii: schimbul pare simetric, deci mulți vor spune că nu mai este nevoie. S2, întâi: după rândurile 4–7, T1: Ana, Elena; T3: Ana, Carmen; Carmen este în T3 și T4, deci rândurile 10–11 restabilesc starea și întorc `false`, refuzul corect. Pseudocodul pare să funcționeze; S2 este o verificare scurtă, nu o analizați mai mult de un minut. A doua cerere arată că R2 trebuie verificată (scenariul S5 din enunț): rândul 1 trece, fiindcă Ana este în T1 și Elena în T3, dar Ana este deja și în T3. După rândurile 4–7, T1: Carmen, Elena; T3: Ana. Dacă cineva scrie T3: Ana, Ana: o persoană apare cel mult o dată într-o tură (tura este o mulțime de persoane), deci adăugarea Anei în T3, unde este deja, nu schimbă nimic. Rândurile 8–11: Ana este numai în T3, Carmen în T1 și T4, Elena în T1; nimeni în ture consecutive, deci rezultatul este `true`: T3 rămâne cu o singură persoană (R2); T1 o are pe Elena, deci R3 este respectată. Pseudocodul verifică apartenența la ture, cerută de R5, și R4; nu verifică R2 și nici R3 (exemplul 1, adică S3). `true` și `false` sunt rezultatele asistentului AI pentru `acceptat` și `refuz`.
 
 **Sursă:** `haiku45-delegare-05-mesaj-1`, secțiunea „Pseudocod”; urmele sunt din `12-garda/model/schimb.py`, care urmează pseudocodul rând cu rând; `rezultate.txt`.
 
@@ -243,7 +243,7 @@ Individual, apoi discutăm: **ce întoarce S2 (ture consecutive), `schimbă(Carm
 
 # Tabelul de trasabilitate
 
-O regulă neaplicată este o **omisiune**; una pomenită, dar neverificată, rămâne o **afirmație**.
+Fără decizie, o regulă este o **omisiune**; cu decizie, dar fără verificare, o **afirmație**.
 
 | Regula | Decizia | Verificarea | Rezumat |
 |:------------------------------------------------------|:---------------------|:------------------|:--------------|
@@ -306,7 +306,7 @@ Mesajul ar fi trebuit să conțină regulile originale R1–R5, datele de care a
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#F3F7F8","primaryTextColor":"#0A2145","primaryBorderColor":"#087373","lineColor":"#087373","fontFamily":"Arial","fontSize":"22px"},"themeCSS":".nodeLabel, .nodeLabel p {white-space: nowrap !important; max-width: none !important;} .edgeLabel, .edgeLabel p {white-space: nowrap !important; max-width: none !important;}"}}%%
 flowchart LR
   accTitle: Drumul sarcinii delegate
-  accDescr: Din sursele R1–R5 și date am scris, din memorie, mesajul de delegare, în care s-au pierdut R3 și cererea de refuz din R5. Analistul AI a întors pachetul și rezumatul; în pachet s-a pierdut R2. Pachetul se compară cu sursele, nu cu mesajul.
+  accDescr: Din sursele R1–R5 și date am scris, din memorie, mesajul de delegare, în care s-au pierdut R3 și, din R5, refuzul când a nu este în t sau b nu este în u. Analistul AI a întors pachetul și rezumatul; în pachet s-a pierdut R2. Pachetul se compară cu sursele, nu cu mesajul.
   S["Sursele:<br/>R1–R5 și datele"] -->|"scris de noi,<br/>din memorie"| M["Mesajul<br/>de delegare"]
   M --> A["Analistul AI"]
   A --> P["Pachetul:<br/>contract, pseudocod,<br/>exemple"]
@@ -316,12 +316,12 @@ flowchart LR
   class M,P pierdere
 ```
 
-**În mesaj** s-au pierdut R3 (intervenție): în fiecare tură, cel puțin o persoană are drept de intervenție, și cererea de `refuz` din R5 (schimb). **În pachet** s-a pierdut R2 (efectiv): fiecare tură are exact două persoane; era în mesaj, dar pseudocodul nu o verifică.
+**În mesaj** s-au pierdut R3 (intervenție): în fiecare tură, cel puțin o persoană are drept de intervenție, și, din R5 (schimb), `refuz` când a nu este în t sau b nu este în u. **În pachet** s-a pierdut R2 (efectiv): fiecare tură are exact două persoane; era în mesaj, dar pseudocodul nu o verifică.
 
 **Fiecare pas rezumă pasul dinainte. Cu ce comparăm pachetul: cu mesajul sau cu sursele?**
 
 ::: notes
-Cu sursele. Mesajul este primul rezumat de pe drum și l-am scris noi; un pachet coerent cu mesajul poate pierde tot ce a pierdut mesajul. Coerența se judecă față de surse, cum am spus la începutul cursului, iar evaluatorul C din ultima etapă vede tocmai sursele și pachetul. Cele două locuri marcate sunt cele în care s-au pierdut reguli: în mesaj R3, cu lista celor care au drept de intervenție, și refuzurile din R5 (a rămas numai apartenența la ture); în pachet R2, pe care nici rezumatul nu o pomenește. Rezumatul ajunge primul la noi, dar este cel mai departe de surse.
+Cu sursele. Mesajul este primul rezumat de pe drum și l-am scris noi; un pachet coerent cu mesajul poate pierde tot ce a pierdut mesajul. Coerența se judecă față de surse, cum am spus la începutul cursului, iar evaluatorul C din ultima etapă vede tocmai sursele și pachetul. Cele două locuri marcate sunt cele în care s-au pierdut reguli: în mesaj R3, cu lista celor care au drept de intervenție, și, din R5, refuzul pentru o persoană care nu este în tura dată (mesajul cere refuz numai pentru schimburile care încalcă regulile programului, iar „persoana a, din tura t” se citește ca o presupunere, deci ca precondiție); în pachet R2, pe care nici rezumatul nu o pomenește. Rezumatul ajunge primul la noi, dar este cel mai departe de surse.
 
 Diagrama este o schiță, nu UML: săgețile arată de unde pornește fiecare text, iar săgeata punctată arată cu ce comparăm.
 
@@ -332,27 +332,27 @@ Diagrama este o schiță, nu UML: săgețile arată de unde pornește fiecare te
 
 # O corecție, câte locuri?
 
-Adăugăm **R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție. Dreptul este acordat de șeful de echipă.
-
-Individual, apoi discutăm: **ce trebuie schimbat în fiecare loc? Ce loc lipsește din tabel? Reparăm noi pseudocodul sau corectăm mesajul și delegăm din nou?**
+Adăugăm **R3 (intervenție):** în fiecare tură, cel puțin o persoană are drept de intervenție.
 
 | Unde | Acum | Ce se schimbă |
-|:------------------------|:---------------------------------------------|:-----------------|
-| Mesajul de delegare | nu pomenește R3 | ? |
-| Contractul | nu numește nicio regulă | ? |
-| Pseudocodul | verifică R4 (odihnă) și apartenența la ture | ? |
-| Exemplele de acceptare | patru schimburi acceptate | ? |
-| Rezumatul | nu pomenește R3 | ? |
-| ? | ? | ? |
+|:----------------------|:----------------------------|:---------------------------------------|
+| Mesajul de delegare | nu pomenește R3 | regulile originale și cine are dreptul |
+| Contractul | nu numește regulile | condiția de succes: toate regulile |
+| Pseudocodul | R4 (odihnă), apartenența | verifică și R2 (efectiv), R3, în t și u |
+| Exemplele | patru acceptări | trei refuzuri: exemplul 1, R2, R4 |
+| Rezumatul | nu pomenește R3 | numește regulile și ce s-a verificat |
+| **Datele registrului** | nu arată cine are dreptul | o dată nouă, ținută la zi de cineva |
+
+Discutăm: **ce rând costă cel mai mult? Reparăm noi pseudocodul sau corectăm mesajul și delegăm din nou?**
 
 ::: notes
-Mesajul: regulile originale, cu R3 și cu lista celor cu drept de intervenție. Contractul: după un schimb acceptat, programul respectă R2–R4; spune și când este refuzat schimbul. Pseudocodul: după mutare, verifică R3 și, cu aceeași ocazie, R2, pentru turele t și u (numai ele sunt modificate). Exemplele: exemplul 1 devine un refuz (este S3); se adaugă câte un refuz pentru R4 (S2) și R2 (S5). Rezumatul: numește toate regulile aplicate și spune ce a fost verificat.
+Ideea slide-ului este lista locurilor: o regulă pierdută se caută în mesaj, contract, pseudocod, exemple, rezumat și în datele pe care se sprijină proiectarea. Ce se schimbă în fiecare loc este ușor de găsit, de aceea tabelul este dat completat. Exemplele noi: exemplul 1 este S3; refuzurile sunt S5 (R2) și S2 (R4). Pseudocodul verifică numai turele t și u, fiindcă numai ele sunt modificate.
 
-Ultimul rând, datele registrului, costă cel mai mult: registrul trebuie să știe cine are drept de intervenție. Este o dată nouă și o responsabilitate nouă. Cine o ține la zi? Ce se întâmplă cu programul când cineva pierde dreptul? Regulile nu spun: sunt întrebări pentru șeful de echipă. Nu lipsea numai un `dacă`: lipseau din model o dată și o responsabilitate, deci revizuim decizia de la care pornește problema și tot ce depinde de ea, ca la cursul 11.
+Ultimul rând costă cel mai mult: registrul trebuie să știe cine are drept de intervenție, pe care îl acordă șeful de echipă. Este o dată nouă și o responsabilitate nouă. Cine o ține la zi? Ce se întâmplă cu programul când cineva pierde dreptul? Regulile nu spun: sunt întrebări pentru șeful de echipă. Nu lipsea numai un `dacă`: lipseau din model o dată și o responsabilitate, deci revizuim decizia de la care pornește problema și tot ce depinde de ea, ca la cursul 11.
 
 Dacă reparăm numai pseudocodul, celelalte locuri rămân greșite, iar următoarea delegare cu același mesaj pierde din nou R3. Dacă delegăm din nou, primim alt pachet, pe care îl verificăm de la început. Alegem a doua variantă.
 
-**Organizare:** 6 min: 3 individual, 3 discuție. []{.pace dur=6}
+**Organizare:** 6 min: 1 citim tabelul, 5 discuție. []{.pace dur=6}
 :::
 
 ---
@@ -509,26 +509,18 @@ Toate cele trei rulări C au găsit R3, prin exemplul 1. Despre R2, rularea 01 s
 | B: context nou | rezumatul | `NU ESTE GATA` | nu putea | nu putea |
 | C: context nou | sursele, pachetul | `NU ESTE GATA` | da | parțial |
 
-**Predicție:** ce găsește D, în context nou, cu mesajul nostru în locul regulilor?
-
-. . .
-
-**D, de trei ori:** `NU ESTE GATA`, cu constatări false; nimic despre R2 sau R3.
-
 **Decizia noastră:** operația nu se integrează. Corectăm mesajul de delegare și verificăm noul pachet cu S3 (fără drept de intervenție) și S5 (o singură persoană).
 
 **Ce păstrăm:** evaluatorul primește sursele: regulile și datele. Nici ele nu ajung: pierderea lui R2 am arătat-o noi, cu S5. Folosim constatările verificate, nu verdictul.
 
 ::: notes
-D și C au aceeași instrucțiune, în contexte noi, și diferă numai prin ce văd: regulile sau mesajul nostru. Un context nou nu ajunge. Cele trei rulări D se și contrazic: două cer refuzul exemplului 1 (rularea 01: „Bogdan ar fi în turele consecutive T1 și T2”, deși Bogdan pleacă din T2), a doua îl declară corect, dar respinge exemplele 2–4.
-
-Ultimele două coloane răspund la predicție: a găsit evaluatorul că pachetul nu aplică regula? „Nu putea” și „nu” sunt lucruri diferite. R3 nu era în ce au văzut A, B și D. R2 era în ce au văzut A, C și D: șapte rulări pe acest pachet, și niciuna nu a arătat, cu un exemplu, că pachetul nu o aplică. La C, „parțial” înseamnă că R2 apare în două rulări, fără un exemplu: ca cerere de verificare explicită (03) și ca verificare presupusă „implicit prin operații simetrice” (01), adică tocmai părerea de dinaintea pauzei de la pseudocod.
+Ultimele două coloane răspund la predicție: a găsit evaluatorul că pachetul nu aplică regula? „Nu putea” și „nu” sunt lucruri diferite. R3 nu era în ce au văzut A și B. R2 era în ce au văzut A și C: patru rulări pe acest pachet, și niciuna nu a arătat, cu un exemplu, că pachetul nu o aplică. La C, „parțial” înseamnă că R2 apare în două rulări, fără un exemplu: ca cerere de verificare explicită (03) și ca verificare presupusă „implicit prin operații simetrice” (01), adică tocmai părerea de dinaintea pauzei de la pseudocod.
 
 C a găsit R3 în toate cele trei rulări. Pachetul de pe slide-uri a fost revizuit o singură dată în sesiunea lui; `GATA` apare o dată în cinci sesiuni. Mesajul corectat pleacă împreună cu întrebarea pentru șeful de echipă: cine ține la zi drepturile de intervenție. La proiect: când cereți o revizuire, dați cerințele și scenariile voastre, nu numai sinteza dosarului. Laboratorul 6 este deschis pentru întrebări despre proiect. Cursul 13 reunește întrebările semestrului într-o proiectare explicată de la un capăt la altul.
 
-**Sursă:** toate rulările, cu verdictele lor, sunt în README-urile arhivelor `12-garda/captures/2026-12-08` (A, B, D) și `2026-12-17` (C); D: `haiku45-revizuire-mesaj-01`–`03`.
+**Sursă:** toate rulările, cu verdictele lor, sunt în README-urile arhivelor `12-garda/captures/2026-12-08` (A, B) și `2026-12-17` (C).
 
-**Organizare:** 5 min, cu predicția prin ridicarea mâinii; planul se încheie la minutul 89; restul este rezervă. []{.pace dur=5}
+**Organizare:** 5 min; planul se încheie la minutul 89; restul este rezervă. []{.pace dur=5}
 :::
 
 ---
