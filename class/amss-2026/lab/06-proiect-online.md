@@ -9,9 +9,9 @@ operation-names: [trage, destinatar]
 
 Laborator deschis pentru proiect, ultimul înainte de vacanță: **finalizarea proiectului, întrebări adresate profesorului și discuții între echipe.**
 
-- **0–27 min:** deschidere și o încălzire în plen, pe Teams: citim dosarul, de dimensiuni reduse, al unui bot de Secret Santa, cu întrebările cursurilor 11–12.
-- **27–90 min:** lucrați în echipă la dosarul vostru, unde lucrați de obicei; întâlnirea rămâne deschisă pentru întrebări. Auditul în trei pași este un sprijin facultativ.
-- **90–100 min:** reveniți în întâlnire; consemnați progresul și stabiliți pașii următori.
+- **Încălzire, în plen, pe Teams:** citim dosarul, de dimensiuni reduse, al unui bot de Secret Santa, cu întrebările cursurilor 11–12.
+- **În echipă:** lucrați la dosarul vostru, unde lucrați de obicei; întâlnirea rămâne deschisă pentru întrebări. Auditul în trei pași este un sprijin facultativ.
+- **La final:** reveniți în întâlnire; consemnați progresul și stabiliți pașii următori.
 
 Puteți aduce și întrebări generale de proiectare, dincolo de proiectul vostru.
 
@@ -65,7 +65,7 @@ Citiți cu voce tare numai ultimul paragraf; termenii se reiau pe minidosar. Dos
 
 # Un dosar de Crăciun {.transition}
 
-**5–27 min · Răspunsuri în chat, la semnal, apoi explicații în ștafetă**
+**Răspunsuri în chat, la semnal, apoi explicații în ștafetă**
 
 Sinteza spune că toate cerințele sunt acoperite. Sunt?
 
@@ -84,12 +84,12 @@ Exemplu didactic: dosarul botului de Discord **„Moș Secret”**, care face tr
 - **R1 (context):** participă cel puțin trei persoane, inclusiv Sara.
 - **R2 (un cadou):** fiecare dăruiește exact unei persoane, destinatarul lui, și primește de la exact una.
 - **R3 (nu sieși):** nimeni nu își este propriul destinatar.
-- **R4 (excluderi):** cei doi participanți dintr-o excludere nu își dăruiesc unul altuia.
+- **R4 (excluderi):** o **excludere** este o pereche declarată Sarei înainte de tragere (de exemplu, doi colegi de cameră): cei doi nu își dăruiesc unul altuia.
 - **R5 (secret):** botul îi spune fiecăruia numai numele propriului destinatar și nu arată nimănui, nici organizatoarei, perechile celorlalți.
 
 **Sinteza dosarului:** „[…] Cerințele R1–R5 sunt acoperite de deciziile D1–D3 și verificate prin V1–V3. Tragerea se încheie întotdeauna, iar destinatarii rămân secreți.”
 
-Individual, apoi în chat, la semnal: **ce afirmație a sintezei ar costa cel mai mult dacă ar fi greșită? Scrieți pentru ea un scenariu: starea de pornire, acțiunea și rezultatul așteptat.**
+Individual, apoi în chat, la semnal: **ce afirmație a sintezei ar costa cel mai mult dacă ar fi greșită? Scrieți pentru ea un scenariu: stare de pornire, acțiune, rezultat așteptat.**
 
 ::: notes
 Sinteza afirmă patru lucruri: cerințele sunt acoperite de decizii; sunt verificate; tragerea se încheie întotdeauna; destinatarii rămân secreți. Cea mai costisitoare greșeală este la secret: este rostul jocului și nu se poate repara, fiindcă, odată ce cineva a văzut perechile, tragerea trebuie refăcută, iar unele cadouri poate au fost cumpărate. O tragere care nu se încheie se vede imediat.
@@ -175,7 +175,7 @@ C1 vine peste dosarul așa cum este: nu am corectat nimic. 1: Irinei îi rămân
 
 # Dosarul vostru {.transition}
 
-**27–90 min · În echipă, în apelul vostru; întrebările, în chatul întâlnirii**
+**În echipă, în apelul vostru; întrebările, în chatul întâlnirii**
 
 Ce afirmă sinteza voastră și unde se vede? Deschideți repository-ul public al echipei.
 
@@ -225,11 +225,11 @@ Criteriile sunt cele din pagina proiectului, cu aceleași nume; întrebările pr
 
 # Întrebări și discuții între echipe
 
-**30–90 min · În echipă; întâlnirea rămâne deschisă pentru întrebări**
+**În echipă; întâlnirea rămâne deschisă pentru întrebări**
 
 - **Când aveți o întrebare,** scrieți-o în chatul întâlnirii, cu numele echipei și linkul materialului în cauză. Luăm întrebările în ordine: echipa numită își partajează ecranul și spune ce este neclar și ce variante a luat în calcul. Cine lucrează în apel propriu urmărește chatul.
 - **Întrebările generale de proiectare** sunt binevenite, și dincolo de proiectul vostru.
-- **Între echipe:** puteți ruga în chat o altă echipă să vă citească sinteza, timp de cinci minute, și să vă scrie ce afirmație nu a putut urmări până la o verificare. Este la alegerea voastră; nu organizăm lecturi prin rotație.
+- **Între echipe:** puteți ruga în chat o altă echipă să vă citească sinteza și să vă scrie ce afirmație nu a putut urmări până la o verificare. Este la alegerea voastră; nu organizăm lecturi prin rotație.
 - **După laborator:** puteți cere feedback oricând, pe Teams, cu linkul materialului și întrebarea.
 
 **Termen:** dosarul din repository trebuie definitivat cu aproximativ o săptămână înaintea interviului de susținere a proiectului, de la Laboratorul 7. Programarea echipelor se anunță pe Teams.
@@ -244,7 +244,7 @@ Slide-ul rămâne pe ecranul partajat cât lucrează echipele. Luați întrebăr
 
 # Consemnați progresul și asumați-vă rezultatele
 
-**90–100 min · În echipă, apoi anunțuri în plen, în întâlnire**
+**În echipă, apoi anunțuri în plen, în întâlnire**
 
 - Consemnați în repository deciziile și revizuirile de azi, astfel încât să se vadă contribuția fiecărui membru.
 - Dacă ați făcut auditul, notați pentru fiecare constatare ce ați hotărât: acceptată, respinsă cu justificare sau lăsată deschisă.
@@ -252,7 +252,7 @@ Slide-ul rămâne pe ecranul partajat cât lucrează echipele. Luați întrebăr
 
 Puteți folosi AI pentru dezvoltare și pentru commituri. Echipa verifică și își asumă conținutul publicat. Numărul de commituri nu aduce puncte.
 
-Laboratorul nu are punctaj separat. La Laboratorul 7, profesorul definitivează punctajul pentru dosar prin interviul de susținere a proiectului, cu întrebări despre aspectele neclare.
+Laboratorul nu are punctaj separat. La Laboratorul 7, punctajul pentru dosar se definitivează prin interviul de susținere a proiectului, cu întrebări despre aspectele neclare.
 
 ::: notes
 Dosarul se notează o singură dată, la Laboratorul 7; azi nu se predă și nu se notează nimic. O constatare lăsată deschisă are un nume lângă ea: cine o urmărește. Anunțați că programarea interviurilor și termenul dosarului vin pe Teams. Numărul de commituri nu măsoară contribuția.
